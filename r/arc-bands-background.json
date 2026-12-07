@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "arc-bands-background",
+  "type": "registry:ui",
+  "title": "Arc bands",
+  "description": "Retro poster arcs with sky, teal, amber, and rose blending in soft radial gradients from the base.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/arc-bands-background/arc-bands-background.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/background-gradient/arc-bands-background.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ArcBandsBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst ArcBandsBackground = forwardRef<HTMLDivElement, ArcBandsBackgroundProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"arc-bands-background\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-[#FFFCF7]\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#FFFCF7_0%,#FFF8F0_100%)]\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -bottom-[28%] left-1/2 -z-10 h-[92%] w-[150%] -translate-x-1/2 rounded-[100%] [background:radial-gradient(ellipse_120%_88%_at_50%_100%,rgba(56,189,248,0.52)_0%,rgba(45,212,191,0.44)_18%,rgba(245,158,11,0.38)_40%,rgba(244,63,94,0.30)_62%,rgba(255,252,247,0)_82%)]\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -bottom-[22%] left-1/2 -z-10 h-[78%] w-[128%] -translate-x-1/2 rounded-[100%] blur-2xl [background:radial-gradient(ellipse_110%_80%_at_50%_100%,rgba(56,189,248,0.28)_0%,rgba(45,212,191,0.24)_22%,rgba(251,191,36,0.20)_46%,rgba(251,113,133,0.16)_68%,transparent_86%)]\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -bottom-[18%] left-1/2 -z-10 h-[64%] w-[108%] -translate-x-1/2 rounded-[100%] blur-3xl [background:radial-gradient(ellipse_100%_72%_at_50%_100%,rgba(255,255,255,0.55)_0%,rgba(255,252,247,0.18)_38%,transparent_72%)]\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#000_1px,transparent_1px)] [background-size:4px_4px] opacity-[0.03]\"\n        />\n\n        {children}\n      </div>\n    );\n  },\n);\n\nArcBandsBackground.displayName = \"ArcBandsBackground\";\n\nexport { ArcBandsBackground };\n"
+    }
+  ],
+  "categories": [
+    "Backgrounds"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Arc Bands",
+      "url": "https://opensourceui.in/components/arc-bands-background",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-typewriter-text",
+  "type": "registry:ui",
+  "title": "Typewriter Text (SmoothUI)",
+  "description": "Text that types itself out with a blinking cursor.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/smooth-typewriter-text/smooth-typewriter-text.tsx",
+      "type": "registry:ui",
+      "content": "// From SmoothUI (https://smoothui.dev/docs/components/typewriter-text), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-typewriter-text.tsx; NodeJS.Timeout types switched to ReturnType<typeof setTimeout> (no Node types in the browser build).\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type React from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nfunction useReducedMotion() {\n  const [shouldReduceMotion, setShouldReduceMotion] = useState(false);\n\n  useEffect(() => {\n    const mediaQuery = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setShouldReduceMotion(mediaQuery.matches);\n\n    const handleChange = (e: MediaQueryListEvent) => {\n      setShouldReduceMotion(e.matches);\n    };\n\n    mediaQuery.addEventListener(\"change\", handleChange);\n    return () => mediaQuery.removeEventListener(\"change\", handleChange);\n  }, []);\n\n  return shouldReduceMotion;\n}\n\nexport interface TypewriterTextProps {\n  children: string;\n  className?: string;\n  loop?: boolean;\n  speed?: number;\n}\n\nconst LOOP_RESTART_DELAY_MS = 1000;\n\nconst TypewriterText: React.FC<TypewriterTextProps> = ({\n  children,\n  speed = 50,\n  loop = false,\n  className = \"\",\n}) => {\n  const [displayed, setDisplayed] = useState(\"\");\n  const index = useRef(0);\n  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const shouldReduceMotion = useReducedMotion();\n\n  useEffect(() => {\n    if (shouldReduceMotion) {\n      // Show full text immediately when reduced motion is enabled\n      setDisplayed(children);\n      return;\n    }\n\n    setDisplayed(\"\");\n    index.current = 0;\n    function type() {\n      setDisplayed(children.slice(0, index.current + 1));\n      if (index.current < children.length - 1) {\n        index.current++;\n        timeout.current = setTimeout(type, speed);\n      } else if (loop) {\n        timeout.current = setTimeout(() => {\n          setDisplayed(\"\");\n          index.current = 0;\n          type();\n        }, LOOP_RESTART_DELAY_MS);\n      }\n    }\n    type();\n    return () => {\n      if (timeout.current) {\n        clearTimeout(timeout.current);\n      }\n    };\n  }, [children, speed, loop, shouldReduceMotion]);\n\n  return <span className={className}>{displayed}</span>;\n};\n\nexport default TypewriterText;\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Typewriter Text",
+      "url": "https://smoothui.dev/docs/components/typewriter-text",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-field",
+  "type": "registry:ui",
+  "title": "Input group field",
+  "description": "A text input with prefix and suffix slots for URLs, currency or units.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/input-group-field/input-group-field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/inputs/input-group-field.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useId,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type InputGroupFieldProps = Readonly<\n  {\n    label?: string;\n    hint?: string;\n    error?: boolean;\n    errorMessage?: string;\n    prefix?: ReactNode;\n    suffix?: ReactNode;\n    containerClassName?: string;\n  } & Omit<ComponentPropsWithoutRef<\"input\">, \"size\">\n>;\n\nexport const InputGroupField = forwardRef<\n  HTMLInputElement,\n  InputGroupFieldProps\n>(function InputGroupField(\n  {\n    className,\n    containerClassName,\n    id,\n    label = \"Website\",\n    hint = \"Include the path after your domain.\",\n    error = false,\n    errorMessage = \"Enter a valid URL.\",\n    prefix = \"https://\",\n    suffix,\n    disabled,\n    required,\n    type = \"text\",\n    placeholder = \"yoursite.com\",\n    ...props\n  },\n  ref,\n) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = `${inputId}-hint`;\n  const errorId = `${inputId}-error`;\n\n  return (\n    <div\n      data-slot=\"input-group-field\"\n      data-error={error || undefined}\n      className={cn(\"w-full max-w-sm font-sans\", containerClassName)}\n    >\n      <label\n        htmlFor={inputId}\n        className=\"mb-1.5 block text-sm font-medium text-foreground\"\n      >\n        {label}\n        {required ? (\n          <span className=\"ml-0.5 text-rose-500\" aria-hidden>\n            *\n          </span>\n        ) : null}\n      </label>\n\n      <div\n        className={cn(\n          \"flex overflow-hidden rounded-lg border bg-background transition-[border-color] duration-200\",\n          error\n            ? \"border-rose-300 focus-within:border-rose-400\"\n            : \"border-border focus-within:border-neutral-900\",\n          disabled && \"bg-muted\",\n        )}\n      >\n        {prefix ? (\n          <span\n            aria-hidden\n            className={cn(\n              \"flex shrink-0 items-center border-r border-border bg-muted px-3 font-mono text-sm text-muted-foreground\",\n              disabled && \"text-muted-foreground\",\n            )}\n          >\n            {prefix}\n          </span>\n        ) : null}\n\n        <input\n          ref={ref}\n          id={inputId}\n          type={type}\n          disabled={disabled}\n          required={required}\n          placeholder={placeholder}\n          aria-invalid={error || undefined}\n          aria-describedby={error ? errorId : hint ? hintId : undefined}\n          className={cn(\n            \"h-10 min-w-0 flex-1 bg-transparent px-3.5 font-sans text-sm text-foreground ring-0 outline-none placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:text-muted-foreground\",\n            className,\n          )}\n          {...props}\n        />\n\n        {suffix ? (\n          <span\n            aria-hidden\n            className={cn(\n              \"flex shrink-0 items-center border-l border-border bg-muted px-3 text-sm text-muted-foreground\",\n              disabled && \"text-muted-foreground\",\n            )}\n          >\n            {suffix}\n          </span>\n        ) : null}\n      </div>\n\n      {error ? (\n        <p id={errorId} role=\"alert\" className=\"mt-1.5 text-xs text-rose-600\">\n          {errorMessage}\n        </p>\n      ) : hint ? (\n        <p id={hintId} className=\"mt-1.5 text-xs text-muted-foreground\">\n          {hint}\n        </p>\n      ) : null}\n    </div>\n  );\n});\n\nInputGroupField.displayName = \"InputGroupField\";\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Input group field",
+      "url": "https://opensourceui.in/components/input-group-field",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

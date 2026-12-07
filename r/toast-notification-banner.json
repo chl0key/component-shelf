@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-notification-banner",
+  "type": "registry:ui",
+  "title": "Toast notification banner",
+  "description": "A light snackbar with a check icon, message and undo action that slides away on dismiss.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/toast-notification-banner/toast-notification-banner.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/notifications/toast-notification-banner.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Check } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type ToastNotificationBannerProps = Readonly<\n  {\n    message?: string;\n    actionLabel?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onAction?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// Light snackbar — check icon, optional action, slides up from bottom.\nexport const ToastNotificationBanner = forwardRef<\n  HTMLOutputElement,\n  ToastNotificationBannerProps\n>(\n  (\n    {\n      className,\n      message = \"Changes saved\",\n      actionLabel = \"Undo\",\n      showTriggerLabel = \"Show toast\",\n      onDismiss,\n      onAction,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-xl bg-[#f2f2f7] px-4 py-2 text-xs font-medium text-neutral-900\",\n            \"opacity-100 starting:opacity-0\",\n            \"transition-opacity duration-280 ease-out hover:bg-[#e8e8ed]\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"toast-notification-banner\"\n        data-phase={phase}\n        className={cn(\n          \"inline-flex max-w-80 items-center gap-2.5 rounded-xl border border-border/80 bg-white/95 px-3 py-2.5 font-sans backdrop-blur-xl\",\n          \"shadow-[0_4px_24px_-2px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.02)]\",\n          \"translate-y-0 opacity-100 starting:translate-y-3 starting:opacity-0\",\n          \"transition-all duration-340 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]\",\n          \"data-[phase=closing]:translate-y-3 data-[phase=closing]:opacity-0\",\n          \"data-[phase=closing]:duration-260 data-[phase=closing]:ease-[cubic-bezier(0.4,0,0.6,1)]\",\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden\n          className=\"flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500\"\n        >\n          <Check size={11} strokeWidth={3} className=\"text-white\" />\n        </span>\n\n        <p className=\"min-w-0 flex-1 text-[13px] leading-tight text-neutral-900\">\n          {message}\n        </p>\n\n        {actionLabel ? (\n          <button\n            type=\"button\"\n            onClick={onAction}\n            className=\"shrink-0 cursor-pointer text-[13px] font-semibold text-sky-600 transition-colors hover:text-sky-700\"\n          >\n            {actionLabel}\n          </button>\n        ) : null}\n\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss\"\n          className=\"shrink-0 cursor-pointer px-0.5 text-[11px] text-neutral-500 transition-colors hover:text-neutral-500\"\n        >\n          ✕\n        </button>\n      </output>\n    );\n  },\n);\n\nToastNotificationBanner.displayName = \"ToastNotificationBanner\";\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Toast notification banner",
+      "url": "https://opensourceui.in/components/toast-notification",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-cta",
+  "type": "registry:ui",
+  "title": "Gradient CTA",
+  "description": "A sunlit amber pill button with inset highlights, deep shadow and a rising sheen on hover.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/gradient-cta/gradient-cta.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From ThreeUI Community (https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/gradient-cta.html), MIT. Copyright (c) 2026 Meng To.\n// Adapted for Chloe's component shelf: the button is rebuilt as a React component with Tailwind v4 classes and the lucide-react Send icon; the Tailwind CDN script and the preview page's centering script are dropped.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type { ButtonHTMLAttributes } from \"react\";\nimport { Send } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type GradientCtaProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\"> & { label?: string };\n\nexport function GradientCta({ label = \"Start Free Pilot\", className, type = \"button\", style, ...props }: GradientCtaProps) {\n  return (\n    <button\n      type={type}\n      className={cn(\"group relative cursor-pointer overflow-hidden rounded-full bg-linear-to-r from-[#FFEBB1] to-[#FFC438] px-8 py-4 font-medium text-orange-900 transition-all duration-300\", className)}\n      style={{ boxShadow: \"0 15px 33px -12px rgba(255,162,42,0.9), inset 0 4px 6.3px rgba(252,220,134,1), inset 0 -5px 6.3px rgba(255,162,38,1)\", ...style }}\n      {...props}\n    >\n      <div aria-hidden=\"true\" className=\"absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0\" />\n      <span className=\"relative flex items-center gap-2\">\n        {label}\n        <Send aria-hidden=\"true\" className=\"h-4 w-4\" strokeWidth={1.5} />\n      </span>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "ThreeUI Community · Gradient CTA",
+      "url": "https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/gradient-cta.html",
+      "license": "MIT",
+      "copyright": "© 2026 Meng To"
+    },
+    "written": "Copied from ThreeUI Community under MIT, adapted for this shelf"
+  }
+}

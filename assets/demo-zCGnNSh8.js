@@ -1,0 +1,1 @@
+import{t as e}from"./ik-image-modal-CTllFaqH.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`w-full max-w-3xl`,children:(0,n.jsx)(e,{src:`https://images.unsplash.com/photo-1763503586151-53f36b00eb46?q=80&w=1475&auto=format&fit=crop`,alt:`Mountain landscape at sunset`,layoutId:`demo-image-modal`})})}export{r as default};

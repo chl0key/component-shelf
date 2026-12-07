@@ -1,0 +1,1 @@
+import{It as e,Nt as t}from"./index-DlHoi3o8.js";import{c as n}from"./useRenderElement-WAviQCy1.js";var r=e(t(),1);function i(e){r.useEffect(e,n)}export{i as t};

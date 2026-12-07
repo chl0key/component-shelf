@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-tweet-grid",
+  "type": "registry:ui",
+  "title": "Tweet grid",
+  "description": "A masonry-style grid for laying out tweet-like cards.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/cult-tweet-grid/cult-tweet-grid.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\n// From Cult UI (https://www.cult-ui.com/docs/components/tweet-grid), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst tweetGridVariants = cva(\"max-w-4xl px-2 md:max-w-6xl\", {\n  variants: {\n    columns: {\n      1: \"columns-1\",\n      2: \"sm:columns-2\",\n      3: \"md:columns-3\",\n      4: \"lg:columns-4\",\n      5: \"xl:columns-5\",\n    },\n  },\n  defaultVariants: {\n    columns: 3,\n  },\n})\n\nconst tweetItemVariants = cva(\"break-inside-avoid\", {\n  variants: {\n    spacing: {\n      sm: \"mb-2\",\n      md: \"mb-4\",\n      lg: \"mb-6\",\n    },\n  },\n  defaultVariants: {\n    spacing: \"md\",\n  },\n})\n\nexport interface TweetGridProps\n  extends VariantProps<typeof tweetGridVariants>,\n    VariantProps<typeof tweetItemVariants> {\n  tweets: string[]\n  className?: string\n}\n\n// Mock Tweet component to avoid react-tweet CSS import issues\nconst MockTweet: React.FC<{ id: string }> = ({ id }) => {\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800\">\n      <div className=\"mb-3 flex items-center space-x-3\">\n        <div className=\"flex h-10 w-10 items-center justify-center rounded-full bg-blue-500\">\n          <span className=\"text-sm font-bold text-white\">T</span>\n        </div>\n        <div>\n          <div className=\"font-semibold text-gray-900 dark:text-white\">\n            Twitter User\n          </div>\n          <div className=\"text-sm text-gray-500 dark:text-gray-400\">@user</div>\n        </div>\n      </div>\n      <div className=\"mb-3 text-gray-900 dark:text-white\">\n        This is a mock tweet placeholder. Tweet ID: {id}\n      </div>\n      <div className=\"flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400\">\n        <span>💬 0</span>\n        <span>🔄 0</span>\n        <span>❤️ 0</span>\n      </div>\n    </div>\n  )\n}\n\nexport const TweetGrid: React.FC<TweetGridProps> = ({\n  tweets,\n  columns,\n  spacing,\n  className,\n}) => {\n  return (\n    <div className={cn(tweetGridVariants({ columns }), className)}>\n      {tweets.map((tweetId, i) => (\n        <div\n          key={`${tweetId}-${i}`}\n          className={cn(tweetItemVariants({ spacing }))}\n        >\n          <MockTweet id={tweetId} />\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Tweet grid",
+      "url": "https://www.cult-ui.com/docs/components/tweet-grid",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

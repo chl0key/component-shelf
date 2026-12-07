@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-progress-W8O26nz-.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{className:`w-64`,value:66})}export{r as default};

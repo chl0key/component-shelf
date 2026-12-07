@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-vapor-smoke-text",
+  "type": "registry:ui",
+  "title": "Vapor smoke text",
+  "description": "Letters that condense out of a blur one by one, or dissolve back into smoke.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-vapor-smoke-text/rare-vapor-smoke-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/VaporSmokeText/VaporSmokeText.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: framer-motion to motion/react.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React from \"react\";\nimport { motion, type Variants } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface VaporSmokeTextProps {\n  text: string;\n  className?: string;\n  trigger?: boolean;\n}\n\nexport const VaporSmokeText: React.FC<VaporSmokeTextProps> = ({ text, className, trigger = true }) => {\n  const letters = text.split(\"\");\n\n  const container: Variants = {\n    hidden: { opacity: 0 },\n    visible: (i = 1) => ({\n      opacity: 1,\n      transition: { staggerChildren: 0.08, delayChildren: 0.2 * i },\n    }),\n  };\n\n  const child: Variants = {\n    visible: {\n      opacity: 1,\n      filter: \"blur(0px)\",\n      y: 0,\n      scale: 1,\n      rotate: 0,\n      transition: { type: \"spring\", damping: 12, stiffness: 100, duration: 1.5 },\n    },\n    hidden: {\n      opacity: 0,\n      filter: \"blur(20px)\",\n      y: 20,\n      scale: 1.5,\n      rotate: 5,\n      transition: { type: \"spring\", damping: 12, stiffness: 100 },\n    },\n  };\n\n  return (\n    <motion.div\n      className={cn(\"flex flex-wrap overflow-hidden\", className)}\n      variants={container}\n      initial=\"hidden\"\n      animate={trigger ? \"visible\" : \"hidden\"}\n    >\n      {letters.map((letter, index) => (\n        <motion.span key={index} variants={child} className=\"inline-block origin-bottom font-serif italic\">\n          {letter === \" \" ? \" \" : letter}\n        </motion.span>\n      ))}\n    </motion.div>\n  );\n};\n\nexport default VaporSmokeText;\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · VaporSmokeText",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/VaporSmokeText/VaporSmokeText.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

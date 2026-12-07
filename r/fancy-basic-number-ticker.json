@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fancy-basic-number-ticker",
+  "type": "registry:ui",
+  "title": "Number ticker",
+  "description": "A number that counts up or down to a target value.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/fancy-basic-number-ticker/fancy-basic-number-ticker.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Fancy Components (https://github.com/danielpetho/fancy/blob/main/src/fancy/components/text/basic-number-ticker.tsx), MIT. Copyright (c) 2024 Daniel Petho.\n// Adapted for Chloe's component shelf: imports point at files in this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useCallback,\n  useEffect,\n  useImperativeHandle,\n  useState,\n} from \"react\"\nimport {\n  animate,\n  AnimationPlaybackControls,\n  motion,\n  useMotionValue,\n  useTransform,\n  ValueAnimationTransition,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface NumberTickerProps {\n  from: number // Starting value of the animation\n  target: number // End value of the animation\n  transition?: ValueAnimationTransition // Animation configuration, refer to motion docs for more details\n  className?: string // additionl CSS classes for styling\n  onStart?: () => void // Callback function when animation starts\n  onComplete?: () => void // Callback function when animation completes\n  autoStart?: boolean // Whether to start the animation automatically\n}\n\n// Ref interface to allow external control of the animation\nexport interface NumberTickerRef {\n  startAnimation: () => void\n}\n\nconst NumberTicker = forwardRef<NumberTickerRef, NumberTickerProps>(\n  (\n    {\n      from = 0,\n      target = 100,\n      transition = {\n        duration: 3,\n        type: \"tween\",\n        ease: \"easeInOut\",\n      },\n      className,\n      onStart,\n      onComplete,\n      autoStart = true,\n      ...props\n    },\n    ref\n  ) => {\n    const count = useMotionValue(from)\n    const rounded = useTransform(count, (latest) => Math.round(latest))\n    const [controls, setControls] = useState<AnimationPlaybackControls | null>(\n      null\n    )\n\n    // Function to start the animation\n    const startAnimation = useCallback(() => {\n      if (controls) controls.stop()\n      onStart?.()\n\n      count.set(from)\n\n      const newControls = animate(count, target, {\n        ...transition,\n        onComplete: () => {\n          onComplete?.()\n        },\n      })\n      setControls(newControls)\n    }, [])\n\n    // Expose the startAnimation function via ref\n    useImperativeHandle(ref, () => ({\n      startAnimation,\n    }))\n\n    useEffect(() => {\n      if (autoStart) {\n        startAnimation()\n      }\n      return () => controls?.stop()\n    }, [autoStart])\n\n    return (\n      <motion.span className={cn(className)} {...props}>\n        {rounded}\n      </motion.span>\n    )\n  }\n)\n\nNumberTicker.displayName = \"NumberTicker\"\n\nexport default NumberTicker\n\n// Usage example:\n// To start the animation from outside the component:\n// 1. Create a ref:\n//    const tickerRef = useRef<NumberTickerRef>(null);\n// 2. Pass the ref to the NumberTicker component:\n//    <NumberTicker ref={tickerRef} from={0} target={100} autoStart={false} />\n// 3. Call the startAnimation function:\n//    tickerRef.current?.startAnimation();\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Fancy Components · Basic Number Ticker",
+      "url": "https://github.com/danielpetho/fancy/blob/main/src/fancy/components/text/basic-number-ticker.tsx",
+      "license": "MIT",
+      "copyright": "© 2024 Daniel Petho"
+    },
+    "written": "Copied from Fancy Components under MIT, adapted for this shelf"
+  }
+}

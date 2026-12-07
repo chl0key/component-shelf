@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-stack",
+  "type": "registry:ui",
+  "title": "Notification stack",
+  "description": "Notifications that stack like cards and fan out on hover; dismiss one at a time.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/notification-stack/notification-stack.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\n\nexport type StackNotification = {\n  id: string;\n  title: string;\n  body?: string;\n};\n\ntype NotificationStackProps = {\n  items: StackNotification[];\n  onDismiss?: (id: string) => void;\n  className?: string;\n};\n\n/** Newest item first. Collapsed into a stack until hovered or focused. */\nexport function NotificationStack({ items, onDismiss, className = \"\" }: NotificationStackProps) {\n  const [open, setOpen] = useState(false);\n  const visible = items.slice(0, 4);\n\n  return (\n    <div\n      className={`relative w-full max-w-xs ${className}`}\n      onMouseEnter={() => setOpen(true)}\n      onMouseLeave={() => setOpen(false)}\n      onFocus={() => setOpen(true)}\n      onBlur={() => setOpen(false)}\n      style={{ height: open ? visible.length * 68 : 68 + Math.min(visible.length - 1, 2) * 10 }}\n    >\n      <AnimatePresence initial={false}>\n        {visible.map((n, i) => (\n          <motion.div\n            key={n.id}\n            layout\n            initial={{ opacity: 0, y: -20, scale: 0.95 }}\n            animate={{\n              opacity: open || i < 3 ? 1 - (open ? 0 : i * 0.25) : 0,\n              y: open ? i * 68 : i * 10,\n              scale: open ? 1 : 1 - i * 0.05,\n            }}\n            exit={{ opacity: 0, x: 40 }}\n            transition={{ type: \"spring\", stiffness: 380, damping: 32 }}\n            style={{ zIndex: visible.length - i }}\n            className=\"absolute inset-x-0 top-0 flex h-[60px] items-start gap-3 rounded-xl border border-border bg-background px-3 py-2.5 text-sm shadow-sm\"\n          >\n            <span className=\"mt-1.5 size-2 shrink-0 rounded-full bg-primary\" />\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"truncate font-medium text-foreground\">{n.title}</p>\n              {n.body && <p className=\"truncate text-xs text-muted-foreground\">{n.body}</p>}\n            </div>\n            {onDismiss && (\n              <button\n                type=\"button\"\n                aria-label=\"Dismiss\"\n                onClick={() => onDismiss(n.id)}\n                className=\"text-muted-foreground hover:text-foreground\"\n              >\n                <svg viewBox=\"0 0 16 16\" className=\"size-3.5\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\">\n                  <path d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\" strokeLinecap=\"round\" />\n                </svg>\n              </button>\n            )}\n          </motion.div>\n        ))}\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Interaction Kit notification reveal",
+        "url": "https://interactionkit.org",
+        "license": "license unconfirmed"
+      },
+      {
+        "name": "Sonner",
+        "url": "https://sonner.emilkowal.ski",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

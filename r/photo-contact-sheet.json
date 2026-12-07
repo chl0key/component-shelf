@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-contact-sheet",
+  "type": "registry:ui",
+  "title": "Photo contact sheet",
+  "description": "A grid of photos laid out like a printed film contact sheet, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/photo-contact-sheet/photo-contact-sheet.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/gallery/photo-contact-sheet-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type ContactSheetFrame = {\n  src: string;\n  number: string;\n};\n\nexport type PhotoContactSheetCardProps = Readonly<\n  {\n    rollLabel?: string;\n    frames?: ContactSheetFrame[];\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultFrames: ContactSheetFrame[] = [\n  { src: \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background5.webp\", number: \"01\" },\n  { src: \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background1.webp\", number: \"03\" },\n  { src: \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/wallpaper-11.png\", number: \"04\" },\n  { src: \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/wallpaper-2.png\", number: \"02\" },\n];\n\n// Production-ready Photo Contact Sheet component — styled with Tailwind CSS.\nexport const PhotoContactSheetCard = forwardRef<\n  HTMLDivElement,\n  PhotoContactSheetCardProps\n>(\n  (\n    {\n      className,\n      rollLabel = \"Contact sheet — Roll 12A\",\n      frames = defaultFrames,\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"photo-contact-sheet-card\"\n      className={cn(\"w-xs bg-neutral-100 p-3 font-mono\", className)}\n      {...props}\n    >\n      <p className=\"mb-2 text-[9px] tracking-wider text-neutral-500 uppercase\">\n        {rollLabel}\n      </p>\n      <div className=\"grid grid-cols-2 gap-2\">\n        {frames.map((frame) => (\n          <div\n            key={frame.number}\n            className=\"group relative aspect-4/5 overflow-hidden border border-neutral-300 bg-white\"\n          >\n            <img\n              src={frame.src}\n              alt={`Frame ${frame.number}`}\n              className=\"object-cover transition-transform duration-500 group-hover:scale-105\"\n              style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n            />\n            <span className=\"absolute top-1 left-1 bg-white/90 px-1 py-px text-[8px] font-bold text-neutral-800\">\n              {frame.number}\n            </span>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n);\n\nPhotoContactSheetCard.displayName = \"PhotoContactSheetCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Photo Contact Sheet",
+      "url": "https://opensourceui.in/components/photo-contact-sheet",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

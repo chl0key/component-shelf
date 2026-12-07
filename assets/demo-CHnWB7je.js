@@ -1,0 +1,1 @@
+import{At as e,It as t,Nt as n}from"./index-DlHoi3o8.js";import{t as r}from"./ll-calendar-BQEkHhuU.js";var i=t(n(),1),a=e();function o(){let[e,t]=i.useState(new Date);return(0,a.jsx)(r,{mode:`single`,selected:e,onSelect:t,sheet:!0})}function s(){return(0,a.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,a.jsx)(o,{})})}export{s as default};

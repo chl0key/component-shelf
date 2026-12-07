@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "easy-spotlight-card",
+  "type": "registry:ui",
+  "title": "Spotlight Card",
+  "description": "Radial pointer tracking over dark layered surface.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/easy-spotlight-card/easy-spotlight-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From EasyUI (https://github.com/Surajmaurya1/easyui/blob/main/src/components/ui/SpotlightCard.tsx), MIT. Copyright (c) 2026 Suraj Maurya.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react, EasyUI theme tokens mapped to shelf tokens, helper files copied into this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useRef } from 'react';\nimport { motion, useMotionTemplate, useMotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  children: React.ReactNode;\n  spotlightColor?: string;\n  spotlightSize?: number;\n  className?: string;\n}\n\nexport const SpotlightCard: React.FC<SpotlightCardProps> = ({\n  children,\n  spotlightColor = 'rgba(56, 189, 248, 0.08)',\n  spotlightSize = 350,\n  className,\n  ...props\n}) => {\n  const mouseX = useMotionValue(-1000);\n  const mouseY = useMotionValue(-1000);\n  const cardRef = useRef<HTMLDivElement>(null);\n\n  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {\n    if (!cardRef.current) return;\n    const { left, top } = cardRef.current.getBoundingClientRect();\n    mouseX.set(e.clientX - left);\n    mouseY.set(e.clientY - top);\n  };\n\n  const backgroundGradient = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 80%)`;\n  const borderGradient = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(255, 255, 255, 0.18), transparent 80%)`;\n\n  return (\n    <div\n      ref={cardRef}\n      onMouseMove={handleMouseMove}\n      onMouseLeave={() => {\n        mouseX.set(-1000);\n        mouseY.set(-1000);\n      }}\n      className={cn(\n        'group relative rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] p-6 transition-colors duration-300 hover:border-[#4A4A4A] overflow-hidden',\n        className\n      )}\n      {...props}\n    >\n      {/* Animated subtle dynamic border spotlight */}\n      <motion.div\n        className=\"pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n        style={{\n          background: borderGradient,\n        }}\n      />\n\n      {/* Internal ambient radial glow */}\n      <motion.div\n        className=\"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n        style={{\n          background: backgroundGradient,\n        }}\n      />\n\n      {/* Content */}\n      <div className=\"relative z-10\">{children}</div>\n    </div>\n  );\n};\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "EasyUI · Spotlight Card",
+      "url": "https://easyui.site/components/spotlight-card",
+      "license": "MIT",
+      "copyright": "© 2026 Suraj Maurya"
+    },
+    "written": "Copied from EasyUI under MIT, adapted for this shelf"
+  }
+}

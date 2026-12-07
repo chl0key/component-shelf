@@ -1,0 +1,1 @@
+import{i as e}from"./useRenderElement-WAviQCy1.js";import{t}from"./useRender-DvaSp6UB.js";import{t as n}from"./utils-Bf1by-XQ.js";function r({className:r,render:i,...a}){let o={className:n(`inline-flex items-center gap-2 font-medium text-base/4.5 text-foreground sm:text-sm/4`,r),"data-slot":`label`};return t({defaultTagName:`label`,props:e(o,a),render:i})}export{r as t};

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-stagger-from-edges",
+  "type": "registry:ui",
+  "title": "Stagger From Edges (SmoothUI)",
+  "description": "Text whose letters appear from both edges inward.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/smooth-stagger-from-edges/smooth-stagger-from-edges.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/components/stagger-from-edges), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-stagger-from-edges.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface StaggerFromEdgesProps {\n  children: string;\n  className?: string;\n  /** Delay before the animation starts, in milliseconds. */\n  delay?: number;\n  /** Per-step stagger between characters, in milliseconds. */\n  stagger?: number;\n  /** Animate only once the text scrolls into view. */\n  triggerOnView?: boolean;\n}\n\nconst DURATION_S = 0.62;\nconst MS = 1000;\n// Apple-ish ease-out for edges-in reveal.\nconst EASE = [0.22, 1, 0.36, 1] as const;\n\n/**\n * StaggerFromEdges — characters start from both edges and converge toward\n * the center. Delay is computed by distance from the nearest edge, not\n * linear index. From the animate-text catalog (`stagger-from-edges`).\n */\nexport default function StaggerFromEdges({\n  children,\n  className = \"\",\n  delay = 0,\n  stagger = 22,\n  triggerOnView = false,\n}: StaggerFromEdgesProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true });\n  const shouldReduceMotion = useReducedMotion();\n  const play = (!triggerOnView || inView) && !shouldReduceMotion;\n  const characters = Array.from(children);\n  const lastIndex = characters.length - 1;\n\n  return (\n    <span aria-label={children} className={className} ref={ref}>\n      {characters.map((char, index) => {\n        // Distance from the nearest edge (0 = edge character, increases toward center)\n        const distanceFromEdge = Math.min(index, lastIndex - index);\n        return (\n          <motion.span\n            animate={\n              play ? { filter: \"blur(0px)\", opacity: 1, y: 0 } : undefined\n            }\n            aria-hidden=\"true\"\n            initial={\n              shouldReduceMotion\n                ? { opacity: 1 }\n                : { filter: \"blur(3px)\", opacity: 0, y: 12 }\n            }\n            // biome-ignore lint/suspicious/noArrayIndexKey: characters have no stable id\n            key={index}\n            style={{ display: \"inline-block\", whiteSpace: \"pre\" }}\n            transition={\n              shouldReduceMotion\n                ? { duration: 0 }\n                : {\n                    delay: delay / MS + (distanceFromEdge * stagger) / MS,\n                    duration: DURATION_S,\n                    ease: EASE,\n                  }\n            }\n          >\n            {char === \" \" ? \" \" : String(char)}\n          </motion.span>\n        );\n      })}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Stagger From Edges",
+      "url": "https://smoothui.dev/docs/components/stagger-from-edges",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

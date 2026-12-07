@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "browser-mockup",
+  "type": "registry:ui",
+  "title": "Browser mockup",
+  "description": "Desktop browser chrome with traffic lights and a URL bar that frames a page or screenshot, in system, light, dark or glass themes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/browser-mockup/browser-mockup.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/mockups/browser-mockup-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, default URL changed to example.com, added a token-based \"system\" theme as the default.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst browserThemes = {\n  // Follows the page's shadcn tokens, so it reads in light and dark.\n  system: {\n    shell: \"border-border\",\n    chrome: \"border-border bg-muted\",\n    urlBar: \"bg-background\",\n    urlText: \"text-muted-foreground\",\n    content: \"bg-background\",\n  },\n  light: {\n    shell: \"border-neutral-200\",\n    chrome: \"border-neutral-200 bg-neutral-50\",\n    urlBar: \"bg-white\",\n    urlText: \"text-neutral-400\",\n    content: \"bg-white\",\n  },\n  dark: {\n    shell: \"border-neutral-700\",\n    chrome: \"border-neutral-700 bg-neutral-800\",\n    urlBar: \"bg-neutral-900\",\n    urlText: \"text-neutral-500\",\n    content: \"bg-neutral-950\",\n  },\n  transparent: {\n    shell: \"border-neutral-300/50\",\n    chrome: \"border-neutral-300/50 bg-white/40 backdrop-blur-sm\",\n    urlBar: \"bg-white/20\",\n    urlText: \"text-neutral-800\",\n    content: \"bg-transparent\",\n  },\n} as const;\n\ntype BrowserTheme = keyof typeof browserThemes;\n\ntype BrowserMockupCardProps = Readonly<\n  ComponentPropsWithoutRef<\"div\"> & {\n    theme?: BrowserTheme;\n    url?: string;\n    children?: ReactNode;\n  }\n>;\n\nexport const BrowserMockupCard = forwardRef<\n  HTMLDivElement,\n  BrowserMockupCardProps\n>(\n  (\n    {\n      className,\n      children,\n      theme = \"system\",\n      url = \"https://example.com\",\n      ...props\n    },\n    ref,\n  ) => {\n    const styles = browserThemes[theme];\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"browser-mockup-card\"\n        data-theme={theme}\n        className={cn(\n          \"w-full max-w-full min-w-0 overflow-hidden rounded-xl border font-sans select-none\",\n          styles.shell,\n          className,\n        )}\n        {...props}\n      >\n        <div\n          className={cn(\n            \"flex items-center gap-2 rounded-t-[calc(0.75rem-1px)] border-b px-3 py-1.5\",\n            styles.chrome,\n          )}\n        >\n          <div className=\"flex gap-1.5\">\n            <div className=\"h-2 w-2 rounded-full bg-red-400\" />\n            <div className=\"h-2 w-2 rounded-full bg-amber-400\" />\n            <div className=\"h-2 w-2 rounded-full bg-emerald-400\" />\n          </div>\n          <div\n            className={cn(\n              \"flex h-5 flex-1 items-center rounded-md px-2\",\n              styles.urlBar,\n            )}\n          >\n            <span\n              className={cn(\"truncate font-mono text-[7px]\", styles.urlText)}\n            >\n              {url}\n            </span>\n          </div>\n        </div>\n\n        <div\n          className={cn(\n            \"relative h-96 w-full overflow-hidden rounded-b-[calc(0.75rem-1px)]\",\n            styles.content,\n          )}\n        >\n          <div className=\"relative size-full\">{children}</div>\n        </div>\n      </div>\n    );\n  },\n);\n\nBrowserMockupCard.displayName = \"BrowserMockupCard\";\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Apple Browser",
+      "url": "https://opensourceui.in/components/browser",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

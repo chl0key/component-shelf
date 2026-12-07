@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./dist-DMmjPZyE.js";import{At as r}from"./index-DlHoi3o8.js";var i=r();function a({...e}){return(0,i.jsx)(n,{"data-slot":`collapsible`,...e})}function o({...e}){return(0,i.jsx)(t,{"data-slot":`collapsible-trigger`,...e})}function s({...t}){return(0,i.jsx)(e,{"data-slot":`collapsible-content`,...t})}export{s as n,o as r,a as t};

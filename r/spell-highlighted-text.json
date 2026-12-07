@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-highlighted-text",
+  "type": "registry:ui",
+  "title": "Highlighted Text",
+  "description": "Text with sliding background highlight animation using mix-blend-mode.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/spell-highlighted-text/spell-highlighted-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Spell UI (https://spell.sh/docs/highlighted-text), MIT. Copyright (c) 2025 Spell UI.\n// Adapted for Chloe's component shelf: file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ntype From = \"left\" | \"right\" | \"top\" | \"bottom\";\n\ninterface HighlightedTextProps {\n  children: React.ReactNode;\n  className?: string;\n  from?: From;\n  delay?: number;\n  inView?: boolean;\n  once?: boolean;\n}\n\nconst fromVariants = {\n  left: {\n    hidden: { x: \"-100%\" },\n    visible: { x: \"0%\" },\n  },\n  right: {\n    hidden: { x: \"100%\" },\n    visible: { x: \"0%\" },\n  },\n  top: {\n    hidden: { y: \"-100%\" },\n    visible: { y: \"0%\" },\n  },\n  bottom: {\n    hidden: { y: \"100%\" },\n    visible: { y: \"0%\" },\n  },\n};\n\nexport function HighlightedText({\n  children,\n  className,\n  from = \"bottom\",\n  delay = 0,\n  inView = false,\n  once = true,\n}: HighlightedTextProps) {\n  const variants = fromVariants[from];\n\n  return (\n    <motion.span\n      className={cn(\n        \"relative inline-flex overflow-hidden align-baseline\",\n        className,\n      )}\n      initial=\"hidden\"\n      whileInView={inView ? \"visible\" : undefined}\n      animate={inView ? undefined : \"visible\"}\n      viewport={{ once }}\n    >\n      <motion.span\n        className=\"absolute inset-0 -left-[0.15em] -right-[0.18em] bg-black dark:bg-white z-0\"\n        variants={variants}\n        transition={{\n          type: \"spring\",\n          damping: 30,\n          stiffness: 300,\n          delay,\n        }}\n      />\n      <span className=\"relative z-10 mix-blend-difference text-white pl-[0.15em] pr-[0.18em]\">\n        {children}\n      </span>\n    </motion.span>\n  );\n}\n\nexport default HighlightedText;\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Spell UI · Highlighted Text",
+      "url": "https://spell.sh/docs/highlighted-text",
+      "license": "MIT",
+      "copyright": "© 2025 Spell UI"
+    },
+    "written": "Copied from Spell UI under MIT, adapted for this shelf"
+  }
+}

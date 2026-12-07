@@ -1,0 +1,1 @@
+import{t as e}from"./diorama-avatar-WbVAxel8.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`diorama-scope`,children:(0,n.jsxs)(`div`,{className:`flex items-center gap-sm`,children:[(0,n.jsx)(e,{name:`Jakub Maly`}),(0,n.jsx)(e,{name:`Clara Park`}),(0,n.jsx)(e,{name:`Will Chen`})]})})}export{r as default};

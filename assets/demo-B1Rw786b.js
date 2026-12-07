@@ -1,0 +1,1 @@
+import{t as e}from"./ll-sketchpad-CokO-L8x.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{className:`max-w-2xl`,onValueChange:e=>console.log(JSON.stringify(e))})}function i(){return(0,n.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,n.jsx)(r,{})})}export{i as default};

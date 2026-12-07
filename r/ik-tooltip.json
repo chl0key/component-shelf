@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ik-tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A tooltip that fades in below, left or right of the text it explains.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/ik-tooltip/ik-tooltip.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Interaction Kit (https://github.com/armondschneider/interactionkit/blob/main/app/_components/hover/Tooltip.tsx), MIT. Copyright (c) 2026 Armond Schneider.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react; relative imports point at this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useState, useRef, useEffect } from \"react\";\nimport { motion, AnimatePresence } from \"motion/react\";\nimport { Info } from \"lucide-react\";\n\ntype Props = {\n  content: React.ReactNode;\n  children?: React.ReactNode;\n  className?: string;\n  side?: \"bottom\" | \"left\" | \"right\";\n};\n\nconst positions = {\n  bottom: {\n    className: \"top-full left-1/2 mt-3 -translate-x-1/2\",\n    hidden: { opacity: 0, y: -6, scale: 0.96, filter: \"blur(2px)\" },\n  },\n  left: {\n    className: \"right-full top-1/2 mr-3 -translate-y-1/2\",\n    hidden: { opacity: 0, x: 6, scale: 0.96, filter: \"blur(2px)\" },\n  },\n  right: {\n    className: \"left-full top-1/2 ml-3 -translate-y-1/2\",\n    hidden: { opacity: 0, x: -6, scale: 0.96, filter: \"blur(2px)\" },\n  },\n};\n\nexport default function Tooltip({ content, children, className = \"\", side = \"bottom\" }: Props) {\n  const [show, setShow] = useState(false);\n  const closeTimer = useRef<number | null>(null);\n  const CLOSE_DELAY = 80; // ms - short delay to reduce flash when moving between trigger and tooltip\n  const position = positions[side];\n\n  useEffect(() => {\n    return () => {\n      if (closeTimer.current) {\n        window.clearTimeout(closeTimer.current);\n        closeTimer.current = null;\n      }\n    };\n  }, []);\n\n  const openSoon = () => {\n    if (closeTimer.current) {\n      window.clearTimeout(closeTimer.current);\n      closeTimer.current = null;\n    }\n    setShow(true);\n  };\n\n  const closeSoon = () => {\n    if (closeTimer.current) window.clearTimeout(closeTimer.current);\n    // Small delay so quick mouse movements don't cause flicker\n    closeTimer.current = window.setTimeout(() => {\n      setShow(false);\n      closeTimer.current = null;\n    }, CLOSE_DELAY);\n  };\n\n  return (\n    <div className={`relative inline-flex items-center ${className}`}> \n      {/* Trigger */}\n      <div\n        className=\"inline-flex cursor-default items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white\"\n        onMouseEnter={openSoon}\n        onMouseLeave={closeSoon}\n        onFocus={openSoon}\n        onBlur={closeSoon}\n      >\n        {children ?? <span className=\"font-medium\">Info</span>}\n        <Info size={16} className=\"text-neutral-400 dark:text-neutral-500\" aria-hidden />\n      </div>\n\n      {/* Tooltip (AnimatePresence for smooth exit) */}\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {show && (\n          <motion.div\n            key=\"tooltip\"\n            role=\"tooltip\"\n            className={`absolute z-50 pointer-events-auto [will-change:transform,opacity,filter] ${position.className}`}\n            initial={position.hidden}\n            animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: \"blur(0px)\" }}\n            exit={position.hidden}\n            transition={{\n              opacity: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },\n              x: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },\n              y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },\n              scale: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },\n              filter: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },\n            }}\n            onMouseEnter={openSoon}\n            onMouseLeave={closeSoon}\n          >\n            <div className=\"w-max max-w-[260px] break-words rounded-lg bg-neutral-900 px-2 py-1.5 text-center text-xs leading-relaxed text-white shadow-xl whitespace-normal dark:bg-neutral-700\">\n              {content}\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Interaction Kit · Tooltip",
+      "url": "https://interactionkit.org/demo/tooltip/",
+      "license": "MIT",
+      "copyright": "© 2026 Armond Schneider"
+    },
+    "written": "Copied from Interaction Kit under MIT, adapted for this shelf"
+  }
+}

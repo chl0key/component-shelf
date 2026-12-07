@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hydration-widget",
+  "type": "registry:ui",
+  "title": "Hydration widget",
+  "description": "A tall bottle card whose water level rises each time you tap to log a glass.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/hydration-widget/hydration-widget.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/widgets/hydration-widget.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useId,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type HydrationWidgetProps = Readonly<\n  {\n    glasses?: number;\n    goal?: number;\n    label?: string;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Hydration — tall bottle card, tap to fill one more glass.\nexport const HydrationWidget = forwardRef<\n  HTMLButtonElement,\n  HydrationWidgetProps\n>(\n  (\n    {\n      className,\n      glasses: defaultGlasses = 5,\n      goal = 8,\n      label = \"glasses\",\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [glasses, setGlasses] = useState(defaultGlasses);\n    const fill = Math.min(1, glasses / goal);\n    const clipId = useId();\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-label=\"Log a glass of water\"\n        data-slot=\"hydration-widget\"\n        onClick={(event) => {\n          setGlasses((prev) => (prev >= goal ? 0 : prev + 1));\n          onClick?.(event);\n        }}\n        className={cn(\n          \"flex h-60 w-36 cursor-pointer flex-col items-center rounded-[2rem] border border-border/80 bg-background px-5 pt-5 pb-6 font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"w-full text-left\">\n          <span className=\"text-3xl leading-none font-light text-foreground tabular-nums\">\n            {glasses}\n          </span>\n          <span className=\"ml-0.5 text-sm text-muted-foreground\">/{goal}</span>\n          <p className=\"mt-1 text-xs text-muted-foreground\">{label}</p>\n        </div>\n\n        <div className=\"relative mt-5 flex flex-1 items-end justify-center\">\n          <svg viewBox=\"0 0 64 120\" className=\"h-full w-14\" aria-hidden>\n            <defs>\n              <clipPath id={clipId}>\n                <rect x=\"12\" y=\"18\" width=\"40\" height=\"94\" rx=\"18\" />\n              </clipPath>\n            </defs>\n\n            <rect\n              x=\"26\"\n              y=\"6\"\n              width=\"12\"\n              height=\"10\"\n              rx=\"3\"\n              fill=\"none\"\n              stroke=\"#D4D4D4\"\n              strokeWidth=\"1.5\"\n            />\n            <rect\n              x=\"12\"\n              y=\"18\"\n              width=\"40\"\n              height=\"94\"\n              rx=\"18\"\n              fill=\"none\"\n              stroke=\"#D4D4D4\"\n              strokeWidth=\"1.5\"\n            />\n\n            <rect\n              x=\"12\"\n              y={18 + 94 * (1 - fill)}\n              width=\"40\"\n              height={94 * fill}\n              fill=\"#7DD3FC\"\n              clipPath={`url(#${clipId})`}\n              className=\"transition-all duration-300 ease-out\"\n            />\n          </svg>\n        </div>\n      </button>\n    );\n  },\n);\n\nHydrationWidget.displayName = \"HydrationWidget\";\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Hydration",
+      "url": "https://opensourceui.in/components/hydration",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

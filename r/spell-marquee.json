@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "description": "Infinite scrolling marquee component with customizable speed and direction.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/spell-marquee/spell-marquee.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Spell UI (https://spell.sh/docs/marquee), MIT. Copyright (c) 2025 Spell UI.\n// Adapted for Chloe's component shelf: styled-jsx (Next only) replaced by a plain <style> with shelf-unique keyframe names; the per-instance animation now sits in an inline style.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {\n  duration?: number;\n  pauseOnHover?: boolean;\n  direction?: \"left\" | \"right\" | \"up\" | \"down\";\n  fade?: boolean;\n  fadeAmount?: number;\n}\n\nexport function Marquee({\n  children,\n  className,\n  duration = 20,\n  pauseOnHover = false,\n  direction = \"left\",\n  fade = true,\n  fadeAmount = 10,\n  ...props\n}: MarqueeProps) {\n  const containerRef = React.useRef<HTMLDivElement>(null);\n  const [isPaused, setIsPaused] = React.useState(false);\n\n  const items = React.Children.toArray(children);\n  const isVertical = direction === \"up\" || direction === \"down\";\n  const animationName = isVertical\n    ? (direction === \"up\" ? \"spell-marquee-scroll-y\" : \"spell-marquee-scroll-y-reverse\")\n    : (direction === \"left\" ? \"spell-marquee-scroll\" : \"spell-marquee-scroll-reverse\");\n\n  return (\n    <>\n      <style>\n        {`\n        @keyframes spell-marquee-scroll {\n          from {\n            transform: translateX(0);\n          }\n          to {\n            transform: translateX(-50%);\n          }\n        }\n\n        @keyframes spell-marquee-scroll-reverse {\n          from {\n            transform: translateX(-50%);\n          }\n          to {\n            transform: translateX(0);\n          }\n        }\n\n        @keyframes spell-marquee-scroll-y {\n          from {\n            transform: translateY(0);\n          }\n          to {\n            transform: translateY(-50%);\n          }\n        }\n\n        @keyframes spell-marquee-scroll-y-reverse {\n          from {\n            transform: translateY(-50%);\n          }\n          to {\n            transform: translateY(0);\n          }\n        }\n\n      `}\n      </style>\n      <div\n        ref={containerRef}\n        className={cn(\n          \"flex w-full overflow-hidden\",\n          isVertical && \"flex-col\",\n          className,\n        )}\n        style={{\n          ...(fade && {\n            maskImage: isVertical\n              ? `linear-gradient(to bottom, transparent 0%, black ${fadeAmount}%, black ${\n                100 - fadeAmount\n              }%, transparent 100%)`\n              : `linear-gradient(to right, transparent 0%, black ${fadeAmount}%, black ${\n                100 - fadeAmount\n              }%, transparent 100%)`,\n            WebkitMaskImage: isVertical\n              ? `linear-gradient(to bottom, transparent 0%, black ${fadeAmount}%, black ${\n                100 - fadeAmount\n              }%, transparent 100%)`\n              : `linear-gradient(to right, transparent 0%, black ${fadeAmount}%, black ${\n                100 - fadeAmount\n              }%, transparent 100%)`,\n          }),\n        }}\n        onMouseEnter={() => pauseOnHover && setIsPaused(true)}\n        onMouseLeave={() => pauseOnHover && setIsPaused(false)}\n        {...props}\n      >\n        <div\n          className={cn(\n            \"marquee-scroller flex shrink-0\",\n            isVertical && \"flex-col\",\n          )}\n          style={{\n            animation: `${animationName} ${duration}s linear infinite`,\n            animationPlayState: isPaused ? \"paused\" : \"running\",\n          }}\n        >\n          {items.map((item, index) => (\n            <div\n              key={`first-${index}`}\n              className={cn(\"flex shrink-0\", isVertical && \"w-full\")}\n            >\n              {item}\n            </div>\n          ))}\n          {items.map((item, index) => (\n            <div\n              key={`second-${index}`}\n              className={cn(\"flex shrink-0\", isVertical && \"w-full\")}\n            >\n              {item}\n            </div>\n          ))}\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Spell UI · Marquee",
+      "url": "https://spell.sh/docs/marquee",
+      "license": "MIT",
+      "copyright": "© 2025 Spell UI"
+    },
+    "written": "Copied from Spell UI under MIT, adapted for this shelf"
+  }
+}

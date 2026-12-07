@@ -1,0 +1,1 @@
+import{n as e}from"./shared-Arf_fccI.js";var t=/jsdom|happydom/.test(e);export{t};

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "primitives-spinning-text",
+  "type": "registry:ui",
+  "title": "Spinning text",
+  "description": "Text laid around a circle that rotates continuously.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives-spinning-text/primitives-spinning-text.tsx",
+      "type": "registry:ui",
+      "content": "// From Motion Primitives (https://github.com/ibelick/motion-primitives/blob/main/components/core/spinning-text.tsx), MIT. Copyright (c) 2024 ibelick.\n// Adapted for Chloe's component shelf: imports point at files in this folder, type-only fixes for this repo's TypeScript and motion versions.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from '@/lib/utils';\nimport { motion, Transition, Variants } from 'motion/react';\nimport React, { CSSProperties } from 'react';\n\nexport type SpinningTextProps = {\n  children: string;\n  style?: CSSProperties;\n  duration?: number;\n  className?: string;\n  reverse?: boolean;\n  fontSize?: number;\n  radius?: number;\n  transition?: Transition;\n  variants?: {\n    container?: Variants;\n    item?: Variants;\n  };\n};\n\nconst BASE_TRANSITION = {\n  repeat: Infinity,\n  ease: 'linear',\n};\n\nconst BASE_ITEM_VARIANTS = {\n  hidden: {\n    opacity: 1,\n  },\n  visible: {\n    opacity: 1,\n  },\n};\n\nexport function SpinningText({\n  children,\n  duration = 10,\n  style,\n  className,\n  reverse = false,\n  fontSize = 1,\n  radius = 5,\n  transition,\n  variants,\n}: SpinningTextProps) {\n  const letters = children.split('');\n  const totalLetters = letters.length;\n\n  const finalTransition = {\n    ...BASE_TRANSITION,\n    ...transition,\n    duration: (transition as { duration?: number })?.duration ?? duration,\n  };\n\n  const containerVariants = {\n    visible: { rotate: reverse ? -360 : 360 },\n    ...variants?.container,\n  };\n\n  const itemVariants = {\n    ...BASE_ITEM_VARIANTS,\n    ...variants?.item,\n  };\n\n  return (\n    <motion.div\n      className={cn('relative', className)}\n      style={{\n        ...style,\n      }}\n      initial='hidden'\n      animate='visible'\n      variants={containerVariants}\n      transition={finalTransition as React.ComponentProps<typeof motion.div>[\"transition\"]}\n    >\n      {letters.map((letter, index) => (\n        <motion.span\n          aria-hidden='true'\n          key={`${index}-${letter}`}\n          variants={itemVariants}\n          className='absolute left-1/2 top-1/2 inline-block'\n          style={\n            {\n              '--index': index,\n              '--total': totalLetters,\n              '--font-size': fontSize,\n              '--radius': radius,\n              fontSize: `calc(var(--font-size, 2) * 1rem)`,\n              transform: `\n                  translate(-50%, -50%)\n                  rotate(calc(360deg / var(--total) * var(--index)))\n                  translateY(calc(var(--radius, 5) * -1ch))\n                `,\n              transformOrigin: 'center',\n            } as React.CSSProperties\n          }\n        >\n          {letter}\n        </motion.span>\n      ))}\n      <span className='sr-only'>{children}</span>\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Motion Primitives · Spinning Text",
+      "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/spinning-text.tsx",
+      "license": "MIT",
+      "copyright": "© 2024 ibelick"
+    },
+    "written": "Copied from Motion Primitives under MIT, adapted for this shelf"
+  }
+}

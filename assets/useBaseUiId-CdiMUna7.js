@@ -1,0 +1,1 @@
+import{t as e}from"./useId-DdwX9Lsr.js";function t(t){return e(t,`base-ui`)}export{t};

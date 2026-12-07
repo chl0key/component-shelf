@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "origin-sonner",
+  "type": "registry:ui",
+  "title": "Sonner toaster",
+  "description": "The Sonner toast area, themed to follow light and dark mode.",
+  "dependencies": [
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/origin-sonner/origin-sonner.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Origin UI (https://coss.com/origin/notification), MIT. Copyright (c) 2025 coss.com and Origin UI.\n// Adapted for Chloe's component shelf: imports point at files in this folder; next-themes swapped for the shelf theme.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\nimport { useSyncExternalStore } from \"react\";\n\n// Shelf swap for next-themes: read the theme from <html data-theme=\"light|dark\">.\nfunction subscribeTheme(onChange: () => void) {\n  const observer = new MutationObserver(onChange);\n  observer.observe(document.documentElement, { attributeFilter: [\"data-theme\"], attributes: true });\n  return () => observer.disconnect();\n}\nfunction useTheme() {\n  const theme = useSyncExternalStore(\n    subscribeTheme,\n    () => document.documentElement.dataset.theme ?? \"system\",\n    () => \"system\",\n  );\n  return { theme };\n}\nimport { Toaster as Sonner, type ToasterProps } from \"sonner\";\n\nconst Toaster = ({ ...props }: ToasterProps) => {\n  const { theme = \"system\" } = useTheme();\n\n  return (\n    <Sonner\n      className=\"toaster group\"\n      style={\n        {\n          \"--normal-bg\": \"var(--popover)\",\n          \"--normal-border\": \"var(--border)\",\n          \"--normal-text\": \"var(--popover-foreground)\",\n        } as React.CSSProperties\n      }\n      theme={theme as ToasterProps[\"theme\"]}\n      toastOptions={{\n        classNames: {\n          description: \"text-muted-foreground!\",\n        },\n      }}\n      {...props}\n    />\n  );\n};\n\nexport { Toaster };\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Origin UI · Sonner toaster",
+      "url": "https://coss.com/origin/notification",
+      "license": "MIT",
+      "copyright": "© 2025 coss.com and Origin UI"
+    },
+    "written": "Copied from Origin UI under MIT, adapted for this shelf"
+  }
+}

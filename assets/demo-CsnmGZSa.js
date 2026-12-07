@@ -1,0 +1,94 @@
+import{At as e,It as t,Nt as n}from"./index-DlHoi3o8.js";import{t as r}from"./utils-Bf1by-XQ.js";var i=t(n(),1),a=e(),o=i.forwardRef(({className:e,size:t=20,color:n=`currentColor`,...i},o)=>{let s=Array(12).fill(0);return(0,a.jsxs)(`div`,{ref:o,className:r(`spell-bars-wrapper`,e),style:{"--spinner-size":`${t}px`,"--spinner-color":n},...i,children:[(0,a.jsx)(`div`,{className:`spell-bars-spinner`,children:s.map((e,t)=>(0,a.jsx)(`div`,{className:`spell-bars-bar`},`spinner-bar-${t}`))}),(0,a.jsx)(`style`,{children:`
+          .spell-bars-wrapper {
+            height: var(--spinner-size, 20px);
+            width: var(--spinner-size, 20px);
+          }
+
+          .spell-bars-spinner {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            height: var(--spinner-size, 20px);
+            width: var(--spinner-size, 20px);
+          }
+
+          .spell-bars-bar {
+            animation: spell-bars-spin 1.2s linear infinite;
+            background: var(--spinner-color);
+            border-radius: 6px;
+            height: 8%;
+            left: -10%;
+            position: absolute;
+            top: -3.9%;
+            width: 24%;
+          }
+
+          .spell-bars-bar:nth-child(1) {
+            animation-delay: -1.2s;
+            transform: rotate(0.0001deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(2) {
+            animation-delay: -1.1s;
+            transform: rotate(30deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(3) {
+            animation-delay: -1s;
+            transform: rotate(60deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(4) {
+            animation-delay: -0.9s;
+            transform: rotate(90deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(5) {
+            animation-delay: -0.8s;
+            transform: rotate(120deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(6) {
+            animation-delay: -0.7s;
+            transform: rotate(150deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(7) {
+            animation-delay: -0.6s;
+            transform: rotate(180deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(8) {
+            animation-delay: -0.5s;
+            transform: rotate(210deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(9) {
+            animation-delay: -0.4s;
+            transform: rotate(240deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(10) {
+            animation-delay: -0.3s;
+            transform: rotate(270deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(11) {
+            animation-delay: -0.2s;
+            transform: rotate(300deg) translate(146%);
+          }
+
+          .spell-bars-bar:nth-child(12) {
+            animation-delay: -0.1s;
+            transform: rotate(330deg) translate(146%);
+          }
+
+          @keyframes spell-bars-spin {
+            0% {
+              opacity: 1;
+            }
+            100% {
+              opacity: 0.15;
+            }
+          }
+        `})]})});o.displayName=`SpellUI.BarsSpinner`;function s(){return(0,a.jsx)(o,{})}export{s as default};

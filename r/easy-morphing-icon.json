@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "easy-morphing-icon",
+  "type": "registry:ui",
+  "title": "Morphing Icon",
+  "description": "Smooth cross-fade rotation morphing between two icons or states.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/easy-morphing-icon/easy-morphing-icon.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From EasyUI (https://github.com/Surajmaurya1/easyui/blob/main/src/components/ui/MorphingIcon.tsx), MIT. Copyright (c) 2026 Suraj Maurya.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react, EasyUI theme tokens mapped to shelf tokens, helper files copied into this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport * as React from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MorphingIconProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"children\"> {\n  from: React.ReactNode;\n  to: React.ReactNode;\n  active?: boolean;\n  duration?: number;\n  size?: number;\n}\n\nexport function MorphingIcon({\n  from,\n  to,\n  active = false,\n  duration = 0.3,\n  size = 20,\n  className,\n  ...props\n}: MorphingIconProps) {\n  return (\n    <div\n      className={cn(\n        \"relative inline-flex shrink-0 items-center justify-center\",\n        className,\n      )}\n      style={{\n        width: size,\n        height: size,\n      }}\n      {...props}\n    >\n      <motion.div\n        className=\"absolute inset-0 flex items-center justify-center\"\n        initial={false}\n        animate={{\n          opacity: active ? 0 : 1,\n          scale: active ? 0.65 : 1,\n          rotate: active ? -90 : 0,\n        }}\n        transition={{\n          duration,\n          ease: [0.4, 0, 0.2, 1],\n        }}\n        aria-hidden={active}\n      >\n        {from}\n      </motion.div>\n\n      <motion.div\n        className=\"absolute inset-0 flex items-center justify-center\"\n        initial={false}\n        animate={{\n          opacity: active ? 1 : 0,\n          scale: active ? 1 : 0.65,\n          rotate: active ? 0 : 90,\n        }}\n        transition={{\n          duration,\n          ease: [0.4, 0, 0.2, 1],\n        }}\n        aria-hidden={!active}\n      >\n        {to}\n      </motion.div>\n    </div>\n  );\n}\n\nexport default MorphingIcon;\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "EasyUI · Morphing Icon",
+      "url": "https://easyui.site/components/morphing-icon",
+      "license": "MIT",
+      "copyright": "© 2026 Suraj Maurya"
+    },
+    "written": "Copied from EasyUI under MIT, adapted for this shelf"
+  }
+}

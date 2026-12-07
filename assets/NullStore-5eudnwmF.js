@@ -1,0 +1,1 @@
+import{t as e}from"./ReactStore-Bd34_7Ma.js";var t=class extends e{setState(e){}update(e){}set(e,t){}notifyAll(){}};export{t};

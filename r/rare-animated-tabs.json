@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-animated-tabs",
+  "type": "registry:ui",
+  "title": "Animated tabs",
+  "description": "A glassy pill tab bar where the active pill springs between tabs and a soft highlight follows the hover.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-animated-tabs/rare-animated-tabs.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/AnimatedTab/AnimatedTab.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: framer-motion to motion/react, black/white/zinc swapped for shelf tokens, layoutIds scoped per instance with useId.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useId, useState } from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface Tab {\n  id: string;\n  label: string;\n}\n\ninterface AnimatedTabsProps {\n  tabs: Tab[];\n  activeTab: string;\n  onChange: (id: string) => void;\n  className?: string;\n}\n\nexport const AnimatedTabs: React.FC<AnimatedTabsProps> = ({ tabs, activeTab, onChange, className }) => {\n  const [hoveredTab, setHoveredTab] = useState<string | null>(null);\n  const uid = useId();\n\n  return (\n    <div\n      className={cn(\n        \"flex flex-row flex-nowrap items-center justify-center gap-1 rounded-full p-1 sm:gap-0 sm:p-1.5\",\n        \"bg-background/60\", // glass effect\n        \"border border-border\",\n        \"backdrop-blur-xl\",\n        \"shadow-2xl\",\n        \"max-w-full\",\n        className\n      )}\n    >\n      {tabs.map((tab) => {\n        const isActive = activeTab === tab.id;\n        const isHovered = hoveredTab === tab.id;\n\n        return (\n          <motion.button\n            key={tab.id}\n            onClick={() => onChange(tab.id)}\n            onMouseEnter={() => setHoveredTab(tab.id)}\n            onMouseLeave={() => setHoveredTab(null)}\n            whileTap={{ scale: 0.95 }}\n            className={cn(\n              \"relative z-10 cursor-pointer rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200 outline-none sm:px-4 sm:py-2.5 sm:text-sm\",\n              isActive ? \"text-background\" : \"text-muted-foreground hover:text-foreground\"\n            )}\n            style={{ WebkitTapHighlightColor: \"transparent\" }}\n          >\n            {/* Active pill with \"transferring\" shadow */}\n            {isActive && (\n              <motion.div\n                layoutId={`${uid}-active-pill`}\n                className=\"absolute inset-0 z-[-1] rounded-full bg-foreground shadow-xl\"\n                transition={{ type: \"spring\", stiffness: 320, damping: 32, mass: 0.9 }}\n              />\n            )}\n\n            {/* Hover background - subtle highlight */}\n            {isHovered && !isActive && (\n              <motion.div\n                layoutId={`${uid}-hover-pill`}\n                className=\"absolute inset-0 z-[-1] rounded-full bg-foreground/5\"\n                initial={{ opacity: 0 }}\n                animate={{ opacity: 1 }}\n                exit={{ opacity: 0 }}\n                transition={{ duration: 0.15 }}\n              />\n            )}\n\n            <span className=\"relative z-10\">{tab.label}</span>\n          </motion.button>\n        );\n      })}\n    </div>\n  );\n};\n\nexport default AnimatedTabs;\n"
+    }
+  ],
+  "categories": [
+    "Navigation"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · AnimatedTab",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/AnimatedTab/AnimatedTab.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

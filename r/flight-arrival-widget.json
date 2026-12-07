@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flight-arrival-widget",
+  "type": "registry:ui",
+  "title": "Flight arrival widget",
+  "description": "A countdown-to-landing tile with airports and a plane moving along a progress bar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/flight-arrival-widget/flight-arrival-widget.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/widgets/flight-arrival-widget.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { PlaneTakeoff } from \"lucide-react\";\n\n// Flight arrival countdown card — departure and arrival airports with minutes remaining.\nexport type FlightArrivalWidgetProps = Readonly<\n  {\n    // Minutes until arrival — drives the countdown label.\n    arrivalMinutes?: number;\n    // Departure airport details shown on the left.\n    departure?: { time: string; code: string; city: string };\n    // Arrival airport details shown on the right.\n    arrival?: { time: string; code: string; city: string };\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const FlightArrivalWidget = forwardRef<\n  HTMLDivElement,\n  FlightArrivalWidgetProps\n>(\n  (\n    {\n      className,\n      arrivalMinutes = 53,\n      departure = { time: \"14:30\", code: \"LHR\", city: \"London\" },\n      arrival = { time: \"16:30\", code: \"IST\", city: \"India\" },\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"flight-arrival-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col justify-between rounded-3xl bg-neutral-900 p-4 font-sans text-white shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div>\n        <p className=\"text-[11px] text-neutral-400\">Arrival in</p>\n        <p className=\"text-2xl font-bold\">{arrivalMinutes}min</p>\n      </div>\n\n      <div className=\"space-y-2\">\n        <div className=\"flex justify-between text-[10px]\">\n          <div>\n            <p className=\"font-semibold\">{departure.time}</p>\n            <p className=\"text-neutral-400\">\n              {departure.code} {departure.city}\n            </p>\n          </div>\n          <div className=\"text-right\">\n            <p className=\"font-semibold\">{arrival.time}</p>\n            <p className=\"text-neutral-400\">\n              {arrival.code} {arrival.city}\n            </p>\n          </div>\n        </div>\n\n        <div className=\"relative flex items-center\">\n          <div className=\"h-1 flex-1 rounded-full bg-orange-500\" />\n          <div className=\"absolute left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-neutral-800\">\n            <PlaneTakeoff size={12} className=\"text-orange-400\" />\n          </div>\n          <div className=\"h-1 flex-1 rounded-full border border-dashed border-neutral-600 bg-transparent\" />\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nFlightArrivalWidget.displayName = \"FlightArrivalWidget\";\n"
+    }
+  ],
+  "categories": [
+    "Data display"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Flight Arrival",
+      "url": "https://opensourceui.in/components/flight-arrival",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

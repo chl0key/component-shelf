@@ -1,0 +1,1 @@
+import{t as e}from"./ik-image-viewer-CB1BXXPf.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`w-64`,children:(0,n.jsx)(e,{src:`https://images.unsplash.com/photo-1681747971529-32b0cb0b6b25?q=80&w=1200&auto=format&fit=crop`,alt:`Coastal photograph`,caption:`An afternoon by the sea`})})}export{r as default};

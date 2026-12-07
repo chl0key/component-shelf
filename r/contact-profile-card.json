@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contact-profile-card",
+  "type": "registry:ui",
+  "title": "Contact profile card",
+  "description": "Museum placard contact directory, mono labels, serif name, and typographic rows without icon clutter.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/contact-profile-card/contact-profile-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/profile/contact-profile-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/link swapped for a plain anchor, the author's personal details in the defaults replaced with generic ones.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\n\nimport { cn } from \"@/lib/utils\";\n\ntype ContactField = Readonly<{\n  label: string;\n  value: string;\n  href?: string;\n}>;\n\nexport type ContactProfileCardProps = Readonly<\n  {\n    name?: string;\n    title?: string;\n    email?: string;\n    phone?: string;\n    location?: string;\n    website?: string;\n    websiteHref?: string;\n    catalogRef?: string;\n  } & ComponentPropsWithoutRef<\"article\">\n>;\n\nfunction ContactFieldRow({ label, value, href }: ContactField) {\n  const valueClassName =\n    \"text-right text-sm text-neutral-800 transition-colors group-hover:text-neutral-950\";\n\n  return (\n    <div className=\"group grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-1.5\">\n      <span className=\"font-mono text-[9px] tracking-[0.18em] text-neutral-400 uppercase\">\n        {label}\n      </span>\n      {href && href !== \"#\" ? (\n        <a href={href} className={cn(valueClassName, \"hover:underline\")}>\n          {value}\n        </a>\n      ) : (\n        <span className={valueClassName}>{value}</span>\n      )}\n    </div>\n  );\n}\n\n// Contact profile — museum placard directory entry, typography only.\nexport const ContactProfileCard = forwardRef<\n  HTMLElement,\n  ContactProfileCardProps\n>(\n  (\n    {\n      className,\n      name = \"Ada Park\",\n      title = \"Product engineer\",\n      email = \"ada@example.com\",\n      phone = \"+91 98765 43210\",\n      location = \"Kolkata, India\",\n      website = \"example.com\",\n      websiteHref = \"https://example.com\",\n      catalogRef = \"DIR · CONTACT\",\n      ...props\n    },\n    ref,\n  ) => (\n    <article\n      ref={ref}\n      data-slot=\"contact-profile-card\"\n      className={cn(\n        \"w-80 rounded-sm border border-neutral-200 bg-[#faf8f5] px-5 py-4 font-sans shadow-sm\",\n        className,\n      )}\n      {...props}\n    >\n      <p className=\"font-mono text-[9px] tracking-[0.22em] text-neutral-400 uppercase\">\n        {catalogRef}\n      </p>\n\n      <h3 className=\"mt-3 font-serif text-xl leading-snug text-neutral-900\">\n        {name}\n      </h3>\n      <p className=\"mt-1 text-xs text-neutral-500\">{title}</p>\n\n      <div className=\"mt-4 space-y-0.5 border-t border-neutral-200 pt-3\">\n        <ContactFieldRow label=\"Email\" value={email} href={`mailto:${email}`} />\n        <ContactFieldRow\n          label=\"Phone\"\n          value={phone}\n          href={`tel:${phone.replace(/\\s/g, \"\")}`}\n        />\n        <ContactFieldRow label=\"Location\" value={location} />\n        <ContactFieldRow label=\"Web\" value={website} href={websiteHref} />\n      </div>\n    </article>\n  ),\n);\n\nContactProfileCard.displayName = \"ContactProfileCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Contact profile card",
+      "url": "https://opensourceui.in/components/contact-profile",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

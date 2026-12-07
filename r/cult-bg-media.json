@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-bg-media",
+  "type": "registry:ui",
+  "title": "Background media",
+  "description": "A full-width hero background that shows an image or a muted looping video with an optional overlay.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/cult-bg-media/cult-bg-media.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\n// From Cult UI (https://www.cult-ui.com/docs/components/bg-media), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useRef, useState } from \"react\"\nimport { cva } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Make sure this utility exists in your project for combining class names\n\n// Define the type for the variant and type props\ntype OverlayVariant = \"none\" | \"light\" | \"dark\"\ntype MediaType = \"image\" | \"video\"\n\n// Update the cva call with these types\nconst backgroundVariants = cva(\n  \"relative h-screen max-h-[1000px] min-h-[500px] w-full lg:min-h-[600px]\",\n  {\n    variants: {\n      overlay: {\n        none: \"\",\n        light:\n          \"before:absolute before:inset-0 before:bg-white before:opacity-30\",\n        dark: \"before:absolute before:inset-0 before:bg-black before:opacity-30\",\n      },\n      type: {\n        image: \"\",\n        video: \"z-10\",\n      },\n    },\n    defaultVariants: {\n      overlay: \"none\",\n      type: \"image\",\n    },\n  }\n)\n\ninterface BackgroundMediaProps {\n  variant?: OverlayVariant\n  type?: MediaType\n  src: string\n  alt?: string\n}\n\nexport const BackgroundMedia: React.FC<BackgroundMediaProps> = ({\n  variant = \"light\",\n  type = \"image\",\n  src,\n  alt = \"\",\n}) => {\n  const [isPlaying, setIsPlaying] = useState(true)\n  const mediaRef = useRef<HTMLVideoElement | null>(null)\n\n  const toggleMediaPlay = () => {\n    if (type === \"video\" && mediaRef.current) {\n      if (isPlaying) {\n        mediaRef.current.pause()\n      } else {\n        mediaRef.current.play()\n      }\n      setIsPlaying(!isPlaying)\n    }\n  }\n\n  const mediaClasses = cn(\n    backgroundVariants({ overlay: variant, type }),\n    \"overflow-hidden\"\n  )\n\n  const renderMedia = () => {\n    if (type === \"video\") {\n      return (\n        <video\n          ref={mediaRef}\n          aria-hidden=\"true\"\n          muted\n          className=\"pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300\"\n          autoPlay\n          playsInline\n        >\n          <source src={src} type=\"video/mp4\" />\n          Your browser does not support the video tag.\n        </video>\n      )\n    } else {\n      return (\n        <img\n          src={src}\n          alt={alt}\n          className=\"absolute inset-0 h-full w-full rounded-br-[88px] object-cover\"\n          loading=\"eager\"\n        />\n      )\n    }\n  }\n\n  return (\n    <div className={mediaClasses}>\n      {renderMedia()}\n      {type === \"video\" && (\n        <button\n          aria-label={isPlaying ? \"Pause video\" : \"Play video\"}\n          className=\"absolute right-4 bottom-4 z-50 bg-gray-900 px-4 py-2 text-white hover:bg-gray-700 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:outline-none\"\n          onClick={toggleMediaPlay}\n        >\n          {isPlaying ? \"Pause\" : \"Play\"}\n        </button>\n      )}\n    </div>\n  )\n}\n\nexport default BackgroundMedia\n"
+    }
+  ],
+  "categories": [
+    "Backgrounds"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Background media",
+      "url": "https://www.cult-ui.com/docs/components/bg-media",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

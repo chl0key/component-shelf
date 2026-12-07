@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-glass-shimmer-button",
+  "type": "registry:ui",
+  "title": "Glass shimmer button",
+  "description": "A pill button with a light streak that sweeps across it on a loop.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-glass-shimmer-button/rare-glass-shimmer-button.tsx",
+      "type": "registry:ui",
+      "content": "// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/GlassShimmerButton/GlassShimmerButton.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: styled-jsx keyframes moved to a plain <style> tag, neutral fills swapped for foreground/background tokens.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface GlassShimmerButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  children: React.ReactNode;\n}\n\nexport function GlassShimmerButton({ children, className, ...props }: GlassShimmerButtonProps) {\n  return (\n    <>\n      <style>{`\n        @keyframes rare-glass-shimmer {\n          0% { transform: translateX(-150%) skewX(-20deg); }\n          100% { transform: translateX(150%) skewX(-20deg); }\n        }\n      `}</style>\n      <button\n        className={cn(\n          \"group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full\",\n          \"border border-white/10 px-8 py-3\",\n          \"text-base font-medium text-background transition-all duration-300\",\n          \"hover:scale-105 active:scale-95\",\n          \"shadow-[0_0_20px_rgba(0,0,0,0.1)] backdrop-blur-md\",\n          \"bg-foreground/90 hover:bg-foreground\",\n          className\n        )}\n        {...props}\n      >\n        {/* Shimmer animation element */}\n        <div\n          className=\"pointer-events-none absolute inset-0 -z-10 h-full w-full\"\n          style={{\n            background: \"linear-gradient(to right, transparent, color-mix(in oklab, var(--background) 45%, transparent) 50%, transparent)\",\n            animation: \"rare-glass-shimmer 2.5s infinite linear\",\n            width: \"200%\",\n            left: \"-50%\",\n          }}\n        />\n\n        {/* Static glass gloss top */}\n        <div className=\"absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent opacity-50\" />\n\n        {/* Static glass gloss bottom */}\n        <div className=\"absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent opacity-30\" />\n\n        {/* Content */}\n        <span className=\"relative z-10 tracking-wide drop-shadow-sm\">{children}</span>\n\n        {/* Local glow on hover */}\n        <div className=\"absolute inset-0 -z-10 bg-white/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100\" />\n      </button>\n    </>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · GlassShimmerButton",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/GlassShimmerButton/GlassShimmerButton.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./cult-gateway-route-illustration-6ZRKx4cE.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`w-full max-w-[264px]`,children:(0,n.jsx)(e,{})})}export{r as default};

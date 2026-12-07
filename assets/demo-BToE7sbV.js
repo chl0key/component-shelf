@@ -1,0 +1,1 @@
+import{t as e}from"./ll-handwritten-Ce0ONf_E.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{as:`p`,className:`font-script text-2xl`,children:`ask sam about the pond, and bring the big umbrella!`})}function i(){return(0,n.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,n.jsx)(r,{})})}export{i as default};

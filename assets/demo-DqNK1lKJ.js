@@ -1,0 +1,11 @@
+var e=`import { TextShimmer } from "./beui-text-shimmer";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col gap-4">
+      <TextShimmer className="text-3xl font-semibold">Loading projects…</TextShimmer>
+      <TextShimmer duration={1.5} className="text-sm">Faster shimmer</TextShimmer>
+    </div>
+  );
+}
+`;export{e as default};

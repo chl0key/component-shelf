@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "easy-animated-number",
+  "type": "registry:ui",
+  "title": "Animated Number Morph",
+  "description": "Independent column digit rolling physics for metrics and financial dashboards.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/easy-animated-number/easy-animated-number.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From EasyUI (https://github.com/Surajmaurya1/easyui/blob/main/src/components/ui/AnimatedNumber.tsx), MIT. Copyright (c) 2026 Suraj Maurya.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react, EasyUI theme tokens mapped to shelf tokens, helper files copied into this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useEffect } from 'react';\nimport { motion, useSpring, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AnimatedNumberProps {\n  /** Numeric value to animate to */\n  value: number;\n  /** Number of decimal places (default: 0) */\n  decimals?: number;\n  /** Prepend text or currency symbol (e.g. \"$\", \"+\") */\n  prefix?: string;\n  /** Append text (e.g. \"%\", \" users\", \"ms\") */\n  suffix?: string;\n  /** Spring physics stiffness */\n  stiffness?: number;\n  /** Spring physics damping */\n  damping?: number;\n  /** Mass of spring */\n  mass?: number;\n  /** Format as locale string (e.g. \"1,250\") */\n  useGrouping?: boolean;\n  /** Compact notation (e.g. 1.2M, 45K) */\n  compact?: boolean;\n  /** Custom class name */\n  className?: string;\n}\n\n// Single Digit Rolling Column\nconst DigitColumn: React.FC<{\n  digit: string;\n  stiffness?: number;\n  damping?: number;\n  mass?: number;\n}> = ({ digit, stiffness = 160, damping = 18, mass = 0.8 }) => {\n  const isNumber = !isNaN(parseInt(digit, 10));\n  const numValue = isNumber ? parseInt(digit, 10) : 0;\n\n  const spring = useSpring(numValue, {\n    stiffness,\n    damping,\n    mass,\n  });\n\n  const y = useTransform(spring, (current) => `-${current * 10}%`);\n\n  useEffect(() => {\n    spring.set(numValue);\n  }, [spring, numValue]);\n\n  if (!isNumber) {\n    return <span className=\"inline-block\">{digit}</span>;\n  }\n\n  return (\n    <div className=\"inline-block relative overflow-hidden h-[1.15em] leading-[1.15em] w-[0.58em] text-center\">\n      <motion.div\n        style={{ y }}\n        className=\"flex flex-col select-none\"\n      >\n        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (\n          <div key={n} className=\"h-[1.15em] flex items-center justify-center\">\n            {n}\n          </div>\n        ))}\n      </motion.div>\n    </div>\n  );\n};\n\nexport const AnimatedNumber: React.FC<AnimatedNumberProps> = ({\n  value,\n  decimals = 0,\n  prefix = '',\n  suffix = '',\n  stiffness = 170,\n  damping = 22,\n  mass = 0.6,\n  useGrouping = true,\n  compact = false,\n  className,\n}) => {\n  const formatNumber = (val: number): string => {\n    if (compact) {\n      const formatter = new Intl.NumberFormat('en-US', {\n        notation: 'compact',\n        maximumFractionDigits: decimals,\n        minimumFractionDigits: decimals,\n      });\n      return formatter.format(val);\n    }\n\n    const fixed = Math.abs(val).toFixed(decimals);\n    const [intPart, decPart] = fixed.split('.');\n\n    let formattedInt = intPart;\n    if (useGrouping) {\n      formattedInt = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n    }\n\n    const sign = val < 0 ? '-' : '';\n    return decPart !== undefined ? `${sign}${formattedInt}.${decPart}` : `${sign}${formattedInt}`;\n  };\n\n  const formattedStr = formatNumber(value);\n  const chars = formattedStr.split('');\n\n  return (\n    <span\n      className={cn(\n        'inline-flex items-baseline font-mono tracking-tight text-[#FAFAFA] select-none',\n        className\n      )}\n      aria-label={`${prefix}${formattedStr}${suffix}`}\n    >\n      {prefix && <span className=\"mr-0.5\">{prefix}</span>}\n      <span className=\"inline-flex items-baseline overflow-hidden\">\n        {chars.map((char, index) => (\n          <DigitColumn\n            key={`${index}-${char === ',' || char === '.' || char === '-' ? char : 'num'}`}\n            digit={char}\n            stiffness={stiffness}\n            damping={damping}\n            mass={mass}\n          />\n        ))}\n      </span>\n      {suffix && <span className=\"ml-0.5\">{suffix}</span>}\n    </span>\n  );\n};\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "EasyUI · Animated Number Morph",
+      "url": "https://easyui.site/components/animated-number",
+      "license": "MIT",
+      "copyright": "© 2026 Suraj Maurya"
+    },
+    "written": "Copied from EasyUI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./origin-button-BBSIDnNU.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsxs)(`div`,{className:`inline-flex items-center gap-2`,children:[(0,n.jsx)(e,{variant:`ghost`,children:`Cancel`}),(0,n.jsx)(e,{children:`Save`})]})}export{r as default};

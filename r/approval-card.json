@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-card",
+  "type": "registry:ui",
+  "title": "Approval card",
+  "description": "An agent asking permission: what it wants to do, the exact command, and Allow or Deny.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/approval-card/approval-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\n\ntype ApprovalCardProps = {\n  title: string;\n  description?: string;\n  /** Lines shown in the details box, e.g. the command or the files touched. */\n  details?: string[];\n  approveLabel?: string;\n  denyLabel?: string;\n  onDecide?: (approved: boolean) => void;\n  className?: string;\n};\n\nexport function ApprovalCard({\n  title,\n  description,\n  details,\n  approveLabel = \"Allow\",\n  denyLabel = \"Deny\",\n  onDecide,\n  className = \"\",\n}: ApprovalCardProps) {\n  const [decision, setDecision] = useState<null | boolean>(null);\n\n  const decide = (approved: boolean) => {\n    setDecision(approved);\n    onDecide?.(approved);\n  };\n\n  return (\n    <motion.div\n      layout\n      className={`w-full max-w-sm rounded-xl border border-border bg-background p-4 text-sm shadow-sm ${className}`}\n    >\n      <div className=\"flex items-start gap-3\">\n        <span className=\"mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700\">\n          <svg viewBox=\"0 0 16 16\" className=\"size-3.5\" fill=\"currentColor\">\n            <path d=\"M8 1.5l6.5 12h-13L8 1.5zm0 4a.75.75 0 00-.75.75v3a.75.75 0 001.5 0v-3A.75.75 0 008 5.5zm0 6.25a.875.875 0 100-1.75.875.875 0 000 1.75z\" />\n          </svg>\n        </span>\n        <div className=\"min-w-0 flex-1\">\n          <p className=\"font-medium text-foreground\">{title}</p>\n          {description && <p className=\"mt-0.5 text-muted-foreground\">{description}</p>}\n          {details && details.length > 0 && (\n            <pre className=\"mt-3 overflow-x-auto rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground\">\n              {details.join(\"\\n\")}\n            </pre>\n          )}\n        </div>\n      </div>\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {decision === null ? (\n          <motion.div\n            key=\"actions\"\n            exit={{ opacity: 0, y: -4 }}\n            className=\"mt-4 flex justify-end gap-2\"\n          >\n            <button\n              type=\"button\"\n              onClick={() => decide(false)}\n              className=\"rounded-md border border-border px-3 py-1.5 text-foreground hover:bg-muted\"\n            >\n              {denyLabel}\n            </button>\n            <motion.button\n              type=\"button\"\n              whileTap={{ scale: 0.96 }}\n              onClick={() => decide(true)}\n              className=\"rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground\"\n            >\n              {approveLabel}\n            </motion.button>\n          </motion.div>\n        ) : (\n          <motion.p\n            key=\"result\"\n            initial={{ opacity: 0, y: 4 }}\n            animate={{ opacity: 1, y: 0 }}\n            className={`mt-4 text-right text-xs font-medium ${decision ? \"text-emerald-700\" : \"text-muted-foreground\"}`}\n          >\n            {decision ? \"Allowed\" : \"Denied\"}\n          </motion.p>\n        )}\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "AIcss approval card",
+        "url": "https://www.aicss.dev",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

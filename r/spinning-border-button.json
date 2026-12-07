@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinning-border-button",
+  "type": "registry:ui",
+  "title": "Spinning border button",
+  "description": "A compact graphite button whose edge turns into a rotating white beam on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/spinning-border-button/spinning-border-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From ThreeUI Community (https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/spinning-border-button.html), MIT. Copyright (c) 2026 Meng To.\n// Adapted for Chloe's component shelf: the button is rebuilt as a React component with Tailwind v4 classes; the Tailwind CDN script and the preview page's centering script are dropped.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type { ButtonHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SpinningBorderButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\"> & { label?: string };\n\nexport function SpinningBorderButton({ label = \"Request Demo\", className, type = \"button\", ...props }: SpinningBorderButtonProps) {\n  return (\n    <button\n      type={type}\n      className={cn(\"group relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full p-[1px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(255,255,255,0.1)]\", className)}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ffffff_100%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100\" />\n      <span aria-hidden=\"true\" className=\"absolute inset-0 rounded-full bg-zinc-800 transition-opacity duration-300 group-hover:opacity-0\" />\n      <span className=\"relative flex h-full w-full items-center justify-center gap-2 rounded-full bg-linear-to-b from-zinc-800 to-zinc-950 px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-300 group-hover:text-white\">\n        <span className=\"relative z-10\">{label}</span>\n        <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\" className=\"relative z-10 transition-transform duration-300 group-hover:translate-x-0.5\">\n          <path d=\"M5 12h14\" />\n          <path d=\"m12 5 7 7-7 7\" />\n        </svg>\n      </span>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "ThreeUI Community · Spinning Border Button",
+      "url": "https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/spinning-border-button.html",
+      "license": "MIT",
+      "copyright": "© 2026 Meng To"
+    },
+    "written": "Copied from ThreeUI Community under MIT, adapted for this shelf"
+  }
+}

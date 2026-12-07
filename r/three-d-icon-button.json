@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "three-d-icon-button",
+  "type": "registry:ui",
+  "title": "Tactile 3D icon",
+  "description": "Square 3D icon button, pass any icon as children and a required label for accessibility.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/three-d-icon-button/three-d-icon-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/buttons/three-d-icon-button.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type ThreeDIconButtonProps = Readonly<\n  {\n    children: ReactNode;\n    label: string;\n    variant?: \"solid\" | \"soft\" | \"muted\";\n  } & Omit<ComponentPropsWithoutRef<\"button\">, \"children\" | \"aria-label\">\n>;\n\nconst BEVEL_LIGHT =\n  \"shadow-[0_1px_1px_rgba(0,0,0,0.08),0_2px_4px_rgba(0,0,0,0.1),0_6px_12px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.35),inset_0_-2px_4px_rgba(0,0,0,0.08)]\";\nconst PRESSED_LIGHT =\n  \"active:shadow-[0_1px_1px_rgba(0,0,0,0.05),inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.04),inset_0_-1px_2px_rgba(0,0,0,0.05)]\";\n\nconst BEVEL_DARK =\n  \"shadow-[0_1px_1px_rgba(0,0,0,0.35),0_3px_6px_rgba(0,0,0,0.28),0_8px_16px_rgba(0,0,0,0.22),inset_0_1px_2px_rgba(255,255,255,0.14),inset_0_-3px_6px_rgba(0,0,0,0.55)]\";\nconst PRESSED_DARK =\n  \"active:shadow-[0_1px_2px_rgba(0,0,0,0.25),inset_0_2px_6px_rgba(0,0,0,0.55),inset_0_-1px_1px_rgba(255,255,255,0.06)]\";\n\nconst VARIANT = {\n  solid: cn(\n    \"bg-neutral-800 text-white hover:bg-neutral-700 active:bg-neutral-900\",\n    BEVEL_DARK,\n    PRESSED_DARK,\n  ),\n  soft: cn(\n    \"bg-muted text-foreground hover:text-foreground active:bg-muted\",\n    BEVEL_LIGHT,\n    PRESSED_LIGHT,\n  ),\n  muted: cn(\n    \"bg-muted text-muted-foreground hover:text-foreground active:bg-neutral-200\",\n    BEVEL_LIGHT,\n    PRESSED_LIGHT,\n  ),\n} as const;\n\n// Square 3D icon button — pass any lucide (or custom) icon as children.\nexport const ThreeDIconButton = forwardRef<\n  HTMLButtonElement,\n  ThreeDIconButtonProps\n>(\n  (\n    {\n      className,\n      children,\n      label,\n      variant = \"soft\",\n      type = \"button\",\n      disabled,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        type={type}\n        disabled={disabled}\n        aria-label={label}\n        data-slot=\"3d-icon-button\"\n        data-variant={variant}\n        className={cn(\n          \"inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none select-none\",\n          \"transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          \"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40\",\n          VARIANT[variant],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </button>\n    );\n  },\n);\n\nThreeDIconButton.displayName = \"ThreeDIconButton\";\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Tactile 3D Icon",
+      "url": "https://opensourceui.in/components/3d-icon-button",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

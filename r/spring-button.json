@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spring-button",
+  "type": "registry:ui",
+  "title": "Spring button",
+  "description": "A button that squashes on press and springs back.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/spring-button/spring-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { motion } from \"motion/react\";\n\ntype SpringButtonProps = ComponentProps<typeof motion.button> & {\n  variant?: \"solid\" | \"outline\";\n};\n\nexport function SpringButton({ variant = \"solid\", className = \"\", children, ...props }: SpringButtonProps) {\n  const look =\n    variant === \"solid\"\n      ? \"bg-primary text-primary-foreground\"\n      : \"border border-border bg-background text-foreground\";\n  return (\n    <motion.button\n      type=\"button\"\n      whileHover={{ scale: 1.03 }}\n      whileTap={{ scale: 0.92 }}\n      transition={{ type: \"spring\", stiffness: 600, damping: 18 }}\n      className={`rounded-full px-5 py-2.5 text-sm font-medium select-none ${look} ${className}`}\n      {...props}\n    >\n      {children}\n    </motion.button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Interaction Kit spring button",
+        "url": "https://interactionkit.org",
+        "license": "license unconfirmed"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

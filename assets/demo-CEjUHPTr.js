@@ -1,0 +1,1 @@
+import{t as e}from"./check-DJ_ybLPv.js";import{t}from"./origin-badge-C-rkBgHu.js";import{At as n}from"./index-DlHoi3o8.js";var r=n();function i(){return(0,r.jsxs)(t,{className:`gap-1`,variant:`outline`,children:[(0,r.jsx)(e,{"aria-hidden":`true`,className:`text-emerald-500`,size:12}),`Badge`]})}export{i as default};

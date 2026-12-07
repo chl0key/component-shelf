@@ -1,0 +1,214 @@
+var e=`"use client";
+
+// From SmoothUI (https://github.com/educlopez/smoothui/blob/main/apps/docs/examples/form.tsx), MIT. Copyright (c) 2024 Eduardo Calvo.
+// Adapted for Chloe's component shelf: this demo is SmoothUI's docs example for the component, imports pointed at this folder, registry/smooth-lib and sibling smooth-* folders, wrapped in .smooth-scope as the default export; SmoothUI theme colour classes now read var(--color-NAME) with a light fallback, and focus-ring, overlay-surface and state-transition became smooth-* classes.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
+import Checkbox from "../smooth-checkbox/smooth-checkbox";
+import Form, {
+  FormControl,
+  FormDescription,
+  FormField,
+  FormLabel,
+  FormMessage,
+} from "./smooth-form";
+import Select from "../smooth-select/smooth-select";
+import SmoothButton from "../smooth-button/smooth-button";
+import type React from "react";
+import { useState } from "react";
+
+const subjectOptions = [
+  { label: "General inquiry", value: "general" },
+  { label: "Technical support", value: "support" },
+  { label: "Sales", value: "sales" },
+  { label: "Feedback", value: "feedback" },
+];
+
+type FormData = {
+  name: string;
+  email: string;
+  subject: string;
+  acceptTerms: boolean;
+};
+
+type FormErrors = Record<string, string | undefined>;
+
+function validate(data: FormData): FormErrors {
+  const errors: FormErrors = {};
+  if (!data.name.trim()) {
+    errors.name = "Name is required.";
+  }
+  if (!data.email.trim()) {
+    errors.email = "Email is required.";
+  } else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email)) {
+    errors.email = "Please enter a valid email address.";
+  }
+  if (!data.subject) {
+    errors.subject = "Please select a subject.";
+  }
+  if (!data.acceptTerms) {
+    errors.acceptTerms = "You must accept the terms.";
+  }
+  return errors;
+}
+
+const FormDemo = () => {
+  const [formData, setFormData] = useState<FormData>({
+    acceptTerms: false,
+    email: "",
+    name: "",
+    subject: "",
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const validationErrors = validate(formData);
+    setErrors(validationErrors);
+
+    const hasErrors = Object.values(validationErrors).some(Boolean);
+    if (!hasErrors) {
+      setSubmitted(true);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="flex w-full max-w-md flex-col items-center gap-2 p-8 text-center">
+        <p className="font-medium text-lg">Form submitted successfully!</p>
+        <p className="text-muted-foreground text-sm">
+          Thank you, {formData.name}.
+        </p>
+        <SmoothButton
+          className="mt-2"
+          onClick={() => {
+            setSubmitted(false);
+            setFormData({
+              acceptTerms: false,
+              email: "",
+              name: "",
+              subject: "",
+            });
+            setErrors({});
+          }}
+          type="button"
+          variant="link"
+        >
+          Reset form
+        </SmoothButton>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex w-full justify-center p-8">
+      <div className="w-full max-w-md">
+        <Form errors={errors} onFormSubmit={handleSubmit}>
+          <FormField name="name">
+            <FormLabel>Name</FormLabel>
+            <FormControl>
+              <input
+                className="flex h-10 w-full rounded-md border border-[var(--color-input,var(--border))] bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:font-medium file:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, name: e.target.value }))
+                }
+                placeholder="Your name"
+                type="text"
+                value={formData.name}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormField>
+
+          <FormField name="email">
+            <FormLabel>Email</FormLabel>
+            <FormControl>
+              <input
+                className="flex h-10 w-full rounded-md border border-[var(--color-input,var(--border))] bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:font-medium file:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, email: e.target.value }))
+                }
+                placeholder="you@example.com"
+                type="email"
+                value={formData.email}
+              />
+            </FormControl>
+            <FormDescription>We will never share your email.</FormDescription>
+            <FormMessage />
+          </FormField>
+
+          <FormField name="subject">
+            <FormLabel>Subject</FormLabel>
+            <FormControl>
+              <Select
+                onValueChange={(val) =>
+                  setFormData((prev) => ({ ...prev, subject: val }))
+                }
+                options={subjectOptions}
+                placeholder="Select a subject"
+                value={formData.subject}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormField>
+
+          <FormField name="acceptTerms">
+            <div className="flex items-center gap-3">
+              <Checkbox
+                checked={formData.acceptTerms}
+                id="accept-terms"
+                onCheckedChange={(checked) =>
+                  setFormData((prev) => ({ ...prev, acceptTerms: checked }))
+                }
+              />
+              <label
+                className="font-medium text-sm leading-none"
+                htmlFor="accept-terms"
+              >
+                I accept the terms and conditions
+              </label>
+            </div>
+            <FormMessage />
+          </FormField>
+
+          <SmoothButton type="submit" variant="candy">
+            Submit
+          </SmoothButton>
+        </Form>
+      </div>
+    </div>
+  );
+};
+
+export const demoScenes = {
+  Features: FormDemo,
+};
+
+function FormDemoPage() {
+  return <FormDemo />;
+}
+
+export default function Demo() {
+  return (
+    <div className="smooth-scope flex w-full items-center justify-center">
+      <FormDemoPage />
+    </div>
+  );
+}
+`;export{e as default};

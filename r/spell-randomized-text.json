@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-randomized-text",
+  "type": "registry:ui",
+  "title": "Randomized Text",
+  "description": "Text component with randomized character reveal animation.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/spell-randomized-text/spell-randomized-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Spell UI (https://spell.sh/docs/randomized-text), MIT. Copyright (c) 2025 Spell UI.\n// Adapted for Chloe's component shelf: file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { motion } from \"motion/react\";\nimport { useMemo } from \"react\";\n\ntype SplitType = \"words\" | \"chars\";\n\ninterface RandomizedTextProps {\n  children: string;\n  className?: string;\n  split?: SplitType;\n  delay?: number;\n  inView?: boolean;\n  once?: boolean;\n}\n\nexport function RandomizedText({\n  children,\n  className = \"\",\n  split = \"words\",\n  delay = 0.2,\n  inView = false,\n  once = true,\n}: RandomizedTextProps) {\n\n  const expoOut = (t: number): number => {\n    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);\n  };\n\n  const elements = useMemo(() => {\n    if (split === \"chars\") {\n      return children.split(\"\").map((char, i) => ({\n        content: char === \" \" ? \"\\u00A0\" : char,\n        key: `char-${i}`,\n      }));\n    }\n    return children.split(\" \").map((word, i) => ({\n      content: word,\n      key: `word-${i}`,\n    }));\n  }, [children, split]);\n\n  const randomizedDelays = useMemo(() => {\n    return elements.map(() =>\n      delay + Math.random() * 0.2 + Math.random() * 0.03\n    );\n  }, [elements.length, delay]);\n\n  const variants = {\n    hidden: { opacity: 0 },\n    visible: { opacity: 1 },\n  };\n\n  return (\n    <motion.span\n      className={className}\n      aria-label={children}\n      style={{ display: \"inline-block\", wordBreak: \"break-word\" }}\n      initial=\"hidden\"\n      whileInView={inView ? \"visible\" : undefined}\n      animate={inView ? undefined : \"visible\"}\n      viewport={{ once }}\n    >\n      {elements.map((element, i) => (\n        <motion.span\n          key={element.key}\n          variants={variants}\n          transition={{\n            duration: 1.2,\n            delay: randomizedDelays[i],\n            ease: expoOut,\n          }}\n          style={{ display: split === \"words\" ? \"inline-block\" : \"inline\" }}\n          className={split === \"words\" ? \"mr-[0.25em]\" : \"\"}\n        >\n          {element.content}\n        </motion.span>\n      ))}\n    </motion.span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Spell UI · Randomized Text",
+      "url": "https://spell.sh/docs/randomized-text",
+      "license": "MIT",
+      "copyright": "© 2025 Spell UI"
+    },
+    "written": "Copied from Spell UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,1 @@
+import{Dt as e,dt as t,ut as n}from"./index-DlHoi3o8.js";import{t as r}from"./use-motion-value-DQHOit-M.js";function i(i,a){let o=r(a()),s=()=>o.set(a());return s(),e(()=>{let e=()=>t.preRender(s,!1,!0),r=i.map(t=>t.on(`change`,e));return s(),()=>{r.forEach(e=>e()),n(s)}}),o}export{i as t};

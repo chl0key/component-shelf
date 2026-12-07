@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-soft-button",
+  "type": "registry:ui",
+  "title": "Soft button",
+  "description": "A neumorphic pill that fills in, grows and spreads its lettering on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-soft-button/rare-soft-button.tsx",
+      "type": "registry:ui",
+      "content": "// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/SoftButton/SoftButton.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: local cn swapped for @/lib/utils, comment-only classes removed, hover fill uses foreground/background tokens, dark shadows keyed to the shelf theme.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface SoftButtonProps extends React.HTMLAttributes<HTMLDivElement> {\n  children?: React.ReactNode;\n}\n\n// Neumorphism needs very specific multi-layer shadows, so these are arbitrary values.\n// Light: white highlight bottom-right, grey shadow top-left, plus inner highlight and shadow.\n// Dark (via the --rare-soft-* variables below): the same, with faint white and deep black.\nconst SoftButton = ({ children = \"Button\", className, ...props }: SoftButtonProps) => {\n  return (\n    <div\n      role=\"button\"\n      tabIndex={0}\n      className={cn(\n        \"group relative top-0 left-0 m-0 flex h-[50px] w-[160px] cursor-pointer items-center justify-center\",\n        className\n      )}\n      {...props}\n    >\n      <style>{`\n        .rare-soft-face {\n          --rare-soft-rest: 4px 4px 6px 0 rgba(255,255,255,0.5), -4px -4px 6px 0 rgba(116,125,136,0.5), inset -4px -4px 6px 0 rgba(255,255,255,0.2), inset 4px 4px 6px 0 rgba(0,0,0,0.4);\n          --rare-soft-hover: 0 0 20px color-mix(in oklab, var(--primary) 60%, transparent), 4px 4px 8px 0 rgba(255,255,255,0.3), -4px -4px 8px 0 rgba(116,125,136,0.3);\n        }\n        @media (prefers-color-scheme: dark) {\n          :root:not([data-theme=\"light\"]) .rare-soft-face {\n            --rare-soft-rest: 4px 4px 6px 0 rgba(255,255,255,0.05), -4px -4px 6px 0 rgba(0,0,0,0.5), inset -4px -4px 6px 0 rgba(255,255,255,0.05), inset 4px 4px 6px 0 rgba(0,0,0,0.6);\n            --rare-soft-hover: 0 0 20px color-mix(in oklab, var(--primary) 60%, transparent), 4px 4px 8px 0 rgba(255,255,255,0.08), -4px -4px 8px 0 rgba(0,0,0,0.6);\n          }\n        }\n        :root[data-theme=\"dark\"] .rare-soft-face {\n          --rare-soft-rest: 4px 4px 6px 0 rgba(255,255,255,0.05), -4px -4px 6px 0 rgba(0,0,0,0.5), inset -4px -4px 6px 0 rgba(255,255,255,0.05), inset 4px 4px 6px 0 rgba(0,0,0,0.6);\n          --rare-soft-hover: 0 0 20px color-mix(in oklab, var(--primary) 60%, transparent), 4px 4px 8px 0 rgba(255,255,255,0.08), -4px -4px 8px 0 rgba(0,0,0,0.6);\n        }\n      `}</style>\n      <div className=\"rare-soft-face z-10 flex h-full w-full items-center justify-center rounded-[30px] border-t border-b border-white/10 bg-transparent font-medium tracking-[1px] text-foreground shadow-[var(--rare-soft-rest)] transition-all duration-[600ms] group-hover:scale-[1.05] group-hover:bg-foreground group-hover:tracking-[2px] group-hover:text-background group-hover:shadow-[var(--rare-soft-hover)] group-active:scale-[0.98]\">\n        {children}\n      </div>\n    </div>\n  );\n};\n\nexport { SoftButton };\nexport default SoftButton;\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · SoftButton",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/SoftButton/SoftButton.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

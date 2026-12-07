@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-shimmer",
+  "type": "registry:ui",
+  "title": "Thinking shimmer",
+  "description": "A shimmering \"Thinking\" label with a running timer, for while an agent works.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/thinking-shimmer/thinking-shimmer.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\n\ntype ThinkingShimmerProps = {\n  label?: string;\n  /** Show a running seconds counter next to the label. */\n  showTimer?: boolean;\n  className?: string;\n};\n\nexport function ThinkingShimmer({\n  label = \"Thinking\",\n  showTimer = true,\n  className = \"\",\n}: ThinkingShimmerProps) {\n  const reduce = useReducedMotion();\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    if (!showTimer) return;\n    const id = setInterval(() => setSeconds((s) => s + 1), 1000);\n    return () => clearInterval(id);\n  }, [showTimer]);\n\n  return (\n    <div\n      role=\"status\"\n      aria-live=\"polite\"\n      className={`inline-flex items-center gap-2 text-sm ${className}`}\n    >\n      <motion.span\n        className=\"bg-clip-text font-medium text-transparent\"\n        style={{\n          backgroundImage:\n            \"linear-gradient(90deg, var(--color-muted-foreground) 0%, var(--color-muted-foreground) 40%, var(--color-foreground) 50%, var(--color-muted-foreground) 60%, var(--color-muted-foreground) 100%)\",\n          backgroundSize: \"250% 100%\",\n        }}\n        animate={reduce ? undefined : { backgroundPosition: [\"100% 0%\", \"0% 0%\"] }}\n        transition={{ duration: 1.8, ease: \"linear\", repeat: Infinity }}\n      >\n        {label}\n      </motion.span>\n      {showTimer && (\n        <span className=\"text-muted-foreground tabular-nums\">{seconds}s</span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "AIcss thinking block",
+        "url": "https://www.aicss.dev",
+        "license": "MIT"
+      },
+      {
+        "name": "Beautiful UI thinking state",
+        "url": "https://beautiful-ui-five.vercel.app/",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

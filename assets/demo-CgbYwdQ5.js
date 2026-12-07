@@ -1,0 +1,301 @@
+import{At as e,It as t,Nt as n}from"./index-DlHoi3o8.js";import{t as r}from"./utils-Bf1by-XQ.js";var i=t(n(),1),a=/^(mouse|pointer|touch|click|dblclick|wheel|contextmenu)/;function o(e,t){let n=t.getBoundingClientRect(),r=e=>({identifier:e.identifier,force:e.force,clientX:e.clientX-n.left,clientY:e.clientY-n.top,pageX:e.clientX-n.left,pageY:e.clientY-n.top,screenX:e.clientX-n.left,screenY:e.clientY-n.top}),i=e=>e?Array.from(e).map(r):[];return new Proxy(e,{get(e,t){let r=e;switch(t){case`clientX`:case`pageX`:case`x`:case`screenX`:case`offsetX`:return r.clientX-n.left;case`clientY`:case`pageY`:case`y`:case`screenY`:case`offsetY`:return r.clientY-n.top;case`touches`:return i(r.touches);case`changedTouches`:return i(r.changedTouches);case`targetTouches`:return i(r.targetTouches)}let a=Reflect.get(e,t,e);return typeof a==`function`?a.bind(e):a}})}function s(e,t,n){let r=!1,i=[],s=new Set,c=new Set,l=new Set,u=[],d=[],f=t.addEventListener.bind(t),p=(e,n,r,s)=>{if(n===`message`)return;if(e===window&&n===`resize`){u.push(r);return}let c=a.test(n)?e=>r(o(e,t)):e=>r(e);e===t?f(n,c,s):e.addEventListener(n,c,s),i.push({target:e,type:n,fn:c,opts:s})};t.addEventListener=((e,n,r)=>{if(typeof n!=`function`)return f(e,n,r);p(t,e,n,r)});let m=t.getContext.bind(t);t.getContext=((e,t)=>{let n=m(e,t);return n&&(e===`webgl`||e===`webgl2`||e===`experimental-webgl`)&&d.push(n),n});let h={window:{get innerWidth(){return n.clientWidth},get innerHeight(){return n.clientHeight},get devicePixelRatio(){return Math.min(window.devicePixelRatio||1,2)},matchMedia:e=>window.matchMedia(e),location:{search:``,hash:``,href:``},performance:window.performance,addEventListener:(e,t,n)=>p(window,e,t,n),removeEventListener:()=>{},getComputedStyle:e=>window.getComputedStyle(e)},document:{getElementById:e=>e===`canvas`?t:n.querySelector(`#${e}`),querySelector:e=>/canvas/.test(e)?t:n.querySelector(e),createElement:e=>document.createElement(e),get hidden(){return document.hidden},get body(){return n},get documentElement(){return n},addEventListener:(e,t,n)=>p(document,e,t,n),removeEventListener:()=>{}},requestAnimationFrame:e=>{if(r)return 0;let t=window.requestAnimationFrame(n=>{s.delete(t),r||e(n)});return s.add(t),t},cancelAnimationFrame:e=>{s.delete(e),window.cancelAnimationFrame(e)},setTimeout:(e,t)=>{if(r)return 0;let n=window.setTimeout(()=>{c.delete(n),r||e()},t);return c.add(n),n},clearTimeout:e=>{e!==void 0&&(c.delete(e),window.clearTimeout(e))},setInterval:(e,t)=>{if(r)return 0;let n=window.setInterval(()=>!r&&e(),t);return l.add(n),n},clearInterval:e=>{e!==void 0&&(l.delete(e),window.clearInterval(e))}},g=new ResizeObserver(()=>{let e=new Event(`resize`);u.forEach(t=>t(e))});g.observe(n);try{e(h)}catch(e){console.error(`Radiant shader failed to start`,e)}return()=>{r=!0,g.disconnect(),s.forEach(e=>window.cancelAnimationFrame(e)),c.forEach(e=>window.clearTimeout(e)),l.forEach(e=>window.clearInterval(e)),i.forEach(({target:e,type:t,fn:n,opts:r})=>e.removeEventListener(t,n,r)),d.forEach(e=>e.getExtension(`WEBGL_lose_context`)?.loseContext())}}function c(e){let{window:t,document:n,requestAnimationFrame:r,cancelAnimationFrame:i,setTimeout:a,clearTimeout:o,setInterval:s,clearInterval:c}=e;(function(){var e=n.getElementById(`canvas`),i=t.matchMedia(`(prefers-reduced-motion: reduce)`).matches,a=new URLSearchParams(t.location.search),o=parseFloat(a.get(`p`))||1,s=e.getContext(`webgl`,{alpha:!1,antialias:!1,preserveDrawingBuffer:!1});if(!s)return;var c=`attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`,l=`precision highp float;
+uniform float u_time;
+uniform vec2 u_res;
+uniform float u_intensity;
+uniform float u_crustAmount;
+uniform vec2 u_mouse;
+
+#define PI 3.14159265359
+
+// ── Hash & noise primitives ──
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float hash1(float n) {
+  return fract(sin(n) * 43758.5453123);
+}
+
+vec2 hash2(vec2 p) {
+  return vec2(
+    fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453),
+    fract(sin(dot(p, vec2(269.5, 183.3))) * 43758.5453)
+  );
+}
+
+// Smooth value noise
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// FBM — fractal Brownian motion
+float fbm(vec2 p, int octaves) {
+  float val = 0.0;
+  float amp = 0.5;
+  float freq = 1.0;
+  for (int i = 0; i < 8; i++) {
+    if (i >= octaves) break;
+    val += amp * noise(p * freq);
+    freq *= 2.03;
+    amp *= 0.49;
+    p += vec2(1.7, 9.2);
+  }
+  return val;
+}
+
+// Ridged noise — great for crack-like structures
+float ridgedNoise(vec2 p) {
+  return 1.0 - abs(noise(p) * 2.0 - 1.0);
+}
+
+// Ridged FBM for crack networks
+float ridgedFBM(vec2 p, int octaves) {
+  float val = 0.0;
+  float amp = 0.5;
+  float freq = 1.0;
+  float prev = 1.0;
+  for (int i = 0; i < 6; i++) {
+    if (i >= octaves) break;
+    float n = ridgedNoise(p * freq);
+    n = n * n;
+    val += n * amp * prev;
+    prev = n;
+    freq *= 2.2;
+    amp *= 0.5;
+    p += vec2(1.3, 7.1);
+  }
+  return val;
+}
+
+// Voronoi for crust plate boundaries
+float voronoi(vec2 p, out vec2 cellCenter) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  float minDist = 1.0;
+  float secondDist = 1.0;
+  cellCenter = vec2(0.0);
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 neighbor = vec2(float(x), float(y));
+      vec2 point = hash2(i + neighbor);
+      vec2 diff = neighbor + point - f;
+      float d = dot(diff, diff);
+      if (d < minDist) {
+        secondDist = minDist;
+        minDist = d;
+        cellCenter = i + neighbor + point;
+      } else if (d < secondDist) {
+        secondDist = d;
+      }
+    }
+  }
+  return sqrt(secondDist) - sqrt(minDist);
+}
+
+// ── Domain warping for fluid magma motion ──
+vec2 warpDomain(vec2 p, float t) {
+  // Two layers of warping create churning fluid motion
+  vec2 q = vec2(
+    fbm(p + vec2(0.0, 0.0) + t * vec2(0.12, -0.08), 5),
+    fbm(p + vec2(5.2, 1.3) + t * vec2(-0.09, 0.14), 5)
+  );
+  vec2 r = vec2(
+    fbm(p + 3.5 * q + vec2(1.7, 9.2) + t * vec2(0.06, 0.05), 5),
+    fbm(p + 3.5 * q + vec2(8.3, 2.8) + t * vec2(-0.07, 0.08), 5)
+  );
+  return p + 2.5 * r;
+}
+
+// ── Thermal color mapping ──
+// Maps temperature 0..1 to magma colors:
+// black -> deep red -> orange -> yellow -> white-hot
+vec3 magmaColor(float temp) {
+  // Use smooth curves for natural-looking thermal gradient
+  vec3 c;
+  if (temp < 0.15) {
+    // Nearly cooled — very dark red/black
+    float t = temp / 0.15;
+    c = mix(vec3(0.02, 0.005, 0.0), vec3(0.15, 0.02, 0.005), t);
+  } else if (temp < 0.35) {
+    // Dark red glow
+    float t = (temp - 0.15) / 0.2;
+    c = mix(vec3(0.15, 0.02, 0.005), vec3(0.55, 0.08, 0.01), t * t);
+  } else if (temp < 0.55) {
+    // Red to orange
+    float t = (temp - 0.35) / 0.2;
+    c = mix(vec3(0.55, 0.08, 0.01), vec3(0.9, 0.3, 0.02), t);
+  } else if (temp < 0.72) {
+    // Orange to bright yellow-orange
+    float t = (temp - 0.55) / 0.17;
+    c = mix(vec3(0.9, 0.3, 0.02), vec3(1.0, 0.65, 0.08), t);
+  } else if (temp < 0.88) {
+    // Bright yellow
+    float t = (temp - 0.72) / 0.16;
+    c = mix(vec3(1.0, 0.65, 0.08), vec3(1.0, 0.9, 0.4), t);
+  } else {
+    // White-hot
+    float t = (temp - 0.88) / 0.12;
+    c = mix(vec3(1.0, 0.9, 0.4), vec3(1.0, 1.0, 0.85), t);
+  }
+  return c;
+}
+
+void main() {
+  vec2 fragCoord = gl_FragCoord.xy;
+  vec2 uv = fragCoord / u_res;
+  // Aspect-corrected coordinates centered at origin
+  float aspect = u_res.x / u_res.y;
+  vec2 p = (fragCoord - u_res * 0.5) / min(u_res.x, u_res.y);
+
+  float t = u_time;
+
+  // Mouse: compute heat eruption at cursor
+  float mouseHeat = 0.0;
+  if (u_mouse.x > 0.0) {
+    vec2 mPos = (u_mouse - u_res * 0.5) / min(u_res.x, u_res.y);
+    float mDist = length(p - mPos);
+    mouseHeat = exp(-mDist * mDist * 6.0);
+  }
+
+  // ────────────────────────────────────────────
+  // UNIFIED MAGMA MATERIAL
+  // Everything is computed from the same base field
+  // ────────────────────────────────────────────
+
+  // Scale for the magma surface — controls how zoomed in we are
+  vec2 magmaUV = p * 3.0;
+
+  // ── 1. Base convection flow ──
+  // Domain-warped noise creates the churning fluid motion
+  vec2 warped = warpDomain(magmaUV, t * 0.4);
+  float baseFlow = fbm(warped, 7);
+
+  // Second warp layer for extra turbulence at different scale
+  vec2 warped2 = warpDomain(magmaUV * 1.3 + vec2(50.0), t * 0.35);
+  float flow2 = fbm(warped2, 6);
+
+  // Combine flows — this is the main convection pattern
+  float convection = baseFlow * 0.6 + flow2 * 0.4;
+
+  // ── 2. Crust formation from Voronoi cells ──
+  // The crust forms naturally where the convection cools
+  // Moving the voronoi field slowly creates drifting plates
+  vec2 crustUV = magmaUV * 0.8 + t * vec2(0.03, -0.02);
+  // Warp the crust coordinates by the convection flow itself
+  // so the crust moves WITH the magma — unified motion
+  crustUV += vec2(baseFlow, flow2) * 0.6;
+
+  vec2 cellCenter;
+  float crustEdge = voronoi(crustUV, cellCenter);
+
+  // Second voronoi at different scale for subcracks
+  vec2 cellCenter2;
+  float subCracks = voronoi(crustUV * 2.5 + vec2(30.0), cellCenter2);
+
+  // ── 3. Temperature field ──
+  // This is the master field that controls everything
+  // High temp = glowing magma, low temp = dark crust
+
+  // Start with convection as base temperature
+  float temp = convection;
+
+  // The cracks (voronoi edges) are WHERE the hot magma shows through
+  // Thin edges = bright cracks, wide cells = cooled crust
+  float crackGlow = smoothstep(0.12 * u_crustAmount, 0.0, crustEdge);
+  float subCrackGlow = smoothstep(0.08 * u_crustAmount, 0.0, subCracks) * 0.4;
+
+  // Crust cools the surface
+  float crustMask = smoothstep(0.0, 0.15 * u_crustAmount, crustEdge);
+  // Each cell has a slightly different cooling rate
+  float cellCool = hash(floor(cellCenter * 100.0)) * 0.3 + 0.5;
+  float crustCooling = crustMask * cellCool * u_crustAmount;
+
+  // Apply cooling — crust darkens the temperature
+  temp = temp - crustCooling * 0.6;
+
+  // But cracks reveal hot magma beneath
+  temp = max(temp, crackGlow * 0.85);
+  temp = max(temp, subCrackGlow * 0.5 + temp * 0.5);
+
+  // ── 4. Hot spots — convection upwellings ──
+  // These pulse and drift with the flow
+  float hotSpotNoise = fbm(magmaUV * 0.5 + t * vec2(0.08, -0.06), 4);
+  float hotSpots = smoothstep(0.55, 0.85, hotSpotNoise);
+  // Hot spots push temperature up and eat through crust
+  temp += hotSpots * 0.35 * u_intensity;
+
+  // Slow, large pulsation — breathing of the lava lake
+  float breathe = sin(t * 0.6) * 0.5 + 0.5;
+  float breathe2 = sin(t * 0.37 + 2.0) * 0.5 + 0.5;
+  temp += breathe * 0.08 + breathe2 * 0.05;
+
+  // ── 5. Ridged detail for a natural look ──
+  // Fine ridged noise adds those thin bright veins that lava has
+  float veins = ridgedFBM(warped * 1.5 + t * 0.1, 5);
+  // Veins are most visible in medium-temperature regions
+  float veinMask = smoothstep(0.2, 0.4, temp) * smoothstep(0.8, 0.5, temp);
+  temp += veins * veinMask * 0.15;
+
+  // ── 6. Localized brightening events ──
+  // Occasional bright flare-ups where crust breaks apart
+  float flareNoise = noise(magmaUV * 1.2 + t * vec2(0.3, -0.2));
+  float flare = pow(max(flareNoise - 0.65, 0.0) / 0.35, 3.0);
+  temp += flare * 0.25 * u_intensity;
+
+  // ── Mouse eruption: boost temperature at cursor ──
+  temp += mouseHeat * 0.7;
+
+  // ── Clamp temperature ──
+  temp = clamp(temp * u_intensity, 0.0, 1.0);
+
+  // ── 7. Convert temperature to color ──
+  vec3 col = magmaColor(temp);
+
+  // ── 8. Emissive glow for very hot areas ──
+  // Hot regions cast light that brightens nearby pixels
+  // (simulated by a soft bloom on high-temp areas)
+  float glow = smoothstep(0.6, 1.0, temp);
+  col += vec3(0.3, 0.08, 0.01) * glow * glow * 0.5;
+
+  // ── 9. Crust surface texture ──
+  // Cooled crust has subtle surface bumpiness
+  float crustDetail = fbm(magmaUV * 8.0 + vec2(cellCool * 20.0), 4);
+  float crustShade = crustMask * (0.8 + crustDetail * 0.4);
+  // Darken the crust slightly with texture
+  col *= mix(1.0, 0.7 + crustDetail * 0.3, crustMask * u_crustAmount * 0.5);
+
+  // ── 10. Heat haze / atmospheric distortion ──
+  // Subtle color shift simulating heat shimmer above surface
+  float haze = fbm(p * 2.0 + t * vec2(0.15, 0.4), 3);
+  float hazeStrength = smoothstep(0.5, 1.0, temp) * 0.08;
+  col += vec3(0.15, 0.04, 0.0) * haze * hazeStrength;
+
+  // ── 11. Very subtle cool ambient at edges ──
+  // The edge of the "view" into the lava lake darkens slightly
+  float edgeDist = length(p * vec2(1.0, 1.3));
+  float edgeFade = smoothstep(0.7, 1.4, edgeDist);
+  // Edges cool more — thicker crust at the rim
+  float edgeCool = edgeFade * 0.3;
+  col = mix(col, col * vec3(0.3, 0.1, 0.08), edgeCool);
+
+  // ── 12. Vignette ──
+  float vignette = 1.0 - smoothstep(0.5, 1.5, edgeDist);
+  col *= 0.65 + vignette * 0.35;
+
+  // ── 13. Tone mapping — prevent harsh clipping ──
+  col = col / (1.0 + col * 0.15);
+
+  // ── 14. Final color grading ──
+  // Slight push toward warm amber in the midtones
+  col = pow(col, vec3(0.95, 1.0, 1.1));
+
+  gl_FragColor = vec4(col, 1.0);
+}`;function u(e,t){var n=s.createShader(e);return s.shaderSource(n,t),s.compileShader(n),s.getShaderParameter(n,s.COMPILE_STATUS)||console.error(`Shader compile error:`,s.getShaderInfoLog(n)),n}var d=s.createProgram();s.attachShader(d,u(s.VERTEX_SHADER,c)),s.attachShader(d,u(s.FRAGMENT_SHADER,l)),s.linkProgram(d),s.getProgramParameter(d,s.LINK_STATUS)||console.error(`Program link error:`,s.getProgramInfoLog(d)),s.useProgram(d);var f=s.createBuffer();s.bindBuffer(s.ARRAY_BUFFER,f),s.bufferData(s.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),s.STATIC_DRAW);var p=s.getAttribLocation(d,`a_pos`);s.enableVertexAttribArray(p),s.vertexAttribPointer(p,2,s.FLOAT,!1,0,0);var m=s.getUniformLocation(d,`u_time`),h=s.getUniformLocation(d,`u_res`),g=s.getUniformLocation(d,`u_intensity`),_=s.getUniformLocation(d,`u_crustAmount`),v=s.getUniformLocation(d,`u_mouse`),y=1,b=1,x=-1,S=-1,C=Math.min(t.devicePixelRatio||1,2)*o,w=!0;function T(){w=!1;var t=Math.round(e.clientWidth*C),n=Math.round(e.clientHeight*C);(e.width!==t||e.height!==n)&&(e.width=t,e.height=n,s.viewport(0,0,t,n),s.uniform2f(h,e.width,e.height))}function E(e){w&&T(),s.uniform1f(m,i?0:e*.001),s.uniform1f(g,y),s.uniform1f(_,b),s.uniform2f(v,x,S),s.drawArrays(s.TRIANGLES,0,3),r(E)}t.addEventListener(`resize`,function(){w=!0}),T(),r(E),e.addEventListener(`mousemove`,function(t){x=t.clientX*C,S=(e.clientHeight-t.clientY)*C}),e.addEventListener(`mouseleave`,function(){x=-1,S=-1}),e.addEventListener(`touchstart`,function(t){var n=t.touches[0];x=n.clientX*C,S=(e.clientHeight-n.clientY)*C},{passive:!0}),e.addEventListener(`touchmove`,function(t){var n=t.touches[0];x=n.clientX*C,S=(e.clientHeight-n.clientY)*C},{passive:!0}),e.addEventListener(`touchend`,function(){x=-1,S=-1}),t.addEventListener(`message`,function(e){if(e.data&&e.data.type===`param`)switch(e.data.name){case`INTENSITY`:y=e.data.value;break;case`CRUST_AMOUNT`:b=e.data.value}})})()}var l=e();function u({className:e,children:t}){let n=(0,i.useRef)(null),a=(0,i.useRef)(null),[o,u]=(0,i.useState)(!1);return(0,i.useEffect)(()=>{let e=n.current;if(!e)return;if(typeof IntersectionObserver>`u`)return u(!0);let t=new IntersectionObserver(([e])=>u(e.isIntersecting));return t.observe(e),()=>t.disconnect()},[]),(0,i.useEffect)(()=>{if(o&&a.current&&n.current)return s(c,a.current,n.current)},[o]),(0,l.jsxs)(`div`,{ref:n,className:r(`relative overflow-hidden`,e),style:{background:`#0a0a0a`},children:[o?(0,l.jsx)(`canvas`,{ref:a,className:`absolute inset-0 block h-full w-full`}):null,t?(0,l.jsx)(`div`,{className:`relative h-full`,children:t}):null]})}function d(){return(0,l.jsx)(u,{className:`h-[200px] w-[360px] rounded-xl`})}export{d as default};

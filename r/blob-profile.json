@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blob-profile",
+  "type": "registry:ui",
+  "title": "Blob profile card",
+  "description": "A small profile card with a blob-shaped photo, name, verified check and handle.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/blob-profile/blob-profile.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/widgets/blob-profile.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, generic default name and an inline SVG placeholder avatar, card colours moved to theme tokens.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Check } from \"lucide-react\";\n\n// Soft gradient placeholder so the card renders without a bundled photo.\nconst DEFAULT_AVATAR =\n  \"data:image/svg+xml;utf8,\" +\n  encodeURIComponent(\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f9a8d4\"/><stop offset=\"1\" stop-color=\"#818cf8\"/></linearGradient></defs><rect width=\"96\" height=\"96\" fill=\"url(#g)\"/><circle cx=\"48\" cy=\"40\" r=\"16\" fill=\"#fff\" fill-opacity=\".85\"/><path d=\"M18 92c4-18 16-28 30-28s26 10 30 28z\" fill=\"#fff\" fill-opacity=\".85\"/></svg>',\n  );\n\n// Blob-shaped profile card with verified badge — swap name, handle, and image via props.\nexport type BlobProfileCardProps = Readonly<\n  {\n    // Display name on the profile card.\n    name?: string;\n    // Social handle shown below the name.\n    handle?: string;\n    // Profile image URL.\n    image?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const BlobProfileCard = forwardRef<HTMLDivElement, BlobProfileCardProps>(\n  (\n    {\n      className,\n      name = \"Ada Park\",\n      handle = \"@ada.park\",\n      image = DEFAULT_AVATAR,\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"blob-profile-card\"\n      className={cn(\n        \"flex h-44 w-44 flex-col items-center justify-center rounded-3xl border border-border bg-background p-4 font-sans shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        className=\"relative mb-3 h-24 w-24 overflow-hidden\"\n        style={{\n          borderRadius: \"60% 40% 55% 45% / 55% 45% 55% 45%\",\n        }}\n      >\n        <img\n          src={image}\n          alt={name}\n          className=\"absolute inset-0 h-full w-full object-cover\"\n        />\n      </div>\n      <p className=\"flex items-center gap-1 text-sm font-bold text-foreground\">\n        {name}\n        <Check size={12} className=\"text-[#D9F26D]\" aria-hidden />\n      </p>\n      <p className=\"text-[11px] text-muted-foreground\">{handle}</p>\n    </div>\n  ),\n);\n\nBlobProfileCard.displayName = \"BlobProfileCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Blob Profile",
+      "url": "https://opensourceui.in/components/blob-profile",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./diorama-calendar-D7qbrDJ6.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`diorama-scope`,children:(0,n.jsx)(e,{label:`Project deadline`,defaultMonth:new Date(2026,10,1),defaultValue:new Date(2026,10,18),today:new Date(2026,10,13),className:`w-full max-w-80 p-sm`})})}export{r as default};

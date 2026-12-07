@@ -1,0 +1,1 @@
+import{t as e}from"./search-CTVVs6ab.js";import{i as t,n,t as r}from"./shadcn-input-group-B8nR30UX.js";import{At as i}from"./index-DlHoi3o8.js";var a=i();function o(){return(0,a.jsxs)(r,{className:`w-64`,children:[(0,a.jsx)(t,{placeholder:`Search...`}),(0,a.jsx)(n,{children:(0,a.jsx)(e,{})})]})}export{o as default};

@@ -1,0 +1,1 @@
+import{At as e}from"./index-DlHoi3o8.js";var t={shimmer:`_shimmer_ghflz_2`,"label-shine":`_label-shine_ghflz_25`},n=e();function r(){return(0,n.jsx)(`span`,{className:t.shimmer,children:`Thinking`})}function i(){return(0,n.jsx)(r,{})}export{i as default};

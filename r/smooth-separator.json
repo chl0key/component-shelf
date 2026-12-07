@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-separator",
+  "type": "registry:ui",
+  "title": "Separator (SmoothUI)",
+  "description": "A thin horizontal or vertical divider line.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/smooth-separator/smooth-separator.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/primitives/separator), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-separator.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SeparatorOrientation = \"horizontal\" | \"vertical\";\n\nexport interface SeparatorProps {\n  /** Optional CSS class names */\n  className?: string;\n  /**\n   * Purely visual divider. Hidden from assistive tech (`role=\"none\"`).\n   * Leave `false` when the line separates meaningful content groups.\n   */\n  decorative?: boolean;\n  /** Layout direction of the line */\n  orientation?: SeparatorOrientation;\n}\n\n/**\n * SmoothUI Separator — Base UI twin (default).\n * Thin 1px line; vertical separators stretch to the height of their flex row.\n */\nexport default function Separator({\n  className,\n  decorative = false,\n  orientation = \"horizontal\",\n}: SeparatorProps) {\n  const a11yProps = decorative\n    ? ({\n        \"aria-hidden\": true,\n        \"aria-orientation\": undefined,\n        role: \"none\",\n      } as const)\n    : {};\n\n  return (\n    <SeparatorPrimitive\n      {...a11yProps}\n      className={cn(\n        \"shrink-0 bg-foreground/40\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full min-h-4 w-px\",\n        className\n      )}\n      data-slot=\"separator\"\n      orientation={orientation}\n    />\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Separator",
+      "url": "https://smoothui.dev/docs/primitives/separator",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

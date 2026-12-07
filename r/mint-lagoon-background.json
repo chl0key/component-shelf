@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mint-lagoon-background",
+  "type": "registry:ui",
+  "title": "Mint lagoon",
+  "description": "Cool aurora wash in emerald, teal, cyan, and mint over a fresh white base.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/mint-lagoon-background/mint-lagoon-background.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/background-gradient/mint-lagoon-background.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface MintLagoonBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst MintLagoonBackground = forwardRef<\n  HTMLDivElement,\n  MintLagoonBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"mint-lagoon-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#F8FFFE]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-6 -z-10 blur-xl\"\n      >\n        <div className=\"absolute inset-0 bg-[#F8FFFE]\" />\n\n        <div className=\"absolute top-[-18%] left-[22%] h-[72%] w-[72%] rounded-full bg-[#6EE7B7] opacity-75 blur-3xl\" />\n\n        <div className=\"absolute top-[12%] -right-[12%] h-[60%] w-[60%] rounded-full bg-[#2DD4BF] opacity-68 blur-3xl\" />\n\n        <div className=\"absolute bottom-[-28%] left-[-8%] h-[68%] w-[68%] rounded-full bg-[#22D3EE] opacity-62 blur-3xl\" />\n\n        <div className=\"absolute right-[18%] bottom-[4%] h-[54%] w-[54%] rounded-full bg-[#A7F3D0] opacity-72 blur-3xl\" />\n      </div>\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#0F766E_1px,transparent_1px)] [background-size:5px_5px] opacity-[0.028]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nMintLagoonBackground.displayName = \"MintLagoonBackground\";\n\nexport { MintLagoonBackground };\n"
+    }
+  ],
+  "categories": [
+    "Backgrounds"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Mint Lagoon",
+      "url": "https://opensourceui.in/components/mint-lagoon-background",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

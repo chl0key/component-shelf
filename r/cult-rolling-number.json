@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-rolling-number",
+  "type": "registry:ui",
+  "title": "Rolling number",
+  "description": "A number that springs smoothly to its new value when it changes.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/cult-rolling-number/cult-rolling-number.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\n// From Cult UI (https://www.cult-ui.com/docs/components/rolling-number), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { useEffect } from \"react\"\nimport { motion, MotionValue, useSpring, useTransform } from \"motion/react\"\n\ninterface RollingNumberProps {\n  value: number\n  mass?: number\n  stiffness?: number\n  damping?: number\n  precision?: number\n  format?: (value: number) => string\n  onAnimationStart?: () => void\n  onAnimationComplete?: () => void\n}\n\nexport function RollingNumber({\n  value,\n  mass = 0.8,\n  stiffness = 75,\n  damping = 15,\n  precision = 0,\n  format = (num) => num.toLocaleString(),\n  onAnimationStart,\n  onAnimationComplete,\n}: RollingNumberProps) {\n  const spring = useSpring(value, { mass, stiffness, damping })\n  const display: MotionValue<string> = useTransform(spring, (current) =>\n    format(parseFloat(current.toFixed(precision)))\n  )\n\n  useEffect(() => {\n    spring.set(value)\n    if (onAnimationStart) onAnimationStart()\n    const unsubscribe = spring.on(\"change\", () => {\n      if (spring.get() === value && onAnimationComplete) onAnimationComplete()\n    })\n    return () => unsubscribe()\n  }, [spring, value, onAnimationStart, onAnimationComplete])\n\n  return <motion.span>{display}</motion.span>\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Rolling number",
+      "url": "https://www.cult-ui.com/docs/components/rolling-number",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy button",
+  "description": "Copy to clipboard with the icon morphing into a drawn check.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/copy-button/copy-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\n\ntype CopyButtonProps = {\n  value: string;\n  label?: string;\n  className?: string;\n};\n\nexport function CopyButton({ value, label = \"Copy\", className = \"\" }: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      return;\n    }\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1600);\n  };\n\n  return (\n    <button\n      type=\"button\"\n      onClick={copy}\n      aria-label={copied ? \"Copied\" : label}\n      className={`inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted ${className}`}\n    >\n      <span className=\"relative grid size-3.5 place-items-center\">\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          {copied ? (\n            <motion.svg\n              key=\"check\"\n              viewBox=\"0 0 16 16\"\n              className=\"absolute size-3.5 text-emerald-600\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              initial={{ scale: 0.3, opacity: 0, filter: \"blur(2px)\" }}\n              animate={{ scale: 1, opacity: 1, filter: \"blur(0px)\" }}\n              exit={{ scale: 0.3, opacity: 0, filter: \"blur(2px)\" }}\n            >\n              <motion.path\n                d=\"M3.5 8.5l3 3 6-7\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n                initial={{ pathLength: 0 }}\n                animate={{ pathLength: 1 }}\n                transition={{ duration: 0.25 }}\n              />\n            </motion.svg>\n          ) : (\n            <motion.svg\n              key=\"copy\"\n              viewBox=\"0 0 16 16\"\n              className=\"absolute size-3.5\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth=\"1.5\"\n              initial={{ scale: 0.3, opacity: 0, filter: \"blur(2px)\" }}\n              animate={{ scale: 1, opacity: 1, filter: \"blur(0px)\" }}\n              exit={{ scale: 0.3, opacity: 0, filter: \"blur(2px)\" }}\n            >\n              <rect x=\"5\" y=\"5\" width=\"8.5\" height=\"8.5\" rx=\"1.5\" />\n              <path d=\"M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5\" />\n            </motion.svg>\n          )}\n        </AnimatePresence>\n      </span>\n      {copied ? \"Copied\" : label}\n    </button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Morphicons",
+        "url": "https://www.morphicons.com",
+        "license": "MIT"
+      },
+      {
+        "name": "Interaction Kit icon morph",
+        "url": "https://interactionkit.org",
+        "license": "license unconfirmed"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

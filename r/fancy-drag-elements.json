@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fancy-drag-elements",
+  "type": "registry:ui",
+  "title": "Drag elements",
+  "description": "Lets you drag any elements around freely inside a container.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/fancy-drag-elements/fancy-drag-elements.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Fancy Components (https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/drag-elements.tsx), MIT. Copyright (c) 2024 Daniel Petho.\n// Adapted for Chloe's component shelf: imports point at files in this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useEffect, useRef, useState } from \"react\"\nimport { InertiaOptions, motion } from \"motion/react\"\n\ntype DragElementsProps = {\n  children: React.ReactNode\n  dragElastic?:\n    | number\n    | { top?: number; left?: number; right?: number; bottom?: number }\n    | boolean\n  dragConstraints?:\n    | { top?: number; left?: number; right?: number; bottom?: number }\n    | React.RefObject<Element | null>\n  dragMomentum?: boolean\n  dragTransition?: InertiaOptions\n  dragPropagation?: boolean\n  selectedOnTop?: boolean\n  className?: string\n}\n\nconst DragElements: React.FC<DragElementsProps> = ({\n  children,\n  dragElastic = 0.5,\n  dragConstraints,\n  dragMomentum = true,\n  dragTransition = { bounceStiffness: 200, bounceDamping: 300 },\n  dragPropagation = true,\n  selectedOnTop = true,\n  className,\n}) => {\n  const constraintsRef = useRef<HTMLDivElement>(null)\n  const [zIndices, setZIndices] = useState<number[]>([])\n\n  const [isDragging, setIsDragging] = useState(false)\n\n  useEffect(() => {\n    setZIndices(\n      Array.from({ length: React.Children.count(children) }, (_, i) => i)\n    )\n  }, [children])\n\n  const bringToFront = (index: number) => {\n    if (selectedOnTop) {\n      setZIndices((prevIndices) => {\n        const newIndices = [...prevIndices]\n        const currentIndex = newIndices.indexOf(index)\n        newIndices.splice(currentIndex, 1)\n        newIndices.push(index)\n        return newIndices\n      })\n    }\n  }\n\n  return (\n    <div ref={constraintsRef} className={`relative w-full h-full ${className}`}>\n      {React.Children.map(children, (child, index) => (\n        <motion.div\n          key={index}\n          drag\n          dragElastic={dragElastic}\n          dragConstraints={dragConstraints || constraintsRef}\n          dragMomentum={dragMomentum}\n          dragTransition={dragTransition}\n          dragPropagation={dragPropagation}\n          style={{\n            zIndex: zIndices.indexOf(index),\n\n            cursor: isDragging ? \"grabbing\" : \"grab\",\n          }}\n          onDragStart={() => {\n            bringToFront(index)\n            setIsDragging(true)\n          }}\n          onDragEnd={() => setIsDragging(false)}\n          whileDrag={{ cursor: \"grabbing\" }}\n          className={\"absolute\"}\n        >\n          {child}\n        </motion.div>\n      ))}\n    </div>\n  )\n}\n\nexport default DragElements\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Fancy Components · Drag Elements",
+      "url": "https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/drag-elements.tsx",
+      "license": "MIT",
+      "copyright": "© 2024 Daniel Petho"
+    },
+    "written": "Copied from Fancy Components under MIT, adapted for this shelf"
+  }
+}

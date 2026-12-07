@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-checkbox-Qnp4sUvs.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsxs)(`label`,{className:`flex items-center gap-2 text-sm`,children:[(0,n.jsx)(e,{defaultChecked:!0}),` Accept terms and conditions`]})}export{r as default};

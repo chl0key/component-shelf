@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magazine-cover",
+  "type": "registry:ui",
+  "title": "Magazine cover",
+  "description": "A full-photo card styled like a magazine cover with a masthead and headlines, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/magazine-cover/magazine-cover.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/text/magazine-cover-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { ArrowRight } from \"lucide-react\";\n\nexport type MagazineCoverCardProps = Readonly<\n  {\n    badge?: string;\n    issue?: string;\n    category?: string;\n    title?: string;\n    subtitle?: string;\n    author?: string;\n    readTime?: string;\n    image?: string;\n    imageAlt?: string;\n    arrowIcon?: ReactNode;\n    onClick?: () => void;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Production-ready Magazine Cover component — styled with Tailwind CSS.\nexport const MagazineCoverCard = forwardRef<\n  HTMLButtonElement,\n  MagazineCoverCardProps\n>(\n  (\n    {\n      className,\n      badge = \"Featured\",\n      issue = \"Issue #24\",\n      category = \"Design\",\n      title = \"The Art of Minimal Interfaces\",\n      subtitle = \"Minimal Interfaces\",\n      author = \"Bidyut Kundu\",\n      readTime = \"8 min read\",\n      image = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background1.webp\",\n      imageAlt = \"Magazine cover\",\n      arrowIcon,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        data-slot=\"magazine-cover-card\"\n        onClick={onClick}\n        className={cn(\n          \"group relative h-96 w-72 cursor-pointer overflow-hidden rounded-2xl shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Cover image */}\n        <img\n          src={image}\n          alt={imageAlt}\n          className=\"object-cover transition-transform duration-700 group-hover:scale-105\"\n          style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n        />\n\n        {/* Gradient overlay */}\n        <div className=\"absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent\" />\n\n        {/* Badge */}\n        <div className=\"absolute top-4 left-4\">\n          <span className=\"inline-block rounded-full border border-white/20 bg-white/15 px-2.5 pt-1 pb-0.5 text-[10px] font-medium tracking-widest text-white uppercase backdrop-blur-md\">\n            {badge}\n          </span>\n        </div>\n\n        <div className=\"absolute right-0 bottom-0 left-0 p-5\">\n          <p className=\"mb-2 font-mono text-[10px] tracking-[0.25em] text-white/60 uppercase\">\n            {issue} · {category}\n          </p>\n\n          <h3 className=\"mb-3 text-xl leading-tight font-light tracking-tight text-white\">\n            {title.split(\" \").slice(0, -2).join(\" \")}\n            <br />\n            <span className=\"font-semibold\">{subtitle}</span>\n          </h3>\n\n          <div className=\"flex items-center justify-between\">\n            <p className=\"text-xs text-white/50\">\n              By {author} · {readTime}\n            </p>\n\n            <div className=\"flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-neutral-900\">\n              {arrowIcon ?? <ArrowRight size={14} />}\n            </div>\n          </div>\n        </div>\n      </button>\n    );\n  },\n);\n\nMagazineCoverCard.displayName = \"MagazineCoverCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Magazine Cover",
+      "url": "https://opensourceui.in/components/magazine-cover",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

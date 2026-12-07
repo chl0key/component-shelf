@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-button-CiQhsNwb.js";import{i as t,n,r,t as i}from"./shadcn-tooltip-Bba9NJOl.js";import{At as a}from"./index-DlHoi3o8.js";var o=a();function s(){return(0,o.jsx)(r,{children:(0,o.jsxs)(i,{children:[(0,o.jsx)(t,{asChild:!0,children:(0,o.jsx)(e,{variant:`outline`,children:`Hover me`})}),(0,o.jsx)(n,{children:`Add to library`})]})})}export{s as default};

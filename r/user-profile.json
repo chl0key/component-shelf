@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-profile",
+  "type": "registry:ui",
+  "title": "User profile card",
+  "description": "A profile card with a photo, name, handle, short stats and a follow link, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/user-profile/user-profile.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/profile/user-profile-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/link swapped for a, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\n\nimport { ArrowUpRight } from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type UserProfileCardProps = Readonly<\n  {\n    name?: string;\n    title?: string;\n    bio?: string;\n    image?: string;\n    imageAlt?: string;\n    emailHref?: string;\n    websiteHref?: string;\n    emailLabel?: string;\n    websiteLabel?: string;\n    sectionLabel?: string;\n  } & ComponentPropsWithoutRef<\"article\">\n>;\n\nfunction ProfileLink({\n  href,\n  label,\n}: Readonly<{\n  href: string;\n  label: string;\n}>) {\n  const className =\n    \"group inline-flex items-center gap-1 text-sm text-neutral-800 underline-offset-4 transition-colors hover:text-neutral-950 hover:underline\";\n\n  if (!href || href === \"#\") {\n    return (\n      <button type=\"button\" className={className}>\n        {label}\n        <ArrowUpRight\n          size={13}\n          aria-hidden\n          className=\"transition-transform group-hover:translate-x-px group-hover:-translate-y-px\"\n        />\n      </button>\n    );\n  }\n\n  return (\n    <a href={href} className={className}>\n      {label}\n      <ArrowUpRight\n        size={13}\n        aria-hidden\n        className=\"transition-transform group-hover:translate-x-px group-hover:-translate-y-px\"\n      />\n    </a>\n  );\n}\n\n// User profile — author byline on warm editorial paper, not another avatar hero card.\nexport const UserProfileCard = forwardRef<HTMLElement, UserProfileCardProps>(\n  (\n    {\n      className,\n      name = \"Bidyut Kundu\",\n      title = \"Founder & engineer\",\n      bio = \"Building open-source UI for developers who care about craft, speed, and copy-paste simplicity.\",\n      image = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/profile-picture.png\",\n      imageAlt,\n      emailHref = \"mailto:bidyut.kundu.dev@gmail.com\",\n      websiteHref = \"https://opensourceui.in\",\n      emailLabel = \"bidyut.kundu.dev@gmail.com\",\n      websiteLabel = \"opensourceui.in\",\n      sectionLabel = \"Profile\",\n      ...props\n    },\n    ref,\n  ) => {\n    const alt = imageAlt ?? name;\n\n    return (\n      <article\n        ref={ref}\n        data-slot=\"user-profile-card\"\n        className={cn(\n          \"w-80 border border-neutral-200 bg-[#f6f2eb] p-5 font-sans\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"mb-4 flex items-center justify-between border-b border-neutral-200 pb-3\">\n          <span className=\"font-mono text-[10px] font-semibold tracking-[0.2em] text-neutral-500 uppercase\">\n            {sectionLabel}\n          </span>\n        </div>\n\n        <div className=\"flex gap-4\">\n          <div className=\"size-16 shrink-0 overflow-hidden border border-neutral-300 bg-neutral-100\">\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={image} alt={alt} className=\"size-full object-cover\" />\n          </div>\n\n          <div className=\"min-w-0 pt-0.5\">\n            <h3 className=\"font-serif text-2xl leading-none tracking-tight text-neutral-950\">\n              {name}\n            </h3>\n            <p className=\"mt-2 font-mono text-[10px] font-medium tracking-[0.16em] text-neutral-500 uppercase\">\n              {title}\n            </p>\n          </div>\n        </div>\n\n        <p className=\"mt-4 text-sm leading-relaxed text-neutral-700\">{bio}</p>\n\n        <div className=\"mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-neutral-200 pt-4\">\n          <ProfileLink href={emailHref} label={emailLabel} />\n          <ProfileLink href={websiteHref} label={websiteLabel} />\n        </div>\n      </article>\n    );\n  },\n);\n\nUserProfileCard.displayName = \"UserProfileCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · User Profile",
+      "url": "https://opensourceui.in/components/user-profile",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-text-marquee",
+  "type": "registry:ui",
+  "title": "Text Marquee",
+  "description": "Animated text marquee component with vertical scrolling.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/spell-text-marquee/spell-text-marquee.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Spell UI (https://spell.sh/docs/text-marquee), MIT. Copyright (c) 2025 Spell UI.\n// Adapted for Chloe's component shelf: file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface TextMarqueeProps {\n  children: React.ReactNode[];\n  speed?: number;\n  className?: string;\n  prefix?: React.ReactNode;\n  height?: number;\n}\n\nexport function TextMarquee({\n  children,\n  speed = 1,\n  className,\n  prefix,\n  height = 200,\n}: TextMarqueeProps) {\n  const count = React.Children.count(children);\n\n  return (\n    <>\n      <style>\n        {`\n          @keyframes slide-vertical {\n            to {\n              translate: 0 var(--destination);\n            }\n          }\n        `}\n      </style>\n      <div className={cn(\"flex relative\", className)}>\n        <div className=\"flex relative overflow-hidden flex-row gap-1 items-center w-min h-min\">\n          {prefix && (\n            <div className=\"whitespace-pre size-auto relative\">\n              {prefix}\n            </div>\n          )}\n          <div\n            className=\"opacity-100 mask-[linear-gradient(rgba(0,0,0,0)_0%,rgb(0,0,0)_43.6902%,rgba(0,0,0,0)_100%)] relative w-auto overflow-hidden\"\n            style={{ height: `${height}px` }}\n          >\n            <div\n              className=\"relative h-full\"\n              style={{\n                \"--count\": count,\n                \"--speed\": speed,\n              } as React.CSSProperties}\n            >\n              {React.Children.map(children, (child, index) => (\n                <div\n                  key={index}\n                  className=\"h-[40px] flex items-center\"\n                  style={{\n                    \"--index\": index,\n                    \"--origin\": `calc((var(--count) - var(--index)) * 100%)`,\n                    \"--destination\": `calc((var(--index) + 1) * -100%)`,\n                    \"--duration\": `calc(var(--speed) * ${count}s)`,\n                    \"--delay\":\n                      `calc((var(--duration) / var(--count)) * var(--index) - var(--duration))`,\n                    translate: `0 var(--origin)`,\n                    animation:\n                      `slide-vertical var(--duration) var(--delay) infinite linear`,\n                  } as React.CSSProperties}\n                >\n                  {child}\n                </div>\n              ))}\n            </div>\n          </div>\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Spell UI · Text Marquee",
+      "url": "https://spell.sh/docs/text-marquee",
+      "license": "MIT",
+      "copyright": "© 2025 Spell UI"
+    },
+    "written": "Copied from Spell UI under MIT, adapted for this shelf"
+  }
+}

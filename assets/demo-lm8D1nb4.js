@@ -1,0 +1,66 @@
+var e=`"use client";
+
+// From SmoothUI (https://github.com/educlopez/smoothui/blob/main/apps/docs/examples/agent-avatar.tsx), MIT. Copyright (c) 2024 Eduardo Calvo.
+// Adapted for Chloe's component shelf: this demo is SmoothUI's docs example for the component, imports pointed at this folder, registry/smooth-lib and sibling smooth-* folders, wrapped in .smooth-scope as the default export.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
+import AgentAvatar from "./smooth-agent-avatar";
+
+const AgentAvatarDemo = () => (
+  <div className="flex flex-wrap items-center justify-center gap-6 p-8">
+    <div className="text-center">
+      <AgentAvatar seed="Harper" size={80} />
+      <p className="mt-2 text-neutral-500 text-sm dark:text-neutral-400">
+        Harper
+      </p>
+    </div>
+    <div className="text-center">
+      <AgentAvatar seed="Lucas" size={80} />
+      <p className="mt-2 text-neutral-500 text-sm dark:text-neutral-400">
+        Lucas
+      </p>
+    </div>
+    <div className="text-center">
+      <AgentAvatar seed="Olivia" size={80} />
+      <p className="mt-2 text-neutral-500 text-sm dark:text-neutral-400">
+        Olivia
+      </p>
+    </div>
+    <div className="text-center">
+      <AgentAvatar seed="Benjamin" size={80} />
+      <p className="mt-2 text-neutral-500 text-sm dark:text-neutral-400">
+        Benjamin
+      </p>
+    </div>
+    <div className="text-center">
+      <AgentAvatar seed="Charlotte" size={80} />
+      <p className="mt-2 text-neutral-500 text-sm dark:text-neutral-400">
+        Charlotte
+      </p>
+    </div>
+  </div>
+);
+
+export default function Demo() {
+  return (
+    <div className="smooth-scope flex w-full items-center justify-center">
+      <AgentAvatarDemo />
+    </div>
+  );
+}
+`;export{e as default};

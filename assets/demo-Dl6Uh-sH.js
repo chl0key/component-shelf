@@ -1,0 +1,28 @@
+var e=`import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./beui-select";
+
+export default function Demo() {
+  const [value, setValue] = useState("next");
+  return (
+    <div className="w-56">
+      <Select sound value={value} onValueChange={setValue}>
+        <SelectTrigger>
+          <SelectValue placeholder="Pick a framework" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="next">Next.js</SelectItem>
+          <SelectItem value="remix">Remix</SelectItem>
+          <SelectItem value="astro">Astro</SelectItem>
+          <SelectItem value="vite">Vite</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+`;export{e as default};

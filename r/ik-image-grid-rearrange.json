@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ik-image-grid-rearrange",
+  "type": "registry:ui",
+  "title": "Image Grid Rearrange",
+  "description": "Three images that glide between mosaic, feature and row layouts.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "ik-image-modal"
+  ],
+  "files": [
+    {
+      "path": "registry/ik-image-grid-rearrange/ik-image-grid-rearrange.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Interaction Kit (https://github.com/armondschneider/interactionkit/blob/main/app/_components/image/ImageGridRearrange.tsx), MIT. Copyright (c) 2026 Armond Schneider.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react; relative imports point at this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { LayoutGroup, motion } from \"motion/react\";\nimport { useId, useState } from \"react\";\nimport ImageModal from \"../ik-image-modal/ik-image-modal\";\n\ntype ImageItem = {\n  src: string;\n  alt: string;\n};\n\ntype LayoutMode = \"grid\" | \"feature\" | \"list\";\n\ntype Props = {\n  images: ImageItem[];\n};\n\nconst modes: { id: LayoutMode; label: string }[] = [\n  { id: \"grid\", label: \"Mosaic\" },\n  { id: \"feature\", label: \"Feature\" },\n  { id: \"list\", label: \"Row\" },\n];\n\nconst positions: Record<LayoutMode, string[]> = {\n  grid: [\"col-span-2 row-span-2\", \"col-start-3 row-start-1\", \"col-start-3 row-start-2\"],\n  feature: [\"col-start-3 row-start-2\", \"col-start-3 row-start-1\", \"col-span-2 row-span-2\"],\n  list: [\"col-start-1\", \"col-start-2\", \"col-start-3\"],\n};\n\nexport default function ImageGridRearrange({ images }: Props) {\n  const [mode, setMode] = useState<LayoutMode>(\"grid\");\n  const capsuleId = useId();\n\n  return (\n    <LayoutGroup id=\"image-grid-rearrange\">\n      <div className=\"mx-auto w-full max-w-[430px]\">\n        <div className=\"mb-3 text-center\">\n          <div className=\"inline-flex gap-1 rounded-full bg-neutral-100 p-1 dark:bg-neutral-800\">\n          {modes.map((item) => (\n            <motion.button\n              key={item.id}\n              type=\"button\"\n              onClick={() => setMode(item.id)}\n              aria-pressed={mode === item.id}\n              whileTap={{ scale: 0.97 }}\n              transition={{ type: \"spring\", stiffness: 500, damping: 25 }}\n              className={`relative min-h-8 rounded-full px-3 text-xs font-medium transition-colors ${mode === item.id ? \"text-neutral-900 dark:text-neutral-100\" : \"text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200\"}`}\n            >\n              {mode === item.id && <motion.span layoutId={`grid-tab-capsule-${capsuleId}`} className=\"absolute inset-0 rounded-full bg-white shadow-sm dark:bg-neutral-700 dark:shadow-black/20\" />}\n              <span className=\"relative\">{item.label}</span>\n            </motion.button>\n          ))}\n          </div>\n        </div>\n\n        <div className={`grid h-[210px] grid-cols-3 gap-2 sm:h-[220px] ${mode === \"list\" ? \"grid-rows-1\" : \"grid-rows-2\"}`}>\n          {images.map((image, index) => (\n            <ImageModal\n              key={image.src}\n              src={image.src}\n              alt={image.alt}\n              layoutId={`rearrange-image-${index}`}\n              animateLayout\n              expandedClassName=\"!aspect-[4/3] !w-[min(480px,88vw)]\"\n              backdropClassName=\"!backdrop-blur-sm\"\n              className={`!h-full !w-full ${positions[mode][index]}`}\n            />\n          ))}\n        </div>\n      </div>\n    </LayoutGroup>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Interaction Kit · Image Grid Rearrange",
+      "url": "https://interactionkit.org/view/",
+      "license": "MIT",
+      "copyright": "© 2026 Armond Schneider"
+    },
+    "written": "Copied from Interaction Kit under MIT, adapted for this shelf"
+  }
+}

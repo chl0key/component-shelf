@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-dock",
+  "type": "registry:ui",
+  "title": "App dock",
+  "description": "A bottom app launcher dock with hover lift, active state and optional labels.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/app-dock/app-dock.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/docks/app-dock.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport {\n  Home,\n  LayoutGrid,\n  Search,\n  UserRound,\n  type LucideIcon,\n} from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type AppDockItem = Readonly<{\n  id: string;\n  label: string;\n  icon?: LucideIcon;\n}>;\n\nexport type AppDockProps = Readonly<\n  {\n    items?: readonly AppDockItem[];\n    activeId?: string;\n    showLabels?: boolean;\n    onSelect?: (id: string) => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst DEFAULT_ITEMS: readonly AppDockItem[] = [\n  { id: \"home\", label: \"Home\", icon: Home },\n  { id: \"search\", label: \"Search\", icon: Search },\n  { id: \"apps\", label: \"Apps\", icon: LayoutGrid },\n  { id: \"profile\", label: \"Profile\", icon: UserRound },\n];\n\n// App dock — bottom launcher matching MacDock frosted tray + hover motion.\nexport const AppDock = forwardRef<HTMLDivElement, AppDockProps>(\n  (\n    {\n      className,\n      items = DEFAULT_ITEMS,\n      activeId: activeIdProp,\n      showLabels = false,\n      onSelect,\n      ...props\n    },\n    ref,\n  ) => {\n    const [activeId, setActiveId] = useState(\n      activeIdProp ?? items[0]?.id ?? \"\",\n    );\n    const currentId = activeIdProp ?? activeId;\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"app-dock\"\n        className={cn(\"relative overflow-visible pt-10 font-sans\", className)}\n        {...props}\n      >\n        <nav\n          aria-label=\"App dock\"\n          className=\"mx-auto inline-flex items-end gap-2.5 rounded-2xl border border-border/20 bg-background/10 p-3 shadow-xl shadow-black/10 backdrop-blur-md\"\n        >\n          {items.map((item) => {\n            const Icon = item.icon ?? Home;\n            const active = item.id === currentId;\n\n            return (\n              <button\n                key={item.id}\n                type=\"button\"\n                aria-label={item.label}\n                aria-current={active ? \"page\" : undefined}\n                onClick={() => {\n                  setActiveId(item.id);\n                  onSelect?.(item.id);\n                }}\n                className=\"group relative flex flex-col items-center outline-none\"\n              >\n                <span className=\"ease-smooth pointer-events-none absolute -top-10 left-1/2 z-20 -translate-x-1/2 rounded-md bg-rose-200 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-foreground opacity-0 shadow-sm transition-[opacity,transform] duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100\">\n                  {item.label}\n                </span>\n\n                <span\n                  className={cn(\n                    \"ease-smooth flex size-11 origin-bottom cursor-pointer items-center justify-center rounded-lg shadow-md transition-transform duration-300 will-change-transform group-hover:-translate-y-2 group-hover:scale-125 group-focus-visible:-translate-y-2 group-focus-visible:scale-125\",\n                    active\n                      ? \"bg-neutral-900 text-white\"\n                      : \"bg-muted text-foreground\",\n                  )}\n                >\n                  <Icon size={18} aria-hidden strokeWidth={1.75} />\n                </span>\n\n                {showLabels ? (\n                  <span className=\"mt-1 text-[10px] font-medium text-muted-foreground\">\n                    {item.label}\n                  </span>\n                ) : null}\n              </button>\n            );\n          })}\n        </nav>\n      </div>\n    );\n  },\n);\n\nAppDock.displayName = \"AppDock\";\n"
+    }
+  ],
+  "categories": [
+    "Navigation"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · App dock",
+      "url": "https://opensourceui.in/components/app-dock",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

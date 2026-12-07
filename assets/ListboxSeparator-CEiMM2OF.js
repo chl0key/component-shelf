@@ -1,0 +1,1 @@
+import{It as e,Nt as t}from"./index-DlHoi3o8.js";import{n}from"./useRenderElement-WAviQCy1.js";var r=e(t(),1).forwardRef(function(e,t){let{className:r,render:i,orientation:a=`horizontal`,style:o,...s}=e;return n(`div`,e,{state:{orientation:a},ref:t,props:[{role:`presentation`},s]})});export{r as t};

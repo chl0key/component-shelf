@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field-input",
+  "type": "registry:ui",
+  "title": "Text field input",
+  "description": "Standard labeled text field with hint and error states.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/text-field-input/text-field-input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/inputs/text-field-input.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, useId, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type TextFieldInputProps = Readonly<\n  {\n    label?: string;\n    hint?: string;\n    error?: boolean;\n    errorMessage?: string;\n    containerClassName?: string;\n  } & Omit<ComponentPropsWithoutRef<\"input\">, \"size\">\n>;\n\nexport const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(\n  function TextFieldInput(\n    {\n      className,\n      containerClassName,\n      id,\n      label = \"Label\",\n      hint,\n      error = false,\n      errorMessage = \"This field is required.\",\n      disabled,\n      required,\n      type = \"text\",\n      ...props\n    },\n    ref,\n  ) {\n    const generatedId = useId();\n    const inputId = id ?? generatedId;\n    const hintId = `${inputId}-hint`;\n    const errorId = `${inputId}-error`;\n\n    return (\n      <div\n        data-slot=\"text-field-input\"\n        data-error={error || undefined}\n        className={cn(\"w-full max-w-sm font-sans\", containerClassName)}\n      >\n        <label\n          htmlFor={inputId}\n          className=\"mb-1.5 block text-sm font-medium text-foreground\"\n        >\n          {label}\n          {required ? (\n            <span className=\"ml-0.5 text-rose-500\" aria-hidden>\n              *\n            </span>\n          ) : null}\n        </label>\n\n        <input\n          ref={ref}\n          id={inputId}\n          type={type}\n          disabled={disabled}\n          required={required}\n          aria-invalid={error || undefined}\n          aria-describedby={error ? errorId : hint ? hintId : undefined}\n          className={cn(\n            \"h-10 w-full rounded-lg border bg-background px-3.5 font-sans text-sm text-foreground ring-0 transition-[border-color,background-color] duration-200 outline-none placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground\",\n            error\n              ? \"border-rose-300 focus:border-rose-400\"\n              : \"border-border focus:border-neutral-900\",\n            className,\n          )}\n          {...props}\n        />\n\n        {error ? (\n          <p id={errorId} role=\"alert\" className=\"mt-1.5 text-xs text-rose-600\">\n            {errorMessage}\n          </p>\n        ) : hint ? (\n          <p id={hintId} className=\"mt-1.5 text-xs text-muted-foreground\">\n            {hint}\n          </p>\n        ) : null}\n      </div>\n    );\n  },\n);\n\nTextFieldInput.displayName = \"TextFieldInput\";\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Text field input",
+      "url": "https://opensourceui.in/components/text-field-input",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

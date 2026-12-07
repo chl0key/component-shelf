@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-kbd",
+  "type": "registry:ui",
+  "title": "Kbd (SmoothUI)",
+  "description": "A keyboard key hint for shortcuts.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/smooth-kbd/smooth-kbd.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/primitives/kbd), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-kbd.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from \"@/lib/utils\";\nimport type { ComponentProps } from \"react\";\n\nexport type KbdProps = ComponentProps<\"kbd\">;\n\n/**\n * SmoothUI Kbd — keyboard key affordance. SmoothUI-owned.\n */\nexport default function Kbd({ children, className, ...props }: KbdProps) {\n  return (\n    <kbd\n      className={cn(\n        \"pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center rounded-md border border-foreground/20 bg-foreground/5 px-1.5 font-medium font-sans text-[10px] text-muted-foreground tracking-wide\",\n        className\n      )}\n      data-slot=\"kbd\"\n      {...props}\n    >\n      {children}\n    </kbd>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Data display"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Kbd",
+      "url": "https://smoothui.dev/docs/primitives/kbd",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

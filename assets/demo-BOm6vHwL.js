@@ -1,0 +1,1 @@
+import{t as e}from"./defense-lines-wWA1AgKD.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`relative h-[190px] w-[340px] max-w-full overflow-hidden rounded-xl border border-border`,children:(0,n.jsx)(e,{})})}export{r as default};

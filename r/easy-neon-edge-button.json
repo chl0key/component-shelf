@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "easy-neon-edge-button",
+  "type": "registry:ui",
+  "title": "Neon Edge Button",
+  "description": "Precise travelling edge light button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/easy-neon-edge-button/easy-neon-edge-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From EasyUI (https://github.com/Surajmaurya1/easyui/blob/main/src/components/ui/NeonEdgeButton.tsx), MIT. Copyright (c) 2026 Suraj Maurya.\n// Adapted for Chloe's component shelf: framer-motion imports now use motion/react, EasyUI theme tokens mapped to shelf tokens, helper files copied into this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React from 'react';\nimport { Zap } from 'lucide-react';\nimport { cn } from \"@/lib/utils\";\n\nexport interface NeonEdgeButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  children?: React.ReactNode;\n  speed?: number;\n  glow?: boolean;\n}\n\nexport const NeonEdgeButton: React.FC<NeonEdgeButtonProps> = ({\n  children = 'Deploy preview',\n  speed = 1,\n  glow = true,\n  className,\n  ...props\n}) => {\n  const duration = `${3 / speed}s`;\n\n  return (\n    <button\n      type=\"button\"\n      className={cn(\n        'outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-1 group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-[10px] p-[1px] text-sm font-medium text-[#FAFAFA] transition-all cursor-pointer active:scale-[0.98]',\n        glow && 'shadow-[0_0_24px_-10px_rgba(255,255,255,0.4)]',\n        className\n      )}\n      {...props}\n    >\n      <style>{`\n        @keyframes easyui-neon-rotate {\n          0% { transform: rotate(0deg); }\n          100% { transform: rotate(360deg); }\n        }\n        @media (prefers-reduced-motion: reduce) {\n          .easyui-neon-beam { animation: none !important; opacity: 0.4 !important; }\n        }\n      `}</style>\n      \n      {/* Dynamic Animated Border Beam */}\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-[200%] overflow-hidden\"\n      >\n        <span\n          className=\"easyui-neon-beam absolute inset-0 block\"\n          style={{\n            background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 280deg, rgba(255,255,255,0.85) 340deg, transparent 360deg)',\n            animation: `easyui-neon-rotate ${duration} linear infinite`,\n          }}\n        />\n      </span>\n\n      {/* Button Interior Surface */}\n      <span className=\"relative z-10 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[9px] bg-[#050505] px-5 py-2.5 transition-colors group-hover:bg-[#0B0B0B]\">\n        <Zap className=\"h-4 w-4 text-[#E5E5E5] transition-transform duration-300 group-hover:scale-110\" />\n        <span className=\"select-none\">{children}</span>\n      </span>\n    </button>\n  );\n};\n\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "EasyUI · Neon Edge Button",
+      "url": "https://easyui.site/components/neon-edge-button",
+      "license": "MIT",
+      "copyright": "© 2026 Suraj Maurya"
+    },
+    "written": "Copied from EasyUI under MIT, adapted for this shelf"
+  }
+}

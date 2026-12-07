@@ -1,0 +1,1 @@
+import{At as e,Nt as t}from"./index-DlHoi3o8.js";import{t as n}from"./easy-calendar-DjpVt0Sd.js";t();var r=e(),i=()=>(0,r.jsx)(`div`,{className:`w-fit rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#121214] shadow-xs overflow-hidden`,children:(0,r.jsx)(n,{})});export{i as CalendarDemo,i as default};

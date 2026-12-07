@@ -1,0 +1,1 @@
+import{t as e}from"./origin-input-DZc_piJw.js";import{t}from"./origin-label-TiY_dFhp.js";import{At as n}from"./index-DlHoi3o8.js";var r=n();function i(){return(0,r.jsxs)(`div`,{className:`w-64 space-y-2`,children:[(0,r.jsx)(t,{htmlFor:`origin-label-demo`,children:`Full name`}),(0,r.jsx)(e,{id:`origin-label-demo`,placeholder:`Ada Lovelace`})]})}export{i as default};

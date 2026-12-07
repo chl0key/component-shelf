@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ik-image-gallery",
+  "type": "registry:ui",
+  "title": "Image Gallery",
+  "description": "A grid of thumbnails where each one opens in the expanding image viewer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "ik-image-viewer"
+  ],
+  "files": [
+    {
+      "path": "registry/ik-image-gallery/ik-image-gallery.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From Interaction Kit (https://github.com/armondschneider/interactionkit/blob/main/src/components/image-viewer/ImageGallery.tsx), MIT. Copyright (c) 2026 Armond Schneider.\n// Adapted for Chloe's component shelf: file renamed for the shelf; relative imports point at this folder; styles come from the ImageViewer folder they share.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type { CSSProperties, ReactNode } from \"react\";\nimport ImageViewer from \"../ik-image-viewer/ik-image-viewer\";\nimport styles from \"../ik-image-viewer/styles.module.css\";\n\nexport type ImageGalleryItem = {\n  src: string;\n  alt: string;\n  thumbnailSrc?: string;\n  caption?: ReactNode;\n};\n\nexport type ImageGalleryProps = {\n  /** Between one and four images. */\n  images: readonly ImageGalleryItem[];\n  className?: string;\n  style?: CSSProperties;\n  loading?: \"eager\" | \"lazy\";\n};\n\n/** A responsive grid of independent image viewers. */\nexport default function ImageGallery({ images, className = \"\", style, loading = \"lazy\" }: ImageGalleryProps) {\n  if (images.length < 1 || images.length > 4) throw new RangeError(\"ImageGallery requires between 1 and 4 images.\");\n\n  return <div className={`${styles.gallery} ${className}`} style={style} data-count={images.length} data-slot=\"image-gallery\">\n    {images.map((image, index) => <div className={styles.galleryItem} key={`${image.src}-${index}`}>\n      <ImageViewer {...image} className={styles.galleryTrigger} loading={loading} />\n    </div>)}\n  </div>;\n}\n"
+    }
+  ],
+  "categories": [
+    "Data display"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Interaction Kit · Image Gallery",
+      "url": "https://interactionkit.org/docs/components/image-viewer/",
+      "license": "MIT",
+      "copyright": "© 2026 Armond Schneider"
+    },
+    "written": "Copied from Interaction Kit under MIT, adapted for this shelf"
+  }
+}

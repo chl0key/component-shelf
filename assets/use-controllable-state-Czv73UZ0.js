@@ -1,0 +1,1 @@
+import{It as e,Nt as t}from"./index-DlHoi3o8.js";var n=e(t(),1);function r({value:e,defaultValue:t,onChange:r}){let[i,a]=(0,n.useState)(t),o=e!==void 0,s=o?e:i,c=(0,n.useRef)(r);return(0,n.useInsertionEffect)(()=>{c.current=r}),(0,n.useRef)(o),(0,n.useEffect)(()=>{},[o]),[s,(0,n.useCallback)(e=>{o||a(e),c.current?.(e)},[o])]}export{r as t};

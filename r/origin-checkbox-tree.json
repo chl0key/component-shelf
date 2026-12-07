@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "origin-checkbox-tree",
+  "type": "registry:ui",
+  "title": "Checkbox tree",
+  "description": "Nested tick boxes where checking a parent checks its children.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/origin-checkbox-tree/origin-checkbox-tree.tsx",
+      "type": "registry:ui",
+      "content": "// From Origin UI (https://coss.com/origin/checkbox), MIT. Copyright (c) 2025 coss.com and Origin UI.\n// Adapted for Chloe's component shelf: imports point at files in this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n/**\n * IMPORTANT: This component was built for demo purposes only and has not been tested in production.\n * It serves as a proof of concept for a checkbox tree implementation.\n * If you're interested in collaborating to create a more robust, production-ready\n * headless component, your contributions are welcome!\n */\n\n\"use client\";\n\nimport type React from \"react\";\nimport { useCallback, useMemo, useState } from \"react\";\n\ninterface TreeNode {\n  id: string;\n  label: string;\n  defaultChecked?: boolean;\n  children?: TreeNode[];\n}\n\nfunction useCheckboxTree(initialTree: TreeNode) {\n  const initialCheckedNodes = useMemo(() => {\n    const checkedSet = new Set<string>();\n    const initializeCheckedNodes = (node: TreeNode) => {\n      if (node.defaultChecked) {\n        checkedSet.add(node.id);\n      }\n      node.children?.forEach(initializeCheckedNodes);\n    };\n    initializeCheckedNodes(initialTree);\n    return checkedSet;\n  }, [initialTree]);\n\n  const [checkedNodes, setCheckedNodes] =\n    useState<Set<string>>(initialCheckedNodes);\n\n  const isChecked = useCallback(\n    (node: TreeNode): boolean | \"indeterminate\" => {\n      if (!node.children) {\n        return checkedNodes.has(node.id);\n      }\n\n      const childrenChecked = node.children.map((child) => isChecked(child));\n      if (childrenChecked.every((status) => status === true)) {\n        return true;\n      }\n      if (\n        childrenChecked.some(\n          (status) => status === true || status === \"indeterminate\",\n        )\n      ) {\n        return \"indeterminate\";\n      }\n      return false;\n    },\n    [checkedNodes],\n  );\n\n  const handleCheck = useCallback(\n    (node: TreeNode) => {\n      const newCheckedNodes = new Set(checkedNodes);\n\n      const toggleNode = (n: TreeNode, check: boolean) => {\n        if (check) {\n          newCheckedNodes.add(n.id);\n        } else {\n          newCheckedNodes.delete(n.id);\n        }\n        for (const child of n.children ?? []) {\n          toggleNode(child, check);\n        }\n      };\n\n      const currentStatus = isChecked(node);\n      const newCheck = currentStatus !== true;\n\n      toggleNode(node, newCheck);\n      setCheckedNodes(newCheckedNodes);\n    },\n    [checkedNodes, isChecked],\n  );\n\n  return { handleCheck, isChecked };\n}\n\ninterface CheckboxTreeProps {\n  tree: TreeNode;\n  renderNode: (props: {\n    node: TreeNode;\n    isChecked: boolean | \"indeterminate\";\n    onCheckedChange: () => void;\n    children: React.ReactNode;\n  }) => React.ReactNode;\n}\n\nexport function CheckboxTree({ tree, renderNode }: CheckboxTreeProps) {\n  const { isChecked, handleCheck } = useCheckboxTree(tree);\n\n  const renderTreeNode = (node: TreeNode): React.ReactNode => {\n    const children = node.children?.map(renderTreeNode);\n\n    return renderNode({\n      children,\n      isChecked: isChecked(node),\n      node,\n      onCheckedChange: () => handleCheck(node),\n    });\n  };\n\n  return renderTreeNode(tree);\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Origin UI · Checkbox tree",
+      "url": "https://coss.com/origin/checkbox",
+      "license": "MIT",
+      "copyright": "© 2025 coss.com and Origin UI"
+    },
+    "written": "Copied from Origin UI under MIT, adapted for this shelf"
+  }
+}

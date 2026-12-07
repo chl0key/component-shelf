@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "type": "registry:ui",
+  "title": "Code input",
+  "description": "A one-time-code field: auto-advances, handles paste and backspace, pops each digit in.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/otp-input/otp-input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { motion } from \"motion/react\";\n\ntype OtpInputProps = {\n  length?: number;\n  onComplete?: (code: string) => void;\n  className?: string;\n};\n\nexport function OtpInput({ length = 6, onComplete, className = \"\" }: OtpInputProps) {\n  const [digits, setDigits] = useState<string[]>(() => Array(length).fill(\"\"));\n  const refs = useRef<(HTMLInputElement | null)[]>([]);\n\n  const update = (next: string[]) => {\n    setDigits(next);\n    if (next.every(Boolean)) onComplete?.(next.join(\"\"));\n  };\n\n  const setAt = (i: number, value: string) => {\n    const chars = value.replace(/\\D/g, \"\").split(\"\");\n    if (chars.length === 0) return;\n    const next = [...digits];\n    chars.forEach((c, k) => {\n      if (i + k < length) next[i + k] = c;\n    });\n    update(next);\n    refs.current[Math.min(i + chars.length, length - 1)]?.focus();\n  };\n\n  const onKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === \"Backspace\") {\n      e.preventDefault();\n      const next = [...digits];\n      if (next[i]) next[i] = \"\";\n      else if (i > 0) {\n        next[i - 1] = \"\";\n        refs.current[i - 1]?.focus();\n      }\n      update(next);\n    } else if (e.key === \"ArrowLeft\" && i > 0) refs.current[i - 1]?.focus();\n    else if (e.key === \"ArrowRight\" && i < length - 1) refs.current[i + 1]?.focus();\n  };\n\n  return (\n    <div className={`flex gap-2 ${className}`} role=\"group\" aria-label=\"One-time code\">\n      {digits.map((d, i) => (\n        <motion.input\n          key={i}\n          ref={(el) => {\n            refs.current[i] = el;\n          }}\n          value={d}\n          inputMode=\"numeric\"\n          autoComplete={i === 0 ? \"one-time-code\" : \"off\"}\n          maxLength={length}\n          aria-label={`Digit ${i + 1}`}\n          onChange={(e) => setAt(i, e.target.value)}\n          onKeyDown={(e) => onKeyDown(i, e)}\n          onFocus={(e) => e.target.select()}\n          animate={d ? { scale: [1, 1.12, 1] } : { scale: 1 }}\n          transition={{ duration: 0.2 }}\n          className=\"size-10 rounded-lg border border-border bg-background text-center font-mono text-lg text-foreground caret-transparent outline-none focus:border-primary focus:ring-2 focus:ring-primary/25\"\n        />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Rare UI OTP input",
+        "url": "https://rareui.com",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-aspect-ratio-CByK5Mvt.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`w-72`,children:(0,n.jsx)(e,{ratio:16/9,className:`rounded-lg bg-gradient-to-br from-sky-300 to-indigo-500`})})}export{r as default};

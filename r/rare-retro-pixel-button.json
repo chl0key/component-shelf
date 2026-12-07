@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-retro-pixel-button",
+  "type": "registry:ui",
+  "title": "Retro pixel button",
+  "description": "An 8-bit button whose pixel-arrow block slides across and swaps sides with the label on hover.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-retro-pixel-button/rare-retro-pixel-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/RetroPixelButton/RetroPixelButton.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: framer-motion to motion/react, className now applied, dark neutral fill swapped for the background token, props typed for motion.button.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useState } from \"react\";\nimport { motion, type HTMLMotionProps } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface RetroPixelButtonProps extends Omit<HTMLMotionProps<\"button\">, \"children\"> {\n  children?: React.ReactNode;\n  className?: string;\n  pixelColor?: string; // colour of the moving pixel block\n  baseColor?: string; // button background\n  textColor?: string;\n}\n\nexport default function RetroPixelButton({\n  children = \"TRY FOR FREE\",\n  className,\n  pixelColor = \"orange\",\n  baseColor, // optional override, otherwise uses theme colours\n  textColor, // optional override\n  ...props\n}: RetroPixelButtonProps) {\n  const [isHovered, setIsHovered] = useState(false);\n\n  return (\n    <motion.button\n      className={cn(\n        \"group relative flex h-16 cursor-pointer items-center overflow-hidden rounded-lg border border-orange-300 bg-background px-8 font-mono font-medium text-foreground shadow-sm transition-colors hover:shadow-md\",\n        className\n      )}\n      whileTap={{ scale: 0.98 }}\n      style={{ backgroundColor: baseColor, color: textColor }}\n      onMouseEnter={() => setIsHovered(true)}\n      onMouseLeave={() => setIsHovered(false)}\n      {...props}\n    >\n      {/* Sliding icon block */}\n      <motion.div\n        className=\"absolute top-1 bottom-1 left-1 z-10 flex items-center justify-center overflow-hidden rounded\"\n        style={{ backgroundColor: pixelColor }}\n        animate={{ width: isHovered ? \"97%\" : \"55px\" }}\n        transition={{ type: \"spring\", stiffness: 400, damping: 30 }}\n      >\n        <motion.div className=\"absolute right-0 flex h-full w-16 items-center justify-center\">\n          <motion.svg\n            animate={{ rotate: isHovered ? 180 : 0 }}\n            transition={{ type: \"spring\", stiffness: 300, damping: 20 }}\n            width=\"40\"\n            height=\"40\"\n            viewBox=\"0 0 16 34\"\n            fill=\"currentColor\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            className=\"text-white\"\n            aria-hidden=\"true\"\n          >\n            <rect x=\"7\" y=\"6\" width=\"5\" height=\"5\" />\n            <rect x=\"11\" y=\"10\" width=\"5\" height=\"5\" />\n            <rect x=\"15\" y=\"14\" width=\"5\" height=\"5\" />\n            <rect x=\"11\" y=\"18\" width=\"5\" height=\"5\" />\n            <rect x=\"7\" y=\"22\" width=\"5\" height=\"5\" />\n          </motion.svg>\n        </motion.div>\n      </motion.div>\n\n      {/* Text label */}\n      <motion.div\n        className=\"relative z-20 w-full text-center whitespace-nowrap\"\n        initial={{ paddingLeft: 64, paddingRight: 0 }}\n        animate={{\n          paddingLeft: isHovered ? 0 : 64,\n          paddingRight: isHovered ? 64 : 0,\n          opacity: [1, 0.5, 1], // subtle blink while the block slides\n          filter: [\"blur(0px)\", \"blur(2px)\", \"blur(0px)\"],\n        }}\n        transition={{\n          type: \"spring\",\n          stiffness: 200,\n          damping: 25,\n          mass: 1,\n          paddingLeft: { duration: 0.4 },\n          paddingRight: { duration: 0.4 },\n          opacity: { duration: 0.3, times: [0, 0.5, 1] },\n          filter: { duration: 0.3, times: [0, 0.5, 1] },\n        }}\n        style={{ color: isHovered ? \"#ffffff\" : undefined }}\n      >\n        {children}\n      </motion.div>\n    </motion.button>\n  );\n}\n\nexport { RetroPixelButton };\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · RetroPixelButton",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/RetroPixelButton/RetroPixelButton.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

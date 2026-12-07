@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-edge-blur",
+  "type": "registry:ui",
+  "title": "Edge blur",
+  "description": "Stacked blur layers that softly fade the top or bottom edge of a scrolling area.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/cult-edge-blur/cult-edge-blur.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\n// From Cult UI (https://www.cult-ui.com/docs/components/edge-blur), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\ninterface EdgeBlurProps {\n  position?: \"top\" | \"bottom\"\n  height?: number\n}\n\nexport function EdgeBlur({ position = \"bottom\", height = 75 }: EdgeBlurProps) {\n  const blurLayers = [1, 2, 3, 6, 12]\n\n  const isTop = position === \"top\"\n\n  return (\n    <div\n      className={`pointer-events-none fixed inset-x-0 isolate z-40 ${isTop ? \"top-0\" : \"bottom-0\"}`}\n      style={{ height }}\n    >\n      {blurLayers.map((blur) => (\n        <div\n          key={blur}\n          className=\"absolute inset-0\"\n          style={{\n            backdropFilter: `blur(${blur}px)`,\n            WebkitBackdropFilter: `blur(${blur}px)`,\n            maskImage: `linear-gradient(to ${isTop ? \"bottom\" : \"top\"}, black, transparent)`,\n            WebkitMaskImage: `linear-gradient(to ${isTop ? \"bottom\" : \"top\"}, black, transparent)`,\n          }}\n        />\n      ))}\n    </div>\n  )\n}\n\n// Convenience exports for specific positions\nexport function TopBlur({ height = 75 }: { height?: number }) {\n  return <EdgeBlur position=\"top\" height={height} />\n}\n\nexport function BottomBlur({ height = 75 }: { height?: number }) {\n  return <EdgeBlur position=\"bottom\" height={height} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Edge blur",
+      "url": "https://www.cult-ui.com/docs/components/edge-blur",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

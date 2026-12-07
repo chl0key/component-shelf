@@ -1,0 +1,1 @@
+import{t as e}from"./formatErrorMessage-BP7Mnqcr.js";import{It as t,Nt as n}from"./index-DlHoi3o8.js";var r=t(n(),1),i=r.createContext(void 0);function a(t){let n=r.useContext(i);if(n===void 0&&!t)throw Error(e(69));return n}export{a as n,i as t};

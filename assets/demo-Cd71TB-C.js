@@ -1,0 +1,1 @@
+import{t as e}from"./ll-mascot-DwCrhP-g.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{pose:`wave`,size:96})}function i(){return(0,n.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,n.jsx)(r,{})})}export{i as default};

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aicss-thinking-state",
+  "type": "registry:ui",
+  "title": "Thinking state",
+  "description": "A small Thinking label with a shine that sweeps across it while an AI works.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/aicss-thinking-state/aicss-thinking-state.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/thinking-state), MIT. Copyright (c) 2026 AICSS.\n// Adapted for Chloe's component shelf: renamed files; CSS module kept as is.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport styles from \"./aicss-thinking-state.module.css\";\n\nexport function ThinkingState() {\n  return <span className={styles.shimmer}>Thinking</span>;\n}\n"
+    },
+    {
+      "path": "registry/aicss-thinking-state/aicss-thinking-state.module.css",
+      "type": "registry:ui",
+      "content": "/* From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/thinking-state), MIT. Copyright (c) 2026 AICSS. Kept as is. */\n.shimmer {\n  font-size: 13px;\n  line-height: 18px;\n  font-weight: 500;\n  color: transparent;\n  -webkit-text-fill-color: transparent;\n  background: linear-gradient(\n    90deg,\n    #a1a1a1 0%, #a1a1a1 30%,\n    rgba(161, 161, 161, 0.45) 45%, rgba(161, 161, 161, 0.45) 55%,\n    #a1a1a1 70%, #a1a1a1 100%\n  );\n  background-size: 300% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  animation: label-shine 2.25s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;\n}\n@keyframes label-shine {\n  0%, 18% { background-position: 100% 0; }\n  82%, 100% { background-position: 0% 0; }\n}\n@media (prefers-color-scheme: dark) {\n  .shimmer { background: linear-gradient(90deg, #a1a1a1 0%, #a1a1a1 30%, rgba(161, 161, 161, 0.45) 45%, rgba(161, 161, 161, 0.45) 55%, #a1a1a1 70%, #a1a1a1 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }\n}\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "AIcss · Thinking State",
+      "url": "https://github.com/kvnkld/aicss/tree/main/packages/react/src/thinking-state",
+      "license": "MIT",
+      "copyright": "© 2026 AICSS"
+    },
+    "written": "Copied from AIcss under MIT, adapted for this shelf"
+  }
+}

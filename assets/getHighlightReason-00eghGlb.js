@@ -1,0 +1,1 @@
+import{E as e,b as t,w as n}from"./reason-parts-C2qhk8YN.js";function r(r){return r==null?n:r.type.startsWith(`key`)?t:r.type.startsWith(`mouse`)||r.type.startsWith(`pointer`)?e:n}export{r as t};

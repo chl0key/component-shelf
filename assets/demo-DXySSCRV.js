@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-input-CTPg07RS.js";import{t}from"./shadcn-label-Dw2FETh1.js";import{At as n}from"./index-DlHoi3o8.js";var r=n();function i(){return(0,r.jsxs)(`div`,{className:`grid w-64 gap-2`,children:[(0,r.jsx)(t,{htmlFor:`shadcn-label-demo`,children:`Your email`}),(0,r.jsx)(e,{id:`shadcn-label-demo`,placeholder:`you@example.com`})]})}export{i as default};

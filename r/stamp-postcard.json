@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp-postcard",
+  "type": "registry:ui",
+  "title": "Stamp postcard",
+  "description": "A photo framed as a postage stamp with a perforated edge, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/stamp-postcard/stamp-postcard.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/gallery/stamp-postcard-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type StampPostcardCardProps = Readonly<\n  {\n    message?: string;\n    location?: string;\n    stampValue?: string;\n    imageSrc?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Stamp Postcard component — styled with Tailwind CSS.\nexport const StampPostcardCard = forwardRef<\n  HTMLDivElement,\n  StampPostcardCardProps\n>(\n  (\n    {\n      className,\n      message = \"Wish you were here! The Sundarbans at golden hour — absolutely unreal.\",\n      location = \"Sundarbans, WB\",\n      stampValue = \"₹5\",\n      imageSrc = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background1.webp\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"stamp-postcard-card\"\n      className={cn(\"w-sm font-sans\", className)}\n      {...props}\n    >\n      <div className=\"relative overflow-hidden rounded-sm border border-neutral-200 bg-[#fffef8] shadow-md\">\n        <div className=\"relative h-32 md:h-36\">\n          <img\n            src={imageSrc}\n            alt={location}\n            className=\"object-cover\"\n            style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n          />\n          <div className=\"absolute top-2 right-2 flex h-14 w-11 rotate-3 flex-col items-center justify-center border-2 border-dashed border-[#b4b1ac] bg-[#f6f2eb]\">\n            <span className=\"text-[8px] font-bold text-[#979591]\">INDIA</span>\n            <span className=\"text-sm font-black text-[#6b6966]\">\n              {stampValue}\n            </span>\n          </div>\n        </div>\n        <div className=\"grid grid-cols-2 gap-0 border-t border-neutral-200\">\n          <div className=\"border-r border-neutral-200 p-3\">\n            <p className=\"text-[12px] leading-relaxed text-neutral-700 italic\">\n              {message}\n            </p>\n          </div>\n          <div className=\"flex flex-col justify-end p-3\">\n            <p className=\"font-mono text-[9px] tracking-wider text-neutral-400 uppercase\">\n              Posted from\n            </p>\n            <p className=\"mt-0.5 text-[11px] font-semibold text-neutral-800\">\n              {location}\n            </p>\n            <div className=\"mt-3 space-y-2\">\n              <div className=\"h-px bg-neutral-200\" />\n              <div className=\"h-px bg-neutral-200\" />\n              <div className=\"h-px bg-neutral-200\" />\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nStampPostcardCard.displayName = \"StampPostcardCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Stamp Postcard",
+      "url": "https://opensourceui.in/components/stamp-postcard",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

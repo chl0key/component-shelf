@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-short-slide-right",
+  "type": "registry:ui",
+  "title": "Short Slide Right (SmoothUI)",
+  "description": "Text that slides right a short distance as it appears.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/smooth-short-slide-right/smooth-short-slide-right.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/components/short-slide-right), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-short-slide-right.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from \"@/lib/utils\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nexport interface ShortSlideRightProps {\n  className?: string;\n  /** Interval between phrase swaps in milliseconds. */\n  interval?: number;\n  phrases: string[];\n}\n\nconst ENTER_EASE = [0.2, 0.8, 0.2, 1] as const;\nconst EXIT_EASE = [0.4, 0, 0.2, 1] as const;\n\n/**\n * ShortSlideRight — the whole phrase glides in from the left as one compact unit\n * while words reveal in sequence through opacity stagger.\n * Keynote-style editorial restraint. From the animate-text catalog (`short-slide-right`).\n */\nexport default function ShortSlideRight({\n  phrases,\n  className = \"\",\n  interval = 2500,\n}: ShortSlideRightProps) {\n  const [index, setIndex] = useState(0);\n  const shouldReduceMotion = useReducedMotion();\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setIndex((prev) => (prev + 1) % phrases.length);\n    }, interval);\n    return () => clearInterval(id);\n  }, [interval, phrases.length]);\n\n  const words = phrases[index]?.split(\" \") ?? [];\n\n  return (\n    <span\n      aria-live=\"polite\"\n      className={cn(\"relative inline-block overflow-hidden\", className)}\n    >\n      <AnimatePresence mode=\"wait\">\n        <motion.span\n          animate={\n            shouldReduceMotion ? { opacity: 1 } : { filter: \"blur(0px)\", x: 0 }\n          }\n          exit={\n            shouldReduceMotion\n              ? { opacity: 0, transition: { duration: 0 } }\n              : {\n                  filter: \"blur(1px)\",\n                  opacity: 0,\n                  transition: { duration: 0.32, ease: EXIT_EASE },\n                  x: 12,\n                }\n          }\n          initial={\n            shouldReduceMotion\n              ? { opacity: 1 }\n              : { filter: \"blur(1.2px)\", x: -24 }\n          }\n          key={index}\n          style={{ display: \"inline-flex\", flexWrap: \"nowrap\", gap: \"0.25em\" }}\n          transition={\n            shouldReduceMotion\n              ? { duration: 0 }\n              : { duration: 0.52, ease: ENTER_EASE }\n          }\n        >\n          {words.map((word, i) => (\n            <motion.span\n              animate={{ opacity: 1 }}\n              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}\n              // biome-ignore lint/suspicious/noArrayIndexKey: words have no stable id\n              key={i}\n              style={{ display: \"inline-block\" }}\n              transition={\n                shouldReduceMotion\n                  ? { duration: 0 }\n                  : { delay: i * 0.092, duration: 0.21, ease: ENTER_EASE }\n              }\n            >\n              {word}\n            </motion.span>\n          ))}\n        </motion.span>\n      </AnimatePresence>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Short Slide Right",
+      "url": "https://smoothui.dev/docs/components/short-slide-right",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

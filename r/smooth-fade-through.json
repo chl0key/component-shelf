@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-fade-through",
+  "type": "registry:ui",
+  "title": "Fade Through (SmoothUI)",
+  "description": "Text that fades out and the next text fades through in its place.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/smooth-fade-through/smooth-fade-through.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/components/fade-through), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-fade-through.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nexport interface FadeThroughProps {\n  className?: string;\n  /** Interval between phrase transitions, in milliseconds. */\n  interval?: number;\n  phrases: string[];\n}\n\nconst ENTER_DURATION_S = 0.42;\nconst EXIT_DURATION_S = 0.26;\nconst ENTER_EASE = [0.2, 0, 0, 1] as const;\nconst EXIT_EASE = [0.4, 0, 1, 1] as const;\n\n/**\n * FadeThrough — Material-style phrase cycling: old text fades out,\n * new text fades in with a soft delay. From the animate-text catalog\n * (`fade-through`). Best for hero copy swaps and rotating taglines.\n */\nexport default function FadeThrough({\n  phrases,\n  className = \"\",\n  interval = 2500,\n}: FadeThroughProps) {\n  const shouldReduceMotion = useReducedMotion();\n  const [index, setIndex] = useState(0);\n\n  useEffect(() => {\n    if (shouldReduceMotion || phrases.length <= 1) {\n      return;\n    }\n    const id = setInterval(() => {\n      setIndex((prev) => (prev + 1) % phrases.length);\n    }, interval);\n    return () => clearInterval(id);\n  }, [shouldReduceMotion, phrases.length, interval]);\n\n  const current = phrases[index] ?? \"\";\n\n  return (\n    <span\n      aria-live=\"polite\"\n      className={className}\n      style={{ display: \"inline-block\", position: \"relative\" }}\n    >\n      <AnimatePresence mode=\"wait\">\n        <motion.span\n          animate={{ filter: \"blur(0px)\", opacity: 1, scale: 1, y: 0 }}\n          exit={{\n            filter: \"blur(0px)\",\n            opacity: 0,\n            scale: 1,\n            transition: { duration: EXIT_DURATION_S, ease: EXIT_EASE },\n            y: -4,\n          }}\n          initial={\n            shouldReduceMotion\n              ? { opacity: 1 }\n              : { filter: \"blur(2px)\", opacity: 0, scale: 0.99, y: 6 }\n          }\n          key={index}\n          style={{ display: \"inline-block\" }}\n          transition={\n            shouldReduceMotion\n              ? { duration: 0 }\n              : { duration: ENTER_DURATION_S, ease: ENTER_EASE }\n          }\n        >\n          {current}\n        </motion.span>\n      </AnimatePresence>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Fade Through",
+      "url": "https://smoothui.dev/docs/components/fade-through",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

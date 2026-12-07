@@ -1,0 +1,1 @@
+import{t as e}from"./ll-underline-zZ_0ahfq.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsxs)(`p`,{children:[`Read `,(0,n.jsx)(e,{tone:`blue`,kind:`wavy`,children:`the small print`}),` first.`]})}function i(){return(0,n.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,n.jsx)(r,{})})}export{i as default};

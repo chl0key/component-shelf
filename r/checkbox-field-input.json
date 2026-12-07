@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-field-input",
+  "type": "registry:ui",
+  "title": "Checkbox field input",
+  "description": "Accessible checkbox with custom mark, inline label, hint, and error.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/checkbox-field-input/checkbox-field-input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/inputs/checkbox-field-input.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useCallback,\n  useId,\n  useState,\n  type ChangeEvent,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { Check } from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type CheckboxFieldInputProps = Readonly<\n  {\n    label?: string;\n    hint?: string;\n    error?: boolean;\n    errorMessage?: string;\n    containerClassName?: string;\n    onCheckedChange?: (\n      checked: boolean,\n      event: ChangeEvent<HTMLInputElement>,\n    ) => void;\n  } & Omit<ComponentPropsWithoutRef<\"input\">, \"size\" | \"type\" | \"onChange\">\n>;\n\nexport const CheckboxFieldInput = forwardRef<\n  HTMLInputElement,\n  CheckboxFieldInputProps\n>(function CheckboxFieldInput(\n  {\n    className,\n    containerClassName,\n    id,\n    label = \"I agree to the terms and privacy policy\",\n    hint,\n    error = false,\n    errorMessage = \"You must accept before continuing.\",\n    disabled,\n    required,\n    checked,\n    defaultChecked = false,\n    onCheckedChange,\n    ...props\n  },\n  ref,\n) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = `${inputId}-hint`;\n  const errorId = `${inputId}-error`;\n\n  const isControlled = checked !== undefined;\n  const [internal, setInternal] = useState(defaultChecked);\n  const isChecked = isControlled ? checked : internal;\n\n  const handleChange = useCallback(\n    (event: ChangeEvent<HTMLInputElement>) => {\n      const next = event.target.checked;\n      if (!isControlled) setInternal(next);\n      onCheckedChange?.(next, event);\n    },\n    [isControlled, onCheckedChange],\n  );\n\n  return (\n    <div\n      data-slot=\"checkbox-field-input\"\n      data-error={error || undefined}\n      className={cn(\"w-full max-w-sm font-sans\", containerClassName)}\n    >\n      <label\n        htmlFor={inputId}\n        className={cn(\n          \"flex cursor-pointer items-start gap-3\",\n          disabled && \"cursor-not-allowed opacity-60\",\n        )}\n      >\n        <span className=\"relative mt-0.5 shrink-0\">\n          <input\n            ref={ref}\n            id={inputId}\n            type=\"checkbox\"\n            disabled={disabled}\n            required={required}\n            checked={isControlled ? isChecked : undefined}\n            defaultChecked={isControlled ? undefined : defaultChecked}\n            aria-invalid={error || undefined}\n            aria-describedby={error ? errorId : hint ? hintId : undefined}\n            onChange={handleChange}\n            className={cn(\n              \"peer absolute size-4 cursor-pointer opacity-0 disabled:cursor-not-allowed\",\n              className,\n            )}\n            {...props}\n          />\n          <span\n            aria-hidden\n            className={cn(\n              \"flex size-4 items-center justify-center rounded border transition-[border-color,background-color] duration-200\",\n              error\n                ? \"border-rose-300 bg-background peer-focus:border-rose-400\"\n                : \"border-border bg-background peer-focus:border-neutral-900\",\n              \"peer-checked:border-neutral-900 peer-checked:bg-neutral-900\",\n              \"peer-disabled:border-border peer-disabled:bg-muted\",\n            )}\n          >\n            <Check\n              size={12}\n              strokeWidth={3}\n              className={cn(\n                \"text-white transition-opacity duration-150\",\n                isChecked ? \"opacity-100\" : \"opacity-0\",\n              )}\n            />\n          </span>\n        </span>\n\n        <span className=\"min-w-0\">\n          <span className=\"block text-sm text-foreground\">\n            {label}\n            {required ? (\n              <span className=\"ml-0.5 text-rose-500\" aria-hidden>\n                *\n              </span>\n            ) : null}\n          </span>\n          {hint ? (\n            <span id={hintId} className=\"mt-0.5 block text-xs text-muted-foreground\">\n              {hint}\n            </span>\n          ) : null}\n        </span>\n      </label>\n\n      {error ? (\n        <p id={errorId} role=\"alert\" className=\"mt-1.5 text-xs text-rose-600\">\n          {errorMessage}\n        </p>\n      ) : null}\n    </div>\n  );\n});\n\nCheckboxFieldInput.displayName = \"CheckboxFieldInput\";\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Checkbox field input",
+      "url": "https://opensourceui.in/components/checkbox-field-input",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

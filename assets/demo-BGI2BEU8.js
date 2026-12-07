@@ -1,0 +1,1 @@
+import{t as e}from"./diorama-progress-BmooFcVi.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`diorama-scope w-full max-w-xs`,children:(0,n.jsx)(e,{label:`Reviewed`,value:2,max:3,size:`sm`})})}export{r as default};

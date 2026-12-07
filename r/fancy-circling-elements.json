@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fancy-circling-elements",
+  "type": "registry:ui",
+  "title": "Circling elements",
+  "description": "Children that orbit a centre point in a circle and pause on hover.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/fancy-circling-elements/fancy-circling-elements.tsx",
+      "type": "registry:ui",
+      "content": "// From Fancy Components (https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/circling-elements.tsx), MIT. Copyright (c) 2024 Daniel Petho.\n// Adapted for Chloe's component shelf: imports point at files in this folder, the circling keyframes are inlined in a style tag.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { Children } from \"react\"\nimport { motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\n\n// Upstream ships this keyframe through the shadcn registry's cssVars; it is\n// inlined here so the component works without editing the global stylesheet.\nconst CIRCLING_KEYFRAMES = `@keyframes circling {\n  0% { transform: rotate(calc(var(--circling-direction, 1) * (var(--circling-offset) * 1deg))) translate(calc(var(--circling-radius) * 1px), 0) rotate(calc(var(--circling-direction, 1) * (var(--circling-offset) * -1deg))); }\n  100% { transform: rotate(calc(var(--circling-direction, 1) * (360deg + (var(--circling-offset) * 1deg)))) translate(calc(var(--circling-radius) * 1px), 0) rotate(calc(var(--circling-direction, 1) * (-360deg + (var(--circling-offset) * -1deg)))); }\n}`\n\ntype CirclingElementsProps = {\n  children: React.ReactNode\n  radius?: number\n  duration?: number // in seconds\n  easing?: string\n  direction?: \"normal\" | \"reverse\"\n  className?: string\n  pauseOnHover?: boolean\n}\n\nconst CirclingElements: React.FC<CirclingElementsProps> = ({\n  children,\n  radius = 100,\n  duration = 10,\n  easing = \"linear\",\n  direction = \"normal\",\n  className,\n  pauseOnHover = false,\n}) => {\n  return (\n    <div className={cn(\"relative z-0 group/circling\", className)}>\n      <style>{CIRCLING_KEYFRAMES}</style>\n      {Children.map(children, (child, index) => {\n        const offset = (index * 360) / Children.count(children)\n\n        const animationProps = {\n          \"--circling-duration\": duration,\n          \"--circling-radius\": radius,\n          \"--circling-offset\": offset,\n          \"--circling-direction\": direction === \"reverse\" ? -1 : 1,\n          animation: `circling ${duration}s ${easing} infinite`,\n          animationName: \"circling\",\n          animationDuration: `${duration}s`,\n          animationTimingFunction: easing,\n          animationIterationCount: \"infinite\",\n        } as React.CSSProperties\n\n        return (\n          <motion.div\n            key={index}\n            style={animationProps}\n            className={cn(\n              \"transform-gpu animate-circling absolute -translate-x-1/2 -translate-y-1/2\",\n              pauseOnHover &&\n                \"group-hover/circling:![animation-play-state:paused]\"\n            )}\n          >\n            {child}\n          </motion.div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport default CirclingElements\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Fancy Components · Circling Elements",
+      "url": "https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/circling-elements.tsx",
+      "license": "MIT",
+      "copyright": "© 2024 Daniel Petho"
+    },
+    "written": "Copied from Fancy Components under MIT, adapted for this shelf"
+  }
+}

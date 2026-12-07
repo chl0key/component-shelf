@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-pill-button",
+  "type": "registry:ui",
+  "title": "Gradient pill button",
+  "description": "A restrained metallic pill button with a soft gradient edge and an arrow icon.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/gradient-pill-button/gradient-pill-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From ThreeUI Community (https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/gradient-pill-button.html), MIT. Copyright (c) 2026 Meng To.\n// Adapted for Chloe's component shelf: the button is rebuilt as a React component with Tailwind v4 classes and the lucide-react ArrowRight icon; ThreeUI's dark-mode colour rewrite is the default mode and the authored light look is mode=\"light\"; the border ring pseudo-element is an inner span; the Tailwind CDN script and centering script are dropped.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type { ButtonHTMLAttributes, CSSProperties } from \"react\";\nimport { ArrowRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type GradientPillButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\"> & {\n  label?: string;\n  /** Light is the authored look; dark is ThreeUI's mirrored fill for dark pages. */\n  mode?: \"dark\" | \"light\";\n};\n\n/* The 1px gradient ring was a ::before masked to the border box; here it is an inner span with the same mask. */\nconst ringStyle: CSSProperties = {\n  padding: 1,\n  borderRadius: 9999,\n  background: \"linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.8))\",\n  WebkitMask: \"linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)\",\n  WebkitMaskComposite: \"xor\",\n  maskComposite: \"exclude\",\n};\n\nexport function GradientPillButton({ label = \"Demo Lesson\", mode = \"dark\", className, type = \"button\", style, ...props }: GradientPillButtonProps) {\n  const dark = mode === \"dark\";\n  return (\n    <button\n      type={type}\n      className={cn(\n        \"relative flex cursor-pointer items-center gap-2 rounded-full bg-linear-to-b px-6 py-3 text-sm font-medium transition-all\",\n        dark ? \"from-white/[0.16] via-white/[0.07] to-white/[0.16] text-slate-200 hover:bg-white/10\" : \"from-black/10 via-black/20 to-black/10 text-slate-600 hover:bg-slate-50\",\n        className,\n      )}\n      style={{ boxShadow: \"0 18px 35px rgba(31, 41, 55, 0.25), 0 0 0 1px rgba(209, 213, 219, 0.3)\", color: \"#e5e7eb\", ...style }}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0\" style={ringStyle} />\n      <span className={cn(\"text-sm font-medium tracking-tight\", dark ? \"text-white/70\" : \"text-black/60\")}>{label}</span>\n      <ArrowRight aria-hidden=\"true\" className=\"h-4 w-4\" strokeWidth={1.5} color={dark ? \"#e5e7eb\" : \"#666\"} />\n    </button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "ThreeUI Community · Gradient Pill Button",
+      "url": "https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/gradient-pill-button.html",
+      "license": "MIT",
+      "copyright": "© 2026 Meng To"
+    },
+    "written": "Copied from ThreeUI Community under MIT, adapted for this shelf"
+  }
+}

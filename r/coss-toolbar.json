@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coss-toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A row of grouped tool buttons with keyboard arrow navigation.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/coss-toolbar/coss-toolbar.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From coss ui (https://coss.com/ui/docs/components/toolbar), MIT. Copyright (c) 2025 coss.com and Origin UI.\n// Adapted for Chloe's component shelf: imports point at files in this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\nimport { Toolbar as ToolbarPrimitive } from \"@base-ui/react/toolbar\";\nimport type React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Toolbar({\n  className,\n  ...props\n}: ToolbarPrimitive.Root.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Root\n      className={cn(\n        \"relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground\",\n        className,\n      )}\n      data-slot=\"toolbar\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarButton({\n  className,\n  ...props\n}: ToolbarPrimitive.Button.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Button\n      className={cn(className)}\n      data-slot=\"toolbar-button\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarLink({\n  className,\n  ...props\n}: ToolbarPrimitive.Link.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Link\n      className={cn(className)}\n      data-slot=\"toolbar-link\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarInput({\n  className,\n  ...props\n}: ToolbarPrimitive.Input.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Input\n      className={cn(className)}\n      data-slot=\"toolbar-input\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarGroup({\n  className,\n  ...props\n}: ToolbarPrimitive.Group.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Group\n      className={cn(\"flex items-center gap-1\", className)}\n      data-slot=\"toolbar-group\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarSeparator({\n  className,\n  ...props\n}: ToolbarPrimitive.Separator.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Separator\n      className={cn(\n        \"shrink-0 bg-border data-[orientation=horizontal]:my-0.5 data-[orientation=vertical]:my-1.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:not-[[class^='h-']]:not-[[class*='_h-']]:self-stretch\",\n        className,\n      )}\n      data-slot=\"toolbar-separator\"\n      {...props}\n    />\n  );\n}\n\nexport { ToolbarPrimitive };\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "coss ui · Toolbar",
+      "url": "https://coss.com/ui/docs/components/toolbar",
+      "license": "MIT",
+      "copyright": "© 2025 coss.com and Origin UI"
+    },
+    "written": "Copied from coss ui under MIT, adapted for this shelf"
+  }
+}

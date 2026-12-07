@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-input-CTPg07RS.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{className:`w-64`,type:`email`,placeholder:`Email`})}export{r as default};

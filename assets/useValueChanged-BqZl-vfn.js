@@ -1,0 +1,1 @@
+import{It as e,Nt as t}from"./index-DlHoi3o8.js";import{n}from"./formatErrorMessage-BP7Mnqcr.js";import{t as r}from"./useStableCallback-pzWQdFl7.js";var i=e(t(),1);function a(e,t){let a=i.useRef(e),o=r(t);n(()=>{a.current!==e&&o(a.current),a.current=e},[e,o])}export{a as t};

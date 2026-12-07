@@ -1,0 +1,1 @@
+import{a as e,t}from"./DialogTrigger-DUae5EB6.js";function n(t){return e(`alert-dialog`,t)}var r=t;export{n,r as t};

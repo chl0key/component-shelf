@@ -1,0 +1,1 @@
+import{t as e}from"./cult-gateway-svg-illustration-CS573zKr.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`w-full max-w-[264px]`,children:(0,n.jsx)(e,{showBackgroundGrid:!0})})}export{r as default};

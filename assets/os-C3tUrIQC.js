@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./shared-Arf_fccI.js";var r=/^i(os$|p)/.test(n)||n===`macintel`&&t>1,i=`android`,a=n===i||e.includes(i),o=!r&&n.startsWith(`mac`);n.startsWith(`win`),!a&&/^(linux|chrome os)/.test(n);var s=o||r;export{o as i,s as n,r,a as t};

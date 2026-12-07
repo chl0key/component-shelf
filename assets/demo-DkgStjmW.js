@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-slider-DPGdLARs.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{className:`w-64`,defaultValue:[50],max:100,step:1})}export{r as default};

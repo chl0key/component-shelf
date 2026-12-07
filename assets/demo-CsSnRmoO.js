@@ -1,0 +1,1 @@
+import{t as e}from"./shadcn-textarea-jYfrPK4j.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{className:`w-72`,placeholder:`Type your message here.`})}export{r as default};

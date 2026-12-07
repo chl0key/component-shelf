@@ -1,0 +1,1 @@
+import{t as e}from"./diorama-checkbox-DnG6YBWS.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`diorama-scope`,children:(0,n.jsx)(e,{defaultIsChecked:!0,children:`Notify by email`})})}export{r as default};

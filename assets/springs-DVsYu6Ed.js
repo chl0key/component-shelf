@@ -1,0 +1,1 @@
+var e={fast:{bounce:0,duration:.08,exit:{duration:.06},type:`spring`},moderate:{bounce:0,duration:.16,exit:{duration:.12},type:`spring`},slow:{bounce:.12,duration:.24,exit:{duration:.16},type:`spring`}};export{e as t};

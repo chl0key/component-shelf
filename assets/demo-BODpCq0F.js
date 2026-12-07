@@ -1,0 +1,1 @@
+import{t as e}from"./coss-spinner-Dxm_sswP.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{})}function i(){return(0,n.jsx)(`div`,{className:`flex flex-wrap items-center justify-center gap-6`,children:(0,n.jsx)(r,{})})}export{i as default};

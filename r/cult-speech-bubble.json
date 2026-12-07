@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-speech-bubble",
+  "type": "registry:ui",
+  "title": "Speech bubble",
+  "description": "A speech bubble with a tail, for quotes or chat-like callouts.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/cult-speech-bubble/cult-speech-bubble.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\n// From Cult UI (https://www.cult-ui.com/docs/components/speech-bubble), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from \"@/lib/utils\"\n\ninterface SpeechBubbleProps {\n  children: React.ReactNode\n  className?: string\n  showCursor?: boolean\n}\n\nfunction SpeechBubbleRoot({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble\"\n      className={cn(\"mr-12\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleBody({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble-body\"\n      className={cn(\n        \"relative flex w-fit items-center rounded-full bg-foreground px-6 py-6 text-background transition-colors lg:px-10 lg:py-5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleTail({\n  className,\n  ...props\n}: React.ComponentProps<\"svg\">) {\n  return (\n    <svg\n      data-slot=\"speech-bubble-tail\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"absolute right-[-17px] bottom-0 h-6 -rotate-5 transition-colors md:right-[-7px] md:h-auto lg:right-[-9px]\",\n        className\n      )}\n      fill=\"none\"\n      focusable=\"false\"\n      height=\"45\"\n      viewBox=\"0 0 53 45\"\n      width=\"53\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      {...props}\n    >\n      <path\n        className=\"fill-foreground transition-colors\"\n        d=\"M44 0H0V0C0 24.8528 20.1472 45 45 45H53V45C47.1396 36.535 44 26.4842 44 16.1886V0Z\"\n      />\n    </svg>\n  )\n}\n\nfunction SpeechBubbleText({ className, ...props }: React.ComponentProps<\"h1\">) {\n  return (\n    <h1\n      data-slot=\"speech-bubble-text\"\n      className={cn(\n        \"relative text-balance font-semibold text-background text-base leading-[0.9] tracking-[-0.06em] md:text-2xl lg:text-[2rem]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleCursor({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble-cursor\"\n      className={cn(\n        \"relative ml-2 hidden h-6 w-4 animate-pulse bg-muted-foreground md:block\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubble({\n  children,\n  className,\n  showCursor = true,\n}: SpeechBubbleProps) {\n  return (\n    <SpeechBubbleRoot className={className}>\n      <SpeechBubbleBody>\n        <SpeechBubbleTail />\n        <SpeechBubbleText>{children}</SpeechBubbleText>\n        {showCursor ? <SpeechBubbleCursor /> : null}\n      </SpeechBubbleBody>\n    </SpeechBubbleRoot>\n  )\n}\n\nexport {\n  SpeechBubble,\n  SpeechBubbleRoot,\n  SpeechBubbleBody,\n  SpeechBubbleTail,\n  SpeechBubbleText,\n  SpeechBubbleCursor,\n}\n"
+    }
+  ],
+  "categories": [
+    "Data display"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Speech bubble",
+      "url": "https://www.cult-ui.com/docs/components/speech-bubble",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

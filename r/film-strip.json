@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "film-strip",
+  "type": "registry:ui",
+  "title": "Film strip",
+  "description": "A row of photos laid out as a strip of film with sprocket holes, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/film-strip/film-strip.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/gallery/film-strip-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type FilmStripCardProps = Readonly<\n  {\n    frames?: string[];\n    label?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultFrames = [\n  \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/wallpaper-2.png\",\n  \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background1.webp\",\n  \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/wallpaper-11.png\",\n  \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background5.webp\",\n];\n\nconst LEFT_SPROCKET_HOLES = [\n  \"left-sprocket-1\",\n  \"left-sprocket-2\",\n  \"left-sprocket-3\",\n  \"left-sprocket-4\",\n  \"left-sprocket-5\",\n  \"left-sprocket-6\",\n  \"left-sprocket-7\",\n  \"left-sprocket-8\",\n] as const;\n\nconst RIGHT_SPROCKET_HOLES = [\n  \"right-sprocket-1\",\n  \"right-sprocket-2\",\n  \"right-sprocket-3\",\n  \"right-sprocket-4\",\n  \"right-sprocket-5\",\n  \"right-sprocket-6\",\n  \"right-sprocket-7\",\n  \"right-sprocket-8\",\n] as const;\n\n// Production-ready Film Strip component — styled with Tailwind CSS.\nexport const FilmStripCard = forwardRef<HTMLDivElement, FilmStripCardProps>(\n  (\n    {\n      className,\n      frames = defaultFrames,\n      label = \"Roll 24 · Kodak Portra\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"film-strip-card\"\n      className={cn(\"w-sm font-mono\", className)}\n      {...props}\n    >\n      <p className=\"mb-2 text-center text-[9px] tracking-widest text-neutral-400 uppercase\">\n        {label}\n      </p>\n      <div className=\"relative rounded-sm bg-neutral-900 px-2 py-3 shadow-lg\">\n        <div className=\"absolute top-0 bottom-0 left-0 flex w-3 flex-col justify-evenly\">\n          {LEFT_SPROCKET_HOLES.map((holeId) => (\n            <div\n              key={holeId}\n              className=\"mx-auto h-2 w-1.5 rounded-sm bg-neutral-700\"\n            />\n          ))}\n        </div>\n        <div className=\"absolute top-0 right-0 bottom-0 flex w-3 flex-col justify-evenly\">\n          {RIGHT_SPROCKET_HOLES.map((holeId) => (\n            <div\n              key={holeId}\n              className=\"mx-auto h-2 w-1.5 rounded-sm bg-neutral-700\"\n            />\n          ))}\n        </div>\n        <div className=\"mx-4 flex gap-1 overflow-hidden\">\n          {frames.map((src, frameNumber) => (\n            <div\n              key={src}\n              className=\"relative h-20 w-16 shrink-0 overflow-hidden border-2 border-neutral-800 md:h-24 md:w-20\"\n            >\n              <img\n                src={src}\n                alt={`Frame ${frameNumber + 1}`}\n                className=\"object-cover\"\n                style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n              />\n              <span className=\"absolute bottom-0.5 left-0.5 bg-black/60 px-1 text-[7px] text-white\">\n                {String(frameNumber + 1).padStart(2, \"0\")}\n              </span>\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nFilmStripCard.displayName = \"FilmStripCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Film Strip",
+      "url": "https://opensourceui.in/components/film-strip",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

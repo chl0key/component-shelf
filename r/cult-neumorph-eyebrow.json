@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cult-neumorph-eyebrow",
+  "type": "registry:ui",
+  "title": "Neumorph eyebrow",
+  "description": "A small soft-shadow pill label for sitting above a heading.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/cult-neumorph-eyebrow/cult-neumorph-eyebrow.tsx",
+      "type": "registry:ui",
+      "content": "// From Cult UI (https://www.cult-ui.com/docs/components/neumorph-eyebrow), MIT. Copyright (c) 2023 Jordan-Gilliam.\n// Adapted for Chloe's component shelf: no code changes; file renamed to the shelf name.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nconst neumorphEyebrowVariants = cva(\n  \"mb-2 flex h-6 w-fit items-center rounded-full border-[.75px] px-2.5 text-xs font-medium shadow-[inset_0px_-2.10843px_0px_0px_rgb(244,241,238),_0px_1.20482px_6.3253px_0px_rgb(244,241,238)]\",\n  {\n    variants: {\n      intent: {\n        default: \"border-[#E9E3DD] bg-[#FBFAF9] text-[#36322F]\",\n        primary: \"border-blue-200 bg-blue-50 text-blue-800\",\n        secondary: \"border-green-200 bg-green-50 text-green-800\",\n      },\n    },\n    defaultVariants: {\n      intent: \"default\",\n    },\n  }\n)\n\ninterface NeumorphEyebrowProps\n  extends VariantProps<typeof neumorphEyebrowVariants> {\n  children: React.ReactNode\n  className?: string\n}\n\nexport const NeumorphEyebrow: React.FC<NeumorphEyebrowProps> = ({\n  children,\n  intent,\n  className,\n  ...props\n}) => {\n  return (\n    <div className={neumorphEyebrowVariants({ intent, className })} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport default NeumorphEyebrow\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Cult UI · Neumorph eyebrow",
+      "url": "https://www.cult-ui.com/docs/components/neumorph-eyebrow",
+      "license": "MIT",
+      "copyright": "© 2023 Jordan-Gilliam"
+    },
+    "written": "Copied from Cult UI under MIT, adapted for this shelf"
+  }
+}

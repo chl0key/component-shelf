@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "follow-button",
+  "type": "registry:ui",
+  "title": "Follow toggle",
+  "description": "Social follow toggle, dark Follow pill becomes a quiet Following state with a user-check icon.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/follow-button/follow-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/buttons/follow-button.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { UserCheck, UserPlus } from \"lucide-react\";\n\nexport type FollowButtonProps = Readonly<\n  {\n    label?: string;\n    followingLabel?: string;\n    defaultFollowing?: boolean;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Both labels stack in the same grid cell so the button width never jumps.\n// The outgoing label fades out first; the incoming one fades in after a\n// short delay, so the swap reads as fade-out, then fade-in.\nconst LABEL_LAYER =\n  \"col-start-1 row-start-1 flex items-center justify-center gap-2 transition-opacity ease-out motion-reduce:transition-none\";\n\n// Follow toggle — raised dark key becomes a quiet light \"Following\" key.\nexport const FollowButton = forwardRef<HTMLButtonElement, FollowButtonProps>(\n  (\n    {\n      className,\n      label = \"Follow\",\n      followingLabel = \"Following\",\n      defaultFollowing = false,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [following, setFollowing] = useState(defaultFollowing);\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-pressed={following}\n        data-slot=\"follow-button\"\n        onClick={(event) => {\n          setFollowing((prev) => !prev);\n          onClick?.(event);\n        }}\n        className={cn(\n          \"grid h-10 cursor-pointer place-items-stretch rounded-full px-4 font-sans text-sm font-semibold outline-none select-none\",\n          \"transition-[background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          following\n            ? cn(\n                // Light raised keycap — soft blurred highlight, not a hard rim.\n                \"bg-muted text-muted-foreground\",\n                \"shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.1),0_2px_4px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.4),inset_0_-2px_4px_rgba(0,0,0,0.08)]\",\n                \"active:bg-muted active:shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.04),inset_0_-1px_2px_rgba(0,0,0,0.05)]\",\n              )\n            : cn(\n                // Dark 3D key: soft top sheen + deep lift + bottom recess.\n                \"bg-neutral-900 text-white hover:bg-neutral-800\",\n                \"shadow-[0_1px_1px_rgba(0,0,0,0.35),0_3px_6px_rgba(0,0,0,0.28),0_8px_16px_rgba(0,0,0,0.22),inset_0_1px_2px_rgba(255,255,255,0.14),inset_0_-3px_6px_rgba(0,0,0,0.55)]\",\n                \"active:bg-neutral-950 active:shadow-[0_1px_2px_rgba(0,0,0,0.25),inset_0_2px_6px_rgba(0,0,0,0.55),inset_0_-1px_1px_rgba(255,255,255,0.06)]\",\n              ),\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden={following}\n          className={cn(\n            LABEL_LAYER,\n            following\n              ? \"opacity-0 duration-200\"\n              : \"opacity-100 delay-200 duration-300\",\n          )}\n        >\n          <UserPlus size={15} strokeWidth={2} aria-hidden />\n          {label}\n        </span>\n\n        <span\n          aria-hidden={!following}\n          className={cn(\n            LABEL_LAYER,\n            following\n              ? \"opacity-100 delay-200 duration-300\"\n              : \"opacity-0 duration-200\",\n          )}\n        >\n          <UserCheck size={15} strokeWidth={2} aria-hidden />\n          {followingLabel}\n        </span>\n      </button>\n    );\n  },\n);\n\nFollowButton.displayName = \"FollowButton\";\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Follow Toggle",
+      "url": "https://opensourceui.in/components/follow-button",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

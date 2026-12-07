@@ -1,0 +1,1 @@
+import{n as e}from"./diorama-slider-BGItDinT.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(`div`,{className:`diorama-scope w-full max-w-xs`,children:(0,n.jsx)(e,{label:`Logo size`,defaultValue:62,hasValueText:!0,className:`w-full`})})}export{r as default};

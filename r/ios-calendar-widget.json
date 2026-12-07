@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ios-calendar-widget",
+  "type": "registry:ui",
+  "title": "Calendar date widget",
+  "description": "Today's date as an iOS calendar tile with weekday, large day number and month, updating live.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ios-calendar-widget/ios-calendar-widget.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/widgets/ios-calender-widget.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst IOS_RED = \"#FF3B30\";\nconst IOS_LABEL = \"#8E8E93\";\n\nexport type IosCalenderWidgetProps = Readonly<ComponentPropsWithoutRef<\"div\">>;\n\n// iOS-style calendar tile: weekday on top, day + month at the bottom.\nexport const IosCalenderWidget = forwardRef<\n  HTMLDivElement,\n  IosCalenderWidgetProps\n>(({ className, ...props }, ref) => {\n  // Start as null so the first paint matches SSR; date only changes once per minute.\n  const [now, setNow] = useState<Date | null>(null);\n\n  useEffect(() => {\n    const update = () => setNow(new Date());\n    update();\n    const timer = globalThis.setInterval(update, 60_000);\n    return () => globalThis.clearInterval(timer);\n  }, []);\n\n  const weekday = now\n    ? now.toLocaleDateString(\"en-US\", { weekday: \"short\" }).toUpperCase()\n    : \"\";\n  const day = now ? now.getDate() : 0;\n  const month = now ? now.toLocaleDateString(\"en-US\", { month: \"long\" }) : \"\";\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"ios-calender-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col overflow-hidden rounded-[22px] border border-neutral-100 bg-white px-4 pt-4 pb-3.5 font-sans shadow-lg shadow-black/5 select-none\",\n        className,\n      )}\n      {...props}\n    >\n      {now ? (\n        <div className=\"flex h-full flex-col opacity-100 transition-opacity duration-500 ease-out starting:opacity-0\">\n          <p\n            className=\"text-[13px] leading-none font-semibold tracking-[-0.02em] transition-colors duration-300\"\n            style={{ color: IOS_RED }}\n          >\n            {weekday}\n          </p>\n\n          <div className=\"mt-auto flex items-baseline gap-1.5\">\n            <p\n              key={day}\n              className=\"text-7xl leading-none font-medium tracking-tighter text-black tabular-nums opacity-100 transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] starting:translate-y-1 starting:opacity-0\"\n            >\n              {day}\n            </p>\n            <p\n              className=\"pb-1 text-[17px] leading-none font-normal tracking-[-0.01em]\"\n              style={{ color: IOS_LABEL }}\n            >\n              {month}\n            </p>\n          </div>\n        </div>\n      ) : (\n        <div className=\"flex h-full flex-col pt-0.5\">\n          <div className=\"h-3 w-9 rounded bg-neutral-100\" aria-hidden />\n          <div className=\"mt-auto flex items-baseline gap-1.5\">\n            <div className=\"h-12 w-10 rounded bg-neutral-100\" aria-hidden />\n            <div className=\"h-4 w-14 rounded bg-neutral-100\" aria-hidden />\n          </div>\n        </div>\n      )}\n    </div>\n  );\n});\n\nIosCalenderWidget.displayName = \"IosCalenderWidget\";\n"
+    }
+  ],
+  "categories": [
+    "Data display"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · iOS Calendar",
+      "url": "https://opensourceui.in/components/ios-calender",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aicss-text-response",
+  "type": "registry:ui",
+  "title": "Text response",
+  "description": "A prose wrapper for agent replies with tuned spacing and inline code chips.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/aicss-text-response/aicss-text-response.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/text-response), MIT. Copyright (c) 2026 AICSS.\n// Adapted for Chloe's component shelf: renamed files; colours mapped to shelf tokens.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport styles from \"./aicss-text-response.module.css\";\nimport type { ReactNode } from \"react\";\n\nexport function TextResponse({ children }: { children?: ReactNode }) {\n  return <div className={styles.prose}>{children}</div>;\n}\n"
+    },
+    {
+      "path": "registry/aicss-text-response/aicss-text-response.module.css",
+      "type": "registry:ui",
+      "content": "/* From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/text-response), MIT. Copyright (c) 2026 AICSS. See aicss-text-response.tsx for the full notice.\n   Adapted for Chloe's component shelf: renamed files; colours mapped to shelf tokens. */\n/* Theme follows the nearest [data-theme] ancestor (preview switch),\n   then .dark, then the OS when no data-theme is set. */\n:global(:root),\n:global([data-theme=\"light\"]) {\n  --tr-fg: var(--foreground);\n  --tr-code-bg: var(--muted);\n}\n:global([data-theme=\"dark\"]),\n:global(.dark) {\n  --tr-fg: var(--foreground);\n  --tr-code-bg: var(--muted);\n}\n@media (prefers-color-scheme: dark) {\n  :global(:root:not([data-theme])) {\n    --tr-fg: var(--foreground);\n    --tr-code-bg: var(--muted);\n  }\n}\n\n.prose { max-width: 100%; font-size: 14px; line-height: 19px; color: var(--tr-fg, #1a1a1a); overflow-wrap: anywhere; }\n.prose p { margin-bottom: 10px; }\n.prose p:last-child { margin-bottom: 0; }\n.prose code { font-family: ui-monospace, monospace; font-size: 12.5px; color: inherit; background: var(--tr-code-bg, #f4f5f7); padding: 3px 5px 1px; border-radius: 5px; }\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "AIcss · Text Response",
+      "url": "https://github.com/kvnkld/aicss/tree/main/packages/react/src/text-response",
+      "license": "MIT",
+      "copyright": "© 2026 AICSS"
+    },
+    "written": "Copied from AIcss under MIT, adapted for this shelf"
+  }
+}

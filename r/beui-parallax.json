@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "beui-parallax",
+  "type": "registry:ui",
+  "title": "Parallax",
+  "description": "Wrapper that drifts its children at a speed factor as they cross the viewport, on either axis.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/beui-parallax/beui-parallax.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From beUI (https://beui.dev/components/motion/scroll-animation/parallax), MIT. Copyright (c) 2026 Saurabh Chauhan.\n// Adapted for Chloe's component shelf: @/ imports point at files in this folder (cn stays at @/lib/utils); file renamed parallax.tsx -> beui-parallax.tsx.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\n// beui.dev/components/motion/scroll-animation/parallax\n\nimport {\n  type MotionStyle,\n  motion,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";\nimport { type ReactNode, type RefObject, useRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n// Soft follow so the drift trails the scroll smoothly; looser than the UI\n// springs in lib/ease.ts on purpose.\nconst PARALLAX_SPRING = { stiffness: 120, damping: 30, mass: 0.6 };\n\nexport interface ParallaxProps {\n  children: ReactNode;\n  /**\n   * Drift as a fraction of the element's travel through the viewport.\n   * Positive moves with the scroll (foreground), negative against it\n   * (background). ~0.1–0.5 reads best.\n   */\n  speed?: number;\n  /** Drift sideways or up and down as the page scrolls. Default: \"y\" */\n  axis?: \"x\" | \"y\";\n  /** Scroll container for contained scroll areas. Defaults to the viewport. */\n  container?: RefObject<HTMLElement | null>;\n  /** Spring-smooth the drift. Disabled automatically under reduced motion. */\n  spring?: boolean;\n  /** Classes merged onto the root element. */\n  className?: string;\n}\n\nexport function Parallax({\n  children,\n  speed = 0.3,\n  axis = \"y\",\n  container,\n  spring = true,\n  className,\n}: ParallaxProps) {\n  const reduce = useReducedMotion();\n  const ref = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({\n    target: ref,\n    container,\n    // A container ref defined higher in the tree may attach after this hook\n    // runs; useScroll waits for it rather than falling back to the page.\n    offset: [\"start end\", \"end start\"],\n  });\n\n  // progress 0→1 as the element crosses the viewport; map to a symmetric drift.\n  const travel = speed * 100;\n  const drift = useTransform(scrollYProgress, [0, 1], [travel, -travel]);\n  const smoothed = useSpring(drift, PARALLAX_SPRING);\n  const value = spring && !reduce ? smoothed : drift;\n\n  const style: MotionStyle = reduce ? {} : axis === \"x\" ? { x: value } : { y: value };\n\n  return (\n    <motion.div ref={ref} style={style} className={cn(className)}>\n      {children}\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "beUI · Parallax",
+      "url": "https://beui.dev/components/motion/scroll-animation/parallax",
+      "license": "MIT",
+      "copyright": "© 2026 Saurabh Chauhan"
+    },
+    "written": "Copied from beUI under MIT, adapted for this shelf"
+  }
+}

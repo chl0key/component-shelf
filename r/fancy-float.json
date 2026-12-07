@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fancy-float",
+  "type": "registry:ui",
+  "title": "Float",
+  "description": "Makes its child bob gently up and down as if floating.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/fancy-float/fancy-float.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Fancy Components (https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/float.tsx), MIT. Copyright (c) 2024 Daniel Petho.\n// Adapted for Chloe's component shelf: imports point at files in this folder.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport React, { useRef } from \"react\"\nimport { motion, useAnimationFrame, useMotionValue } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype FloatProps = {\n  children: React.ReactNode\n  speed?: number\n  amplitude?: [number, number, number] // [x, y, z]\n  rotationRange?: [number, number, number] // [x, y, z]\n  timeOffset?: number\n  className?: string\n}\n\nconst Float: React.FC<FloatProps> = ({\n  children,\n  speed = 0.5,\n  amplitude = [10, 30, 30], // Default [x, y, z] amplitudes\n  rotationRange = [15, 15, 7.5], // Default [x, y, z] rotation ranges\n  timeOffset = 0,\n  className,\n}) => {\n  const x = useMotionValue(0)\n  const y = useMotionValue(0)\n  const z = useMotionValue(0)\n  const rotateX = useMotionValue(0)\n  const rotateY = useMotionValue(0)\n  const rotateZ = useMotionValue(0)\n\n  // Use refs for animation values to avoid recreating the animation frame callback\n  const time = useRef(0)\n\n  useAnimationFrame(() => {\n    time.current += speed * 0.02\n\n    // Smooth floating motion on all axes\n    const newX = Math.sin(time.current * 0.7 + timeOffset) * amplitude[0]\n    const newY = Math.sin(time.current * 0.6 + timeOffset) * amplitude[1]\n    const newZ = Math.sin(time.current * 0.5 + timeOffset) * amplitude[2]\n\n    // 3D rotations with different frequencies for more organic movement\n    const newRotateX =\n      Math.sin(time.current * 0.5 + timeOffset) * rotationRange[0]\n    const newRotateY =\n      Math.sin(time.current * 0.4 + timeOffset) * rotationRange[1]\n    const newRotateZ =\n      Math.sin(time.current * 0.3 + timeOffset) * rotationRange[2]\n\n    x.set(newX)\n    y.set(newY)\n    z.set(newZ)\n    rotateX.set(newRotateX)\n    rotateY.set(newRotateY)\n    rotateZ.set(newRotateZ)\n  })\n\n  return (\n    <motion.div\n      style={{\n        x,\n        y,\n        z,\n        rotateX,\n        rotateY,\n        rotateZ,\n        transformStyle: \"preserve-3d\",\n      }}\n      className={cn(\"will-change-transform\", className)}\n    >\n      {children}\n    </motion.div>\n  )\n}\n\nexport default Float\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Fancy Components · Float",
+      "url": "https://github.com/danielpetho/fancy/blob/main/src/fancy/components/blocks/float.tsx",
+      "license": "MIT",
+      "copyright": "© 2024 Daniel Petho"
+    },
+    "written": "Copied from Fancy Components under MIT, adapted for this shelf"
+  }
+}

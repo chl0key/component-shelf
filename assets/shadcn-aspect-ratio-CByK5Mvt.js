@@ -1,0 +1,1 @@
+import{t as e}from"./dist-DOVpvEtm.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r({...t}){return(0,n.jsx)(e,{"data-slot":`aspect-ratio`,...t})}export{r as t};

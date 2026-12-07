@@ -1,0 +1,1 @@
+import{t as e}from"./smooth-ai-loader-Dgey0bb1.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Thinking`,variant:`dots`})}function i(){return(0,n.jsx)(`div`,{className:`smooth-scope flex w-full items-center justify-center`,children:(0,n.jsx)(r,{})})}export{i as default};

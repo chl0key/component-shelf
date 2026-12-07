@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sunrise-horizon-background",
+  "type": "registry:ui",
+  "title": "Sunrise horizon",
+  "description": "Warm dawn sky with peach horizon bands, a soft sun glow, and cool teal lift at the base.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/sunrise-horizon-background/sunrise-horizon-background.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/background-gradient/sunrise-horizon-background.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface SunriseHorizonBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst SunriseHorizonBackground = forwardRef<\n  HTMLDivElement,\n  SunriseHorizonBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"sunrise-horizon-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#FFF8F3]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#FFF8F3_0%,#FFE8D8_42%,#FFD9C8_68%,#C8E8EE_100%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -z-10 blur-2xl\"\n      >\n        <div className=\"absolute bottom-[8%] -left-[15%] h-[55%] w-[70%] rounded-[100%] bg-[#FFB38A] opacity-55\" />\n        <div className=\"absolute bottom-[12%] left-[28%] h-[42%] w-[48%] rounded-[100%] bg-[#FF8F6B] opacity-45\" />\n        <div className=\"absolute -right-[10%] bottom-[6%] h-[50%] w-[58%] rounded-[100%] bg-[#7DD3C7] opacity-40\" />\n      </div>\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-[22%] left-1/2 -z-10 h-28 w-28 -translate-x-1/2 rounded-full bg-[#FFF1DC] opacity-90 blur-md\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#000_1px,transparent_1px)] [background-size:5px_5px] opacity-[0.04]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nSunriseHorizonBackground.displayName = \"SunriseHorizonBackground\";\n\nexport { SunriseHorizonBackground };\n"
+    }
+  ],
+  "categories": [
+    "Backgrounds"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Sunrise Horizon",
+      "url": "https://opensourceui.in/components/sunrise-horizon-background",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

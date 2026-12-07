@@ -1,0 +1,1 @@
+import{It as e,Nt as t}from"./index-DlHoi3o8.js";var n=e(t(),1),r=n.createContext(void 0),i={disableStyleElements:!1};function a(){return n.useContext(r)??i}export{a as t};

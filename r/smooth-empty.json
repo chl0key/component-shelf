@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-empty",
+  "type": "registry:ui",
+  "title": "Empty (SmoothUI)",
+  "description": "An empty-state layout with a title, description and optional action.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/smooth-empty/smooth-empty.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/primitives/empty), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-empty.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from \"@/lib/utils\";\nimport type { ComponentProps, ReactNode } from \"react\";\n\nexport interface EmptyProps extends Omit<ComponentProps<\"div\">, \"title\"> {\n  /** Optional action (button / link) below the copy */\n  action?: ReactNode;\n  /** Supporting sentence */\n  description?: ReactNode;\n  /** Optional illustration or icon above the title */\n  icon?: ReactNode;\n  /** Primary empty-state heading */\n  title: ReactNode;\n}\n\n/**\n * SmoothUI Empty — first-run / no-results state. SmoothUI-owned.\n */\nexport default function Empty({\n  action,\n  className,\n  description,\n  icon,\n  title,\n  ...props\n}: EmptyProps) {\n  return (\n    <div\n      className={cn(\n        \"flex w-full flex-col items-center justify-center gap-3 px-6 py-12 text-center\",\n        className\n      )}\n      data-slot=\"empty\"\n      {...props}\n    >\n      {icon ? (\n        <div\n          aria-hidden\n          className=\"mb-1 flex size-12 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground [&_svg]:size-5\"\n          data-slot=\"empty-icon\"\n        >\n          {icon}\n        </div>\n      ) : null}\n      <div className=\"flex max-w-sm flex-col gap-1.5\">\n        <h3\n          className=\"font-medium text-base text-foreground leading-snug\"\n          data-slot=\"empty-title\"\n        >\n          {title}\n        </h3>\n        {description ? (\n          <p\n            className=\"text-muted-foreground text-sm leading-relaxed\"\n            data-slot=\"empty-description\"\n          >\n            {description}\n          </p>\n        ) : null}\n      </div>\n      {action ? (\n        <div className=\"mt-1\" data-slot=\"empty-action\">\n          {action}\n        </div>\n      ) : null}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Empty",
+      "url": "https://smoothui.dev/docs/primitives/empty",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

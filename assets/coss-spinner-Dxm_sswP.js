@@ -1,0 +1,1 @@
+import{t as e}from"./loader-circle-CQNkL-jO.js";import{t}from"./utils-Bf1by-XQ.js";import{At as n}from"./index-DlHoi3o8.js";var r=n();function i({className:n,...i}){return(0,r.jsx)(e,{"aria-label":`Loading`,className:t(`animate-spin`,n),role:`status`,...i})}export{i as t};

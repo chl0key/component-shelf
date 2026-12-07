@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-text",
+  "type": "registry:ui",
+  "title": "Streaming text",
+  "description": "Text that arrives word by word with a soft blur-in and a blinking caret.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/streaming-text/streaming-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\n\ntype StreamingTextProps = {\n  text: string;\n  /** Milliseconds between words. */\n  speed?: number;\n  onDone?: () => void;\n  className?: string;\n};\n\nexport function StreamingText({\n  text,\n  speed = 45,\n  onDone,\n  className = \"\",\n}: StreamingTextProps) {\n  const reduce = useReducedMotion();\n  const words = text.split(/(\\s+)/);\n  const [count, setCount] = useState(reduce ? words.length : 0);\n\n  useEffect(() => {\n    setCount(reduce ? words.length : 0);\n  }, [text, reduce, words.length]);\n\n  useEffect(() => {\n    if (count >= words.length) {\n      onDone?.();\n      return;\n    }\n    const id = setTimeout(() => setCount((c) => c + 1), speed);\n    return () => clearTimeout(id);\n  }, [count, words.length, speed, onDone]);\n\n  const done = count >= words.length;\n\n  return (\n    <p className={`leading-relaxed text-foreground ${className}`}>\n      {words.slice(0, count).map((word, i) => (\n        <motion.span\n          key={i}\n          initial={reduce ? false : { opacity: 0, filter: \"blur(3px)\" }}\n          animate={{ opacity: 1, filter: \"blur(0px)\" }}\n          transition={{ duration: 0.25 }}\n        >\n          {word}\n        </motion.span>\n      ))}\n      {!done && (\n        <motion.span\n          aria-hidden\n          className=\"ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-foreground\"\n          animate={{ opacity: [1, 0, 1] }}\n          transition={{ duration: 0.9, repeat: Infinity }}\n        />\n      )}\n    </p>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "AIcss streaming text",
+        "url": "https://www.aicss.dev",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

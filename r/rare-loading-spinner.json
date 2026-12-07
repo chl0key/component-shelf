@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-loading-spinner",
+  "type": "registry:ui",
+  "title": "Loading spinner",
+  "description": "A spinning arc with a soft glow beside a label that shimmers.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-loading-spinner/rare-loading-spinner.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/LoadingSpinner/LoadingSpinner.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: framer-motion to motion/react, neutral/black/white swapped for border/foreground/muted tokens, label made a prop.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { motion, type Transition } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface LoadingSpinnerProps {\n  className?: string;\n  label?: string;\n}\n\nconst spinTransition: Transition = {\n  repeat: Infinity,\n  ease: \"linear\",\n  duration: 1, // continuous spin\n};\n\nconst ARC = \"M 16.25 9 C 16.25 10.07 16.018 11.086 15.602 12 C 15.163 12.965 14.518 13.817 13.724 14.5\";\n\nexport default function LoadingSpinner({ className, label = \"Loading...\" }: LoadingSpinnerProps) {\n  return (\n    <div className={cn(\"flex items-center gap-3\", className)} role=\"status\">\n      <div className=\"relative flex h-6 w-6 items-center justify-center\">\n        <svg viewBox=\"0 0 18 18\" className=\"absolute h-full w-full text-border\" aria-hidden=\"true\">\n          <path\n            d=\"M 9 16.25 C 4.996 16.25 1.75 13.004 1.75 9 C 1.75 4.996 4.996 1.75 9 1.75 C 13.004 1.75 16.25 4.996 16.25 9 C 16.25 13.004 13.004 16.25 9 16.25 Z\"\n            fill=\"transparent\"\n            strokeWidth=\"2\"\n            stroke=\"currentColor\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n          />\n        </svg>\n\n        {/* Rotating segment */}\n        <motion.div className=\"absolute h-full w-full\" animate={{ rotate: 360 }} transition={spinTransition}>\n          <svg viewBox=\"0 0 18 18\" className=\"absolute top-0 left-0 h-full w-full text-foreground\" aria-hidden=\"true\">\n            <path d={ARC} fill=\"transparent\" strokeWidth=\"2\" stroke=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n          </svg>\n          <svg\n            viewBox=\"0 0 18 18\"\n            className=\"absolute top-0 left-0 h-full w-full text-foreground opacity-60 blur-[2px]\"\n            aria-hidden=\"true\"\n          >\n            <path d={ARC} fill=\"transparent\" strokeWidth=\"2\" stroke=\"currentColor\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n          </svg>\n        </motion.div>\n      </div>\n\n      <div className=\"relative overflow-hidden rounded-full\">\n        <motion.span\n          className=\"block bg-linear-to-r from-foreground via-muted-foreground to-foreground bg-clip-text font-sans text-sm font-medium text-transparent\"\n          initial={{ backgroundPosition: \"200% 0\" }}\n          animate={{ backgroundPosition: \"-200% 0\" }}\n          transition={{ repeat: Infinity, duration: 3, ease: \"linear\" }}\n          style={{ backgroundSize: \"200% auto\" }}\n        >\n          {label}\n        </motion.span>\n      </div>\n    </div>\n  );\n}\n\nexport { LoadingSpinner };\n"
+    }
+  ],
+  "categories": [
+    "Loaders"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · LoadingSpinner",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/LoadingSpinner/LoadingSpinner.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

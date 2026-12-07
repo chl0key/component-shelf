@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aicss-streaming-text",
+  "type": "registry:ui",
+  "title": "Streaming text (typewriter)",
+  "description": "Text that types out two characters at a time behind a solid block caret that starts blinking once done.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/aicss-streaming-text/aicss-streaming-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n// From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/streaming-text), MIT. Copyright (c) 2026 AICSS.\n// Adapted for Chloe's component shelf: renamed files; colours mapped to shelf tokens.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport styles from \"./aicss-streaming-text.module.css\";\nimport { useEffect, useState } from \"react\";\n\nexport function StreamingText({ text }: { text: string }) {\n  const [shown, setShown] = useState(\"\");\n  useEffect(() => {\n    let i = 0;\n    const id = setInterval(() => {\n      i += 2;\n      setShown(text.slice(0, i));\n      if (i >= text.length) clearInterval(id);\n    }, 9);\n    return () => clearInterval(id);\n  }, [text]);\n  const streaming = shown.length < text.length;\n  return (\n    <p className={styles.prose}>\n      {shown}\n      <span className={streaming ? styles.caret + \" \" + styles.caretSteady : styles.caret} />\n    </p>\n  );\n}\n"
+    },
+    {
+      "path": "registry/aicss-streaming-text/aicss-streaming-text.module.css",
+      "type": "registry:ui",
+      "content": "/* From AIcss (https://github.com/kvnkld/aicss/tree/main/packages/react/src/streaming-text), MIT. Copyright (c) 2026 AICSS. See aicss-streaming-text.tsx for the full notice.\n   Adapted for Chloe's component shelf: renamed files; colours mapped to shelf tokens. */\n/* Theme follows the nearest [data-theme] ancestor (preview switch),\n   then .dark, then the OS when no data-theme is set. */\n:global(:root),\n:global([data-theme=\"light\"]) {\n  --st-fg: var(--foreground);\n  --st-caret: var(--foreground);\n}\n:global([data-theme=\"dark\"]),\n:global(.dark) {\n  --st-fg: var(--foreground);\n  --st-caret: var(--foreground);\n}\n@media (prefers-color-scheme: dark) {\n  :global(:root:not([data-theme])) {\n    --st-fg: var(--foreground);\n    --st-caret: var(--foreground);\n  }\n}\n\n.prose { max-width: 100%; font-size: 14px; line-height: 19px; color: var(--st-fg, #1a1a1a); overflow-wrap: anywhere; }\n.caret { display: inline-block; width: 8px; height: 1.05em; margin-left: 2px; background: var(--st-caret, #0b0d12); vertical-align: text-bottom; animation: caret-blink 1s step-end infinite; }\n/* solid while streaming, blink only once idle (matches the live component) */\n.caretSteady { animation: none; opacity: 1; }\n@keyframes caret-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "AIcss · Streaming Text",
+      "url": "https://github.com/kvnkld/aicss/tree/main/packages/react/src/streaming-text",
+      "license": "MIT",
+      "copyright": "© 2026 AICSS"
+    },
+    "written": "Copied from AIcss under MIT, adapted for this shelf"
+  }
+}

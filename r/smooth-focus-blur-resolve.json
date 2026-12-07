@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-focus-blur-resolve",
+  "type": "registry:ui",
+  "title": "Focus Blur Resolve (SmoothUI)",
+  "description": "Text that comes into focus from a blur.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/smooth-focus-blur-resolve/smooth-focus-blur-resolve.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/components/focus-blur-resolve), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-focus-blur-resolve.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface FocusBlurResolveProps {\n  children: string;\n  className?: string;\n  /** Delay before the animation starts, in milliseconds. */\n  delay?: number;\n  /** Animate only once the text scrolls into view. */\n  triggerOnView?: boolean;\n}\n\nconst DURATION_S = 0.76;\nconst MS = 1000;\n// Smooth deceleration — focus-pull ease-out.\nconst EASE = [0.22, 1, 0.36, 1] as const;\n\n/**\n * FocusBlurResolve — whole-text entrance that pulls from heavy blur to crisp,\n * with a subtle upward drift and scale settle. Ideal for hero headlines and\n * section titles where the moment of resolution feels intentional.\n * From the animate-text catalog (`focus-blur-resolve`).\n */\nexport default function FocusBlurResolve({\n  children,\n  className = \"\",\n  delay = 0,\n  triggerOnView = false,\n}: FocusBlurResolveProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true });\n  const shouldReduceMotion = useReducedMotion();\n  const play = (!triggerOnView || inView) && !shouldReduceMotion;\n\n  return (\n    <span aria-label={children} className={className} ref={ref}>\n      <motion.span\n        animate={\n          play ? { filter: \"blur(0px)\", opacity: 1, scale: 1, y: 0 } : undefined\n        }\n        aria-hidden=\"true\"\n        initial={\n          shouldReduceMotion\n            ? { filter: \"blur(0px)\", opacity: 1, scale: 1, y: 0 }\n            : { filter: \"blur(14px)\", opacity: 0, scale: 1.01, y: 14 }\n        }\n        style={{ display: \"inline-block\" }}\n        transition={\n          shouldReduceMotion\n            ? { duration: 0 }\n            : {\n                delay: delay / MS,\n                duration: DURATION_S,\n                ease: EASE,\n              }\n        }\n      >\n        {children}\n      </motion.span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Text"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Focus Blur Resolve",
+      "url": "https://smoothui.dev/docs/components/focus-blur-resolve",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

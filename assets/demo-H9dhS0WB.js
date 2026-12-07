@@ -1,0 +1,1 @@
+import{t as e}from"./ll-strike-obkQNkWV.js";import{At as t}from"./index-DlHoi3o8.js";var n=t();function r(){return(0,n.jsxs)(`p`,{children:[`Was `,(0,n.jsx)(e,{children:`$49`}),`, now $29.`]})}function i(){return(0,n.jsx)(`div`,{className:`ll-scope min-w-[360px] rounded-xl p-6`,children:(0,n.jsx)(r,{})})}export{i as default};

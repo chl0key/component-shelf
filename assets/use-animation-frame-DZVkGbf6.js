@@ -1,0 +1,1 @@
+import{It as e,Nt as t,dt as n,f as r,ut as i}from"./index-DlHoi3o8.js";var a=e(t(),1);function o(e){let t=(0,a.useRef)(0),{isStatic:o}=(0,a.useContext)(r);(0,a.useEffect)(()=>{if(o)return;let r=({timestamp:n,delta:r})=>{t.current||=n,e(n-t.current,r)};return n.update(r,!0),()=>i(r)},[e])}export{o as t};

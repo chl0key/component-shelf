@@ -1,0 +1,1 @@
+import{Nt as e}from"./index-DlHoi3o8.js";import"./react-C0NvUDtK.js";e();function t(e,t=!1){if(t)return!0;if(typeof window>`u`)return!1;let n=e??document.documentElement;return n.closest?.(`[data-motion="reduced"]`)||window.getComputedStyle(n).getPropertyValue(`--ll-motion`).trim()===`0`?!0:window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches??!1}export{t};

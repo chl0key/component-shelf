@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "launch-button",
+  "type": "registry:ui",
+  "title": "Launch button",
+  "description": "A warm amber launch button with tactile depth, a soft glow and a lightning icon.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/launch-button/launch-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From ThreeUI Community (https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/launch-button.html), MIT. Copyright (c) 2026 Meng To.\n// Adapted for Chloe's component shelf: the button is rebuilt as a React component with Tailwind v4 classes and the lucide-react Zap icon; the Tailwind CDN script and the preview page's centering script are dropped.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type { ButtonHTMLAttributes } from \"react\";\nimport { Zap } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type LaunchButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\"> & { label?: string };\n\nexport function LaunchButton({ label = \"Initialize Launch\", className, type = \"button\", ...props }: LaunchButtonProps) {\n  return (\n    <button type={type} className={cn(\"group/btn relative cursor-pointer\", className)} {...props}>\n      <div aria-hidden=\"true\" className=\"absolute -inset-1 rounded-xl bg-amber-500/40 opacity-40 blur-sm transition duration-500 group-hover/btn:opacity-75\" />\n      <div className=\"relative flex items-center gap-3 rounded-xl bg-linear-to-b from-amber-200 via-amber-300 to-amber-500 px-8 py-4 text-amber-950 shadow-[0_0_0_1px_rgba(251,191,36,0.5),0_4px_0_#b45309,0_10px_15px_-3px_rgba(0,0,0,0.5)] transition-all duration-150 active:translate-y-[2px] active:shadow-[0_0_0_1px_rgba(251,191,36,0.5),0_2px_0_#b45309]\">\n        <span className=\"text-lg font-medium tracking-tight\">{label}</span>\n        <Zap aria-hidden=\"true\" className=\"h-5 w-5 fill-amber-950/20\" strokeWidth={1.5} />\n      </div>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "ThreeUI Community · Launch Button",
+      "url": "https://github.com/MengTo/threeui/blob/main/src/shaders/neuform-isolated/sources/launch-button.html",
+      "license": "MIT",
+      "copyright": "© 2026 Meng To"
+    },
+    "written": "Copied from ThreeUI Community under MIT, adapted for this shelf"
+  }
+}

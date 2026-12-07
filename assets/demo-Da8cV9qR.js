@@ -1,0 +1,1 @@
+import{At as e,It as t,Nt as n}from"./index-DlHoi3o8.js";import{n as r,t as i}from"./coss-segmented-control-CpcaXfgx.js";var a=t(n(),1),o=e(),s=[`Day`,`Week`,`Month`,`Year`];function c(){let[e,t]=(0,a.useState)(`Week`);return(0,o.jsx)(i,{children:s.map(n=>(0,o.jsx)(r,{"aria-pressed":e===n,"data-pressed":e===n?``:void 0,onClick:()=>t(n),children:n},n))})}export{c as default};

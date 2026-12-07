@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-bubble-notification",
+  "type": "registry:ui",
+  "title": "Chat bubble notification",
+  "description": "A new-message banner shaped like a chat bubble with the sender photo, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/chat-bubble-notification/chat-bubble-notification.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/notifications/chat-bubble-notification-banner.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\n\nimport { cn } from \"@/lib/utils\";\nimport { X } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type ChatBubbleNotificationBannerProps = Readonly<\n  {\n    sender?: string;\n    message?: string;\n    time?: string;\n    avatarSrc?: string;\n    avatarAlt?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// Chat bubble alert — sender label above a rounded message bubble.\nexport const ChatBubbleNotificationBanner = forwardRef<\n  HTMLOutputElement,\n  ChatBubbleNotificationBannerProps\n>(\n  (\n    {\n      className,\n      sender = \"Maya\",\n      message = \"Running 5 min late — start without me if you need to\",\n      time = \"just now\",\n      avatarSrc = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/woman.png\",\n      avatarAlt = \"Maya\",\n      showTriggerLabel = \"Show chat alert\",\n      onDismiss,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-full bg-neutral-100 px-4 py-2 text-xs font-medium text-neutral-700\",\n            \"opacity-100 transition-opacity duration-200 hover:bg-neutral-200 starting:opacity-0\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"chat-bubble-notification-banner\"\n        data-phase={phase}\n        className={cn(\n          \"relative block w-72 font-sans\",\n          \"translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0\",\n          \"transition-all duration-300 ease-out\",\n          \"data-[phase=closing]:translate-y-1.5 data-[phase=closing]:opacity-0\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss\"\n          className=\"absolute -top-1 -right-1 z-10 flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-neutral-400 shadow-sm transition-colors hover:text-neutral-600\"\n        >\n          <X size={10} strokeWidth={2} />\n        </button>\n\n        <div className=\"flex items-end gap-2\">\n          <div className=\"relative size-7 shrink-0 overflow-hidden rounded-full bg-neutral-200\">\n            <img\n              src={avatarSrc}\n              alt={avatarAlt}\n              className=\"object-cover\"\n              style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n            />\n          </div>\n\n          <div className=\"min-w-0 flex-1\">\n            <p className=\"mb-1 px-1 text-[11px] font-medium text-neutral-600\">\n              {sender}\n            </p>\n            <p className=\"rounded-2xl rounded-bl-md bg-neutral-100 px-3.5 py-2.5 text-[12px] leading-relaxed text-neutral-800\">\n              {message}\n            </p>\n            <p className=\"mt-1 px-1 text-right text-[10px] text-neutral-400\">\n              {time}\n            </p>\n          </div>\n        </div>\n      </output>\n    );\n  },\n);\n\nChatBubbleNotificationBanner.displayName = \"ChatBubbleNotificationBanner\";\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Chat Bubble Notification",
+      "url": "https://opensourceui.in/components/chat-bubble-notification",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

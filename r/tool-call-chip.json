@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-call-chip",
+  "type": "registry:ui",
+  "title": "Tool call chip",
+  "description": "A small chip for one tool call: spinner while running, check or cross when done, click to see the arguments.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/tool-call-chip/tool-call-chip.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\n\ntype ToolCallStatus = \"running\" | \"done\" | \"error\";\n\ntype ToolCallChipProps = {\n  name: string;\n  status: ToolCallStatus;\n  /** Shown when the chip is expanded, usually the call's arguments. */\n  detail?: string;\n  className?: string;\n};\n\nfunction StatusIcon({ status }: { status: ToolCallStatus }) {\n  return (\n    <AnimatePresence mode=\"wait\" initial={false}>\n      <motion.span\n        key={status}\n        initial={{ scale: 0.4, opacity: 0 }}\n        animate={{ scale: 1, opacity: 1 }}\n        exit={{ scale: 0.4, opacity: 0 }}\n        transition={{ type: \"spring\", stiffness: 500, damping: 30 }}\n        className=\"grid size-4 place-items-center\"\n      >\n        {status === \"running\" && (\n          <motion.span\n            className=\"size-3 rounded-full border-2 border-muted-foreground/30 border-t-foreground\"\n            animate={{ rotate: 360 }}\n            transition={{ duration: 0.8, ease: \"linear\", repeat: Infinity }}\n          />\n        )}\n        {status === \"done\" && (\n          <svg viewBox=\"0 0 16 16\" className=\"size-4 text-emerald-600\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n            <path d=\"M3.5 8.5l3 3 6-7\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n          </svg>\n        )}\n        {status === \"error\" && (\n          <svg viewBox=\"0 0 16 16\" className=\"size-4 text-red-600\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n            <path d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\" strokeLinecap=\"round\" />\n          </svg>\n        )}\n      </motion.span>\n    </AnimatePresence>\n  );\n}\n\nexport function ToolCallChip({ name, status, detail, className = \"\" }: ToolCallChipProps) {\n  const [open, setOpen] = useState(false);\n  return (\n    <motion.div layout className={`inline-flex flex-col overflow-hidden rounded-lg border border-border bg-muted/50 text-sm ${className}`}>\n      <button\n        type=\"button\"\n        onClick={() => detail && setOpen((o) => !o)}\n        aria-expanded={open}\n        className=\"flex items-center gap-2 px-2.5 py-1.5 text-left\"\n      >\n        <StatusIcon status={status} />\n        <span className=\"font-mono text-xs text-foreground\">{name}</span>\n        {detail && (\n          <motion.svg\n            viewBox=\"0 0 16 16\"\n            className=\"size-3 text-muted-foreground\"\n            animate={{ rotate: open ? 180 : 0 }}\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n          >\n            <path d=\"M4 6l4 4 4-4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n          </motion.svg>\n        )}\n      </button>\n      <AnimatePresence initial={false}>\n        {open && detail && (\n          <motion.pre\n            initial={{ height: 0, opacity: 0 }}\n            animate={{ height: \"auto\", opacity: 1 }}\n            exit={{ height: 0, opacity: 0 }}\n            className=\"overflow-hidden border-t border-border px-2.5 py-2 font-mono text-[11px] whitespace-pre-wrap text-muted-foreground\"\n          >\n            {detail}\n          </motion.pre>\n        )}\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "AI chat"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Beautiful UI tool-call chips",
+        "url": "https://beautiful-ui-five.vercel.app/",
+        "license": "MIT"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ride-pickup",
+  "type": "registry:ui",
+  "title": "Ride pickup widget",
+  "description": "A small ride-hailing card showing the arrival time, a car picture and the vehicle, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ride-pickup/ride-pickup.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/widgets/ride-pickup-widget.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Car } from \"lucide-react\";\n\n// Ride-hailing pickup card — ETA, vehicle info, and driver photo.\nexport type RidePickupWidgetProps = Readonly<\n  {\n    eta?: string;\n    message?: string;\n    vehicle?: string;\n    image?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Ride Pickup component — styled with Tailwind CSS.\nexport const RidePickupWidget = forwardRef<\n  HTMLDivElement,\n  RidePickupWidgetProps\n>(\n  (\n    {\n      className,\n      eta = \"2 min\",\n      message = \"Meet at the pickup point\",\n      vehicle = \"Mercedes-Benz S00121\",\n      image = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/car.png\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"ride-pickup-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col rounded-3xl border border-neutral-100 bg-white font-sans shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between px-4 pt-4\">\n        <span className=\"text-xs font-bold tracking-wide text-neutral-900\">\n          Uber\n        </span>\n        <span className=\"text-[10px] font-bold text-green-500\">{eta}</span>\n      </div>\n\n      <div className=\"relative mx-auto my-2 h-20 w-32\">\n        <img\n          src={image}\n          alt={vehicle}\n          className=\"object-contain\"\n          style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n        />\n      </div>\n\n      <div className=\"mt-auto rounded-b-3xl bg-neutral-50 px-4 py-3\">\n        <p className=\"text-[11px] font-semibold text-neutral-900\">{message}</p>\n        <p className=\"flex items-center gap-1 text-[10px] text-neutral-500\">\n          <Car size={10} />\n          {vehicle}\n        </p>\n      </div>\n    </div>\n  ),\n);\n\nRidePickupWidget.displayName = \"RidePickupWidget\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Ride Pickup",
+      "url": "https://opensourceui.in/components/ride-pickup",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

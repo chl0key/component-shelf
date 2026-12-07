@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rare-premium-button",
+  "type": "registry:ui",
+  "title": "Premium button",
+  "description": "A lime gradient pill with a crown icon whose gradient slides on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/rare-premium-button/rare-premium-button.tsx",
+      "type": "registry:ui",
+      "content": "// From RareUI (https://github.com/Codewithswappy/rareui/blob/main/components/rareui/PremiumButton/PremiumButton.tsx), MIT. Copyright (c) 2025 Swapnil Kalambe (RareUI).\n// Adapted for Chloe's component shelf: label made a children prop, button props passed through, empty comment classes removed.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport type React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface PremiumButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  children?: React.ReactNode;\n}\n\nexport const PremiumButton = ({ children = \"Premium\", className, ...props }: PremiumButtonProps) => {\n  return (\n    <button\n      className={cn(\n        \"group flex w-fit cursor-pointer items-center gap-[0.4rem] rounded-[30px] border-none bg-[linear-gradient(15deg,#ddff00,#b8d100,#93a300,#6e7500,#ddff00,#b8d100,#93a300,#6e7500)] bg-size-[300%] bg-left px-10 py-[1.2em] font-bold text-black shadow-[0_30px_10px_-20px_rgba(221,255,0,0.2)] transition-[background,color] duration-300 ease-out [text-shadow:2px_2px_3px_rgba(221,255,0,0.3)] hover:bg-size-[320%] hover:bg-right\",\n        className\n      )}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 36 24\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className=\"w-[23px] fill-black transition-all duration-300 ease-out\"\n        aria-hidden=\"true\"\n      >\n        <path d=\"m18 0 8 12 10-8-4 20H4L0 4l10 8 8-12z\"></path>\n      </svg>\n      {children}\n    </button>\n  );\n};\n\nexport default PremiumButton;\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "RareUI · PremiumButton",
+      "url": "https://github.com/Codewithswappy/rareui/blob/main/components/rareui/PremiumButton/PremiumButton.tsx",
+      "license": "MIT",
+      "copyright": "© 2025 Swapnil Kalambe (RareUI)"
+    },
+    "written": "Copied from RareUI under MIT, adapted for this shelf"
+  }
+}

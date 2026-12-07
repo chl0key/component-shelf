@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shadcn-aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect ratio (shadcn)",
+  "description": "Keeps a box at a set width-to-height ratio. Shared building block for copied components.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "files": [
+    {
+      "path": "registry/shadcn-aspect-ratio/shadcn-aspect-ratio.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From shadcn/ui (https://ui.shadcn.com/docs/components/aspect-ratio), MIT. Copyright (c) 2023 shadcn.\n// Adapted for Chloe's component shelf: official new-york-v4 source; cn comes from @/lib/utils and other shadcn primitives are imported from their shelf folders.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { AspectRatio as AspectRatioPrimitive } from \"radix-ui\"\n\nfunction AspectRatio({\n  ...props\n}: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />\n}\n\nexport { AspectRatio }\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "shadcn/ui · Aspect ratio (shadcn)",
+      "url": "https://ui.shadcn.com/docs/components/aspect-ratio",
+      "license": "MIT",
+      "copyright": "© 2023 shadcn"
+    },
+    "written": "Copied from shadcn/ui under MIT, adapted for this shelf"
+  }
+}

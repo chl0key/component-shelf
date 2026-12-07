@@ -1,0 +1,1 @@
+import{dt as e}from"./index-DlHoi3o8.js";import{t}from"./use-motion-value-event-4AYtTp0g.js";import{t as n}from"./use-motion-value-DQHOit-M.js";function r(r){let i=n(r.getVelocity()),a=()=>{let t=r.getVelocity();i.set(t),t&&e.update(a)};return t(r,`change`,()=>{e.update(a,!1,!0)}),i}export{r as t};

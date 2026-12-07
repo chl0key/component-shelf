@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-to-delete",
+  "type": "registry:ui",
+  "title": "Hold to delete",
+  "description": "A destructive button you have to hold down; a red fill shows progress and lets go cancels.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/hold-to-delete/hold-to-delete.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { AnimatePresence, animate, motion, useMotionValue, useTransform } from \"motion/react\";\n\ntype HoldToDeleteProps = {\n  label?: string;\n  doneLabel?: string;\n  /** How long the press has to last, in milliseconds. */\n  holdMs?: number;\n  onConfirm?: () => void;\n  className?: string;\n};\n\nexport function HoldToDelete({\n  label = \"Hold to delete\",\n  doneLabel = \"Deleted\",\n  holdMs = 1200,\n  onConfirm,\n  className = \"\",\n}: HoldToDeleteProps) {\n  const progress = useMotionValue(0);\n  const clip = useTransform(progress, (p) => `inset(0 ${100 - p * 100}% 0 0)`);\n  const controls = useRef<ReturnType<typeof animate> | null>(null);\n  const [done, setDone] = useState(false);\n\n  const start = () => {\n    if (done) return;\n    controls.current?.stop();\n    controls.current = animate(progress, 1, {\n      duration: (holdMs / 1000) * (1 - progress.get()),\n      ease: \"linear\",\n      onComplete: () => {\n        setDone(true);\n        onConfirm?.();\n      },\n    });\n  };\n\n  const cancel = () => {\n    if (done) return;\n    controls.current?.stop();\n    controls.current = animate(progress, 0, { duration: 0.3, ease: \"easeOut\" });\n  };\n\n  const content = (text: string) => (\n    <span className=\"flex items-center gap-2\">\n      <svg viewBox=\"0 0 16 16\" className=\"size-4\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\">\n        <path d=\"M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      </svg>\n      {text}\n    </span>\n  );\n\n  return (\n    <motion.button\n      type=\"button\"\n      onPointerDown={start}\n      onPointerUp={cancel}\n      onPointerLeave={cancel}\n      onKeyDown={(e) => (e.key === \" \" || e.key === \"Enter\") && !e.repeat && start()}\n      onKeyUp={cancel}\n      whileTap={done ? undefined : { scale: 0.97 }}\n      aria-label={done ? doneLabel : label}\n      className={`relative overflow-hidden rounded-full bg-red-100 px-5 py-2.5 text-sm font-medium text-red-700 select-none ${className}`}\n    >\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.span key={done ? \"done\" : \"idle\"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>\n          {content(done ? doneLabel : label)}\n        </motion.span>\n      </AnimatePresence>\n      <motion.span\n        aria-hidden\n        style={{ clipPath: clip }}\n        className=\"absolute inset-0 flex items-center justify-center bg-red-600 text-white\"\n      >\n        {content(done ? doneLabel : label)}\n      </motion.span>\n    </motion.button>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "inspiredBy": [
+      {
+        "name": "Interaction Kit hold-to-delete",
+        "url": "https://interactionkit.org",
+        "license": "license unconfirmed"
+      }
+    ],
+    "written": "Original code, written from scratch for this library"
+  }
+}

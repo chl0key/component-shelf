@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-gooey-filter",
+  "type": "registry:ui",
+  "title": "Gooey Filter (SmoothUI)",
+  "description": "An SVG gooey filter that makes nearby shapes melt into each other.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/smooth-gooey-filter/smooth-gooey-filter.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From SmoothUI (https://smoothui.dev/docs/components/gooey-filter), MIT. Copyright (c) 2024 Eduardo Calvo.\n// Adapted for Chloe's component shelf: main file renamed to smooth-gooey-filter.tsx; code unchanged.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { cn } from \"@/lib/utils\";\nimport { type ElementType, type ReactNode, useId } from \"react\";\n\nconst DEFAULT_STRENGTH = 8;\nconst DEFAULT_CONTRAST = 18;\nconst CONTRAST_TO_STRENGTH_RATIO = DEFAULT_CONTRAST / DEFAULT_STRENGTH;\nconst MATRIX_ALPHA_OFFSET_RATIO = -0.5;\n\nexport interface GooeyFilterProps {\n  as?: ElementType;\n  children: ReactNode;\n  className?: string;\n  contrast?: number;\n  disabled?: boolean;\n  intensity?: number;\n  strength?: number;\n}\n\n/**\n * Returns a unique, DOM-safe id suitable for referencing an SVG filter via\n * `url(#id)`, generated with React's `useId`.\n */\nexport const useGooeyFilterId = (): string => useId();\n\nexport default function GooeyFilter({\n  as,\n  children,\n  className,\n  contrast,\n  disabled = false,\n  intensity,\n  strength,\n}: GooeyFilterProps) {\n  const filterId = useGooeyFilterId();\n  const Wrapper = as ?? \"div\";\n\n  const resolvedStrength = strength ?? intensity ?? DEFAULT_STRENGTH;\n  const resolvedContrast =\n    contrast ??\n    (intensity === undefined\n      ? DEFAULT_CONTRAST\n      : intensity * CONTRAST_TO_STRENGTH_RATIO);\n\n  if (disabled) {\n    return <Wrapper className={className}>{children}</Wrapper>;\n  }\n\n  return (\n    <>\n      <svg\n        aria-hidden=\"true\"\n        className=\"absolute\"\n        style={{ height: 0, overflow: \"hidden\", width: 0 }}\n      >\n        <defs>\n          <filter id={filterId}>\n            <feGaussianBlur\n              in=\"SourceGraphic\"\n              result=\"blur\"\n              stdDeviation={resolvedStrength}\n            />\n            <feColorMatrix\n              in=\"blur\"\n              result=\"goo\"\n              type=\"matrix\"\n              values={`1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${resolvedContrast} ${resolvedContrast * MATRIX_ALPHA_OFFSET_RATIO}`}\n            />\n            <feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\" />\n          </filter>\n        </defs>\n      </svg>\n      <Wrapper\n        className={cn(className)}\n        style={{ filter: `url(#${filterId})` }}\n      >\n        {children}\n      </Wrapper>\n    </>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "SmoothUI · Gooey Filter",
+      "url": "https://smoothui.dev/docs/components/gooey-filter",
+      "license": "MIT",
+      "copyright": "© 2024 Eduardo Calvo"
+    },
+    "written": "Copied from SmoothUI under MIT, adapted for this shelf"
+  }
+}

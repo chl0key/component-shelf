@@ -1,0 +1,1 @@
+import{y as e}from"./floating-ui.utils-Danm-2_E.js";import{f as t,t as n}from"./floating-ui.utils.dom-Bga_OvHD.js";function r(r){let i=n(r),a=parseFloat(i.width)||0,o=parseFloat(i.height)||0,s=t(r),c=s?r.offsetWidth:a,l=s?r.offsetHeight:o;return(e(a)!==c||e(o)!==l)&&(a=c,o=l),{width:a,height:o}}export{r as t};

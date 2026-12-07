@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "travel-postcard",
+  "type": "registry:ui",
+  "title": "Travel postcard",
+  "description": "A travel postcard with a photo, a place name and a stamp, with sample photos loaded from the Opensource UI repo.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/travel-postcard/travel-postcard.tsx",
+      "type": "registry:ui",
+      "content": "// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/travel/travel-postcard-card.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils, next/image swapped for img, sample photos load from the MIT repo on raw.githubusercontent.com.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport { MapPin } from \"lucide-react\";\n\nexport type TravelPostcardCardProps = Readonly<\n  {\n    image?: string;\n    title?: string;\n    message?: string;\n    location?: string;\n    country?: string;\n    date?: string;\n    author?: string;\n    icon?: React.ReactNode;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Travel Postcard component — styled with Tailwind CSS.\nexport const TravelPostcardCard = forwardRef<\n  HTMLDivElement,\n  TravelPostcardCardProps\n>(\n  (\n    {\n      className,\n      image = \"https://raw.githubusercontent.com/bidyut10/opensourceui/0c423c529a2e9ec6fbe795982b64ac7cb665f38b/public/background1.webp\",\n      title = \"Greetings from Sundarbans!\",\n      message = \"Postcard\",\n      location = \"West Bengal, India\",\n      country = \"INDIA\",\n      date = \"06.2026\",\n      author = \"JD\",\n      icon,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"travel-postcard-card\"\n        className={cn(\n          \"w-72 overflow-hidden border border-[#e8e0d0] bg-[#fffdf5] font-serif shadow-[4px_4px_0_#e8e0d0]\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Image section */}\n        <div className=\"relative h-40\">\n          <img\n            src={image}\n            alt={title}\n            className=\"object-cover sepia-[0.2]\"\n            style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\" }}\n          />\n\n          {/* Map badge */}\n          <div className=\"absolute top-2 right-2 flex h-10 w-8 flex-col items-center justify-center border border-neutral-100 bg-white/90 shadow-sm\">\n            {icon ?? <MapPin size={10} className=\"text-[#55534f]\" />}\n            <span className=\"mt-0.5 font-mono text-[6px] text-neutral-500\">\n              {country}\n            </span>\n          </div>\n        </div>\n\n        <div className=\"relative p-4\">\n          {/* decorative stamp */}\n          <div className=\"absolute top-3 right-4 h-20 w-16 rotate-3 rounded-sm border-2 border-red-400/40 opacity-30\" />\n\n          <p className=\"mb-2 font-mono text-[10px] tracking-[0.3em] text-[#a09080] uppercase\">\n            {message}\n          </p>\n\n          <h3 className=\"mb-2 text-lg leading-snug font-normal text-[#3d3530] italic\">\n            {title}\n          </h3>\n\n          <div className=\"flex items-center gap-1.5 text-[11px] text-[#8a7e70]\">\n            <MapPin size={10} />\n            <span>{location}</span>\n          </div>\n\n          <p className=\"mt-3 text-right font-mono text-[10px] text-[#b0a595]\">\n            — {author} · {date}\n          </p>\n        </div>\n      </div>\n    );\n  },\n);\n\nTravelPostcardCard.displayName = \"TravelPostcardCard\";\n"
+    }
+  ],
+  "categories": [
+    "Cards"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Travel Postcard",
+      "url": "https://opensourceui.in/components/travel-postcard",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

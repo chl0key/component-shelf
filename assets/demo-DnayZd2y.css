@@ -1,0 +1,1 @@
+.tui-gbcta-beam{animation:3s linear infinite tui-gbcta-spin}@keyframes tui-gbcta-spin{to{transform:rotate(360deg)}}.tui-gbcta-dots{background-image:radial-gradient(#fff9 1px,#0000 1px);background-size:12px 12px;animation:8s linear infinite tui-gbcta-dots}@keyframes tui-gbcta-dots{0%{background-position:0 0}to{background-position:24px 24px}}

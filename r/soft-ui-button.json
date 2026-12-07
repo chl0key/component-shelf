@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-ui-button",
+  "type": "registry:ui",
+  "title": "Neumorphic soft UI",
+  "description": "Universal soft-UI / neumorphic button.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/soft-ui-button/soft-ui-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// From Opensource UI (https://github.com/bidyut10/opensourceui/blob/main/components/buttons/soft-ui-button.tsx), MIT. Copyright (c) 2026 Bidyut Kundu.\n// Adapted for Chloe's component shelf: cn import pointed at @/lib/utils.\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to deal\n// in the Software without restriction, including without limitation the rights\n// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n// copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in all\n// copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n// SOFTWARE.\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type SoftUiButtonSize = \"sm\" | \"md\" | \"lg\";\n\nexport type SoftUiButtonProps = Readonly<\n  {\n    children: ReactNode;\n    size?: SoftUiButtonSize;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\nconst SIZE: Record<SoftUiButtonSize, string> = {\n  sm: \"h-9 gap-1.5 rounded-xl px-3.5 text-xs\",\n  md: \"h-10 gap-2 rounded-xl px-4 text-sm\",\n  lg: \"h-12 gap-2 rounded-2xl px-5 text-sm\",\n};\n\n// Soft UI / neumorphic — even light + dark shadows, no hard bevel rim.\n// SoftUiButton — universal soft-UI button; pass any children.\nexport const SoftUiButton = forwardRef<HTMLButtonElement, SoftUiButtonProps>(\n  (\n    { className, children, size = \"md\", type = \"button\", disabled, ...props },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        type={type}\n        disabled={disabled}\n        data-slot=\"soft-ui-button\"\n        data-size={size}\n        className={cn(\n          \"inline-flex cursor-pointer items-center justify-center bg-muted font-sans font-semibold text-foreground outline-none select-none\",\n          \"shadow-[6px_6px_14px_rgba(0,0,0,0.08),-6px_-6px_14px_rgba(255,255,255,0.9)]\",\n          \"transition-[box-shadow,background-color,color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"hover:text-foreground\",\n          \"active:shadow-[inset_4px_4px_10px_rgba(0,0,0,0.08),inset_-4px_-4px_10px_rgba(255,255,255,0.85)]\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          \"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40\",\n          SIZE[size],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </button>\n    );\n  },\n);\n\nSoftUiButton.displayName = \"SoftUiButton\";\n"
+    }
+  ],
+  "categories": [
+    "Buttons"
+  ],
+  "meta": {
+    "copiedFrom": {
+      "name": "Opensource UI · Neumorphic Soft UI",
+      "url": "https://opensourceui.in/components/soft-ui-button",
+      "license": "MIT",
+      "copyright": "© 2026 Bidyut Kundu"
+    },
+    "written": "Copied from Opensource UI under MIT, adapted for this shelf"
+  }
+}

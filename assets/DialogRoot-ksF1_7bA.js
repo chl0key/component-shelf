@@ -1,0 +1,1 @@
+import{n as e}from"./ReactStore-Bd34_7Ma.js";import{a as t}from"./DialogTrigger-DUae5EB6.js";var n=e(function(e){return t(`dialog`,e)});export{n as t};
